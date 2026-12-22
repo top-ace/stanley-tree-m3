@@ -993,3 +993,12 @@ so by inversion in the truncated quotient ring if needed, it divides
 $P_{X_i}-P_{X_j}$. Theorem HFT gives a pure coefficient $\pm1$,
 a contradiction.
 \end{proof}
+
+\begin{leanremark}[Formal proof]
+Lean~4 verifies Theorem HFT and Corollary~\ref{cor:noncol} both for
+unordered rooted trees and for finite simple trees with a chosen root.
+In the case $2j<r$ the formal proof uses valuations and algebraic
+elimination. The lemmas \file{eliminate_near} and \file{force_equal}
+turn a bound on a difference into exact equality without constructing
+Puiseux series.
+\end{leanremark}

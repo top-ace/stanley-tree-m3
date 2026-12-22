@@ -12,24 +12,28 @@ of rooted tree polynomials\par}
 {\small\href{mailto:topaace@gmail.com}{\texttt{topaace@gmail.com}},
  \href{mailto:2612088@mail.nankai.edu.cn}{\texttt{2612088@mail.nankai.edu.cn}}\par}
 {\small ORCID: \href{https://orcid.org/0009-0002-6707-6889}{\texttt{0009-0002-6707-6889}}
- \quad$\cdot$\quad December 22, 2026\par}
+ \quad$\cdot$\quad December 22, 2026\quad$\cdot$\quad v2.0.0\par}
 \end{center}
 \vspace{-.4em}
 \begin{abstract}
-For each edge of a tree, record the order of the smaller component of
-its deletion. We prove that if the largest entry occurs at least three
-times, the ordinary chromatic symmetric function determines the tree
-among all finite trees. The branches attaining the maximum can have
-arbitrary rooted shapes. The proof compares products of rooted
-polynomials in an interval of weights and follows the first disagreement
-down nested subtrees. Independently, we classify the irreducible
-weighted-homogeneous divisors of a difference of two root-omitted
-polynomials of the same order. Stanley's general question remains open,
-including the unrestricted cases of one or two maximizing edges and
-the case of a bisecting edge with nonisomorphic rooted halves.
+For each edge of a tree, record the order of the smaller component
+after deletion. Let $m$ be the multiplicity of the maximum. For $m\ge3$
+we prove that the ordinary chromatic symmetric function determines the tree
+among all finite trees, with no restriction on the shapes of the
+maximizing branches. Independently, let $X,Y$ be two nonisomorphic
+rooted trees of the same order. Over $\Q$, every nonconstant
+irreducible weighted-homogeneous divisor of the difference $P_X-P_Y$
+of their root-omitted cut polynomials is a rational multiple of
+the full cut polynomial $U_Z$ of a tree $Z$ of order $r$, where $r$
+is the largest variable index in the divisor.
+Stanley's question remains open in general, including unrestricted
+$m=1,2$ and a bisecting edge with nonisomorphic rooted halves.
 The derivation involved human and language-model collaboration.
-The finite certificates have been recomputed. There is no complete
-Lean formalization.
+We recomputed the finite certificates. Theorem HFT, Corollary~\ref*{cor:noncol}
+and the finite simple graph interface for sums over deleted edge sets
+have complete Lean~4 proofs with no \file{sorry}, replayed by
+\file{leanchecker}. The reconstruction argument for $m\ge3$ in
+Sections~\ref*{sec:induct}--\ref*{sec:alpha} remains unformalized.
 
 \smallskip
 \noindent\textit{2020 Mathematics Subject Classification.}
@@ -44,13 +48,10 @@ For a tree $T$ of order $n\ge2$ put
  b_T(e)=\min\{|V(A)|,|V(B)|\},\qquad T-e=A\sqcup B .
 \]
 Write $a=\max_e b_T(e)$ and $m=|\{e:b_T(e)=a\}|$.
-The multiset of values of $b_T$ is visible in the two-part terms of the
-power-sum expansion of the ordinary chromatic symmetric function
-\[
- X_T=\sum_{\kappa}\prod_{v\in V(T)}x_{\kappa(v)},
-\]
-where $\kappa$ runs over proper colourings by positive integers.
-It gives a test for the hypothesis of our result.
+The ordinary chromatic symmetric function is
+$X_T=\sum_\kappa\prod_{v\in V(T)}x_{\kappa(v)}$, summed over proper
+colourings by positive integers. Its two-part power-sum terms determine
+the multiset of $b_T(e)$ and hence both $a$ and $m$.
 
 \begin{mainthm}
 Let $T$ be a finite tree. If the maximum of the smaller component
@@ -59,17 +60,14 @@ three edges, then $T$ is uniquely determined up to isomorphism by its
 ordinary chromatic symmetric function $X_T$ among all finite trees.
 \end{mainthm}
 
-For example, join a new vertex to the roots of three arbitrary
-trees of order $a$ and any number of trees of orders less than $a$.
-Exactly three edges attain the maximum, whatever the internal shapes.
+For example, attach three rooted trees of order $a$ and any number of
+smaller trees to a new vertex. Exactly three edges attain the maximum.
 
 \paragraph{The algebraic result.}
-To a rooted tree $X$ associate $P_X$ by deleting arbitrary subsets of
-edges, recording a variable $p_j$ for each remaining component of order
-$j$ other than the one containing the root, multiplying within each
-outcome and summing. Recording the root component as well gives $U_X$.
-Use the grading $\wt p_j=j$. The following assertion concerns ordinary
-polynomials over $\Q$ and makes no hypothesis on edge splits.
+For a rooted tree $X$, sum over all sets of deleted edges.
+In each summand take the product of $p_j$ over components of order
+$j$, omitting the component of the root for $P_X$ and retaining it
+for $U_X$. Work over $\Q$ with $\wt p_j=j$.
 
 \begin{hft}[Homogeneous Factor Theorem]
 Let $X,Y$ be nonisomorphic rooted trees of the same order.
@@ -80,23 +78,23 @@ order $r$. In particular a primitive integral representative of $f$
 has coefficient $\pm1$ at $p_1^r$.
 \end{hft}
 
-A first differing weight need not be small. The pure coefficient
-in Theorem HFT gives a parity obstruction at any such weight.
+\newpage
+The coefficient of $p_1^r$ has a useful consequence. Setting $p_1=1$
+and all other variables to zero sends every primitive factor in
+Theorem HFT to a unit modulo two. This parity test applies at any
+weight and rules out collinearity for three distinct rooted trees
+of the same order, for both the ordinary and the inverse profiles.
 
 \paragraph{Relation to earlier work.}
-Stanley posed the tree question in his study of the chromatic symmetric
-function \cite{Stanley}. The positive cut enumerator used here is the
-tree specialization of the $U$-polynomial of Noble and Welsh \cite{NW}.
-Aliste-Prieto, de Mier and Zamora \cite{AMZ} proved rooted
-reconstruction using the rooted $U$-polynomial. Loehr and Warrington
-\cite{LW} proved completeness for a rooted colouring invariant.
-The ordinary function has no distinguished vertex and does not label
-the edges realizing a deletion partition, a distinction relevant to
-Orellana and Scott \cite{OS}. Connected-set counts are among the
-data recovered by Aliste-Prieto, Martin, Wagner and Zamora
-\cite{AMWZ}. Earlier reconstruction results include spiders
-\cite{MMW}, trees with exactly two vertices of degree at least three
-\cite{WYZ} and trees of diameter less than six \cite{GOT}.
+Stanley posed the tree question in \cite{Stanley}. Our cut enumerator
+specializes the $U$-polynomial of Noble and Welsh \cite{NW}.
+Rooted invariants distinguish rooted trees \cite{AMZ,LW}.
+The ordinary function records neither a root nor the edges realizing
+a deletion partition \cite{OS}, but it determines connected-set
+counts \cite{AMWZ}. Reconstruction holds for spiders \cite{MMW},
+trees with precisely two vertices of degree at least three \cite{WYZ}
+and, by a result of Gonzalez, Orellana and Tomba \cite{GOT}, all trees
+of diameter at most five.
 
 The closest comparisons concern maximum branches at a centroid.
 The \emph{Solved conjectures} project \cite{DavisCopies,DavisLayers}
@@ -105,21 +103,22 @@ a separate criterion $m\ge a-1$ for $2a<n$. Xu \cite{Xu} announced
 the range $m\ge13$. Atwell's preprints give the sufficient condition
 $2m\ge a$ for $2a<n$ \cite{AtwellDegree} and treat $m=3$ with
 even $a\ge4$ when some but not all maximum branches have a bisecting
-edge \cite{AtwellMixed}. Our argument shares the use of a centroid
-product, logarithmic derivatives and recovery of the centroid
-component. We prove all needed identities here. The bound $m\ge3$
-is independent of $a$ and allows arbitrary coincidences among
-the rooted branches.
+edge \cite{AtwellMixed}.
+
+Carptopus \cite{Carptopus} considers $m\ge2$ largest branches of equal
+order $v$. Write $c=n-mv$ for the number of remaining vertices.
+When $1\le c<v$, the criterion for tied branches requires $v-c\le m$,
+or equivalently $n\ge(m+1)v-m$. For $m\ge3$ our theorem imposes no
+such lower bound on $c$. Our argument uses centroid products and
+logarithmic derivatives. We derive all the identities we need.
 
 \paragraph{Proof architecture.}
-A comparison of two putative counterexamples gives two lists of $m$
-rooted branches. We call an identity \emph{common} if it holds with
-the same value on all $2m$ entries, and call two lists \emph{matched}
-if they agree as multisets. This distinction accounts for much of the
-proof. Near the top of a large branch, removing a descendant of order
-$a-k$ leaves an upper rooted tree of order $k$. One can test its
-polynomial by marking components of order $a-k$. In doing so one must
-also count components whose highest vertex lies above the cut.
+Compare two lists of $m$ rooted branches. A value is
+\emph{common} if it agrees on all $2m$ entries. Two lists are
+\emph{matched} if they agree as multisets. Removing a descendant of
+order $a-k$ leaves an upper tree of order $k$. Marking components of
+order $a-k$ tests the upper tree but also counts components whose
+highest vertex lies above the cut.
 \begin{center}
 \vspace{-4pt}
 \begingroup
@@ -160,13 +159,16 @@ also count components whose highest vertex lies above the cut.
 \endgroup
 \vspace{-4pt}
 \end{center}
-After the global reductions and the independent factor theorem,
-the induction treats the three cases in the order $\gamma,\beta,\alpha$.
-The final sections give examples, exact checks and conclusions.
+The induction treats $\gamma,\beta,\alpha$ in that order.
+Examples and verification details follow the proof.
 
 \paragraph{Scope and provenance.}
-Stanley's general question remains open, including the unrestricted
-cases $m=1,2$ and a bisecting edge with unequal rooted halves.
-Human and language-model collaborators developed and checked the
-arguments. The finite certificates were recomputed by exact arithmetic.
-There is no complete formal verification in Lean.
+Stanley's question remains open for unrestricted $m=1,2$, including
+a bisecting edge with nonisomorphic rooted halves. Humans and language
+models collaborated on the arguments. We recomputed the finite
+certificates. Lean~4 proofs of Theorem HFT, Corollary~\ref*{cor:noncol}
+and the edge-subset interface for finite simple graphs contain no
+\file{sorry} and passed kernel replay with \file{leanchecker}.
+The reconstruction proof for $m\ge3$ in
+Sections~\ref*{sec:induct}--\ref*{sec:alpha} is still outside the
+scope of the formalization.

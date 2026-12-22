@@ -15,8 +15,9 @@ made. Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 2. Verification Code (MIT License)
 ----------------------------------
-All source files in `code/` are licensed under the MIT License (also included
-in `code/LICENSE`):
+The verification software in `code/` and the Lean development in `lean/`
+are licensed under the MIT License. Copies of the license are included in
+`code/LICENSE` and `lean/LICENSE`.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

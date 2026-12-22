@@ -1,9 +1,10 @@
 \section[Exact verification]{Exact verification and reproducibility}\label{sec:verification}
 
+\subsection{Finite certificates and numerical checks}\label{sec:finitechecks}
 \paragraph{What enters the proof.}
 The only finite polynomial certificate needed is the eight-row
 calculation of Lemma~\ref{lem:small}. Its inputs, reductions and
-target columns are given in the proof. All other computations below
+target columns are given in the proof. The remaining Python checks
 test particular identities in the argument. The proofs of those
 identities apply without the computational bounds.
 
@@ -29,8 +30,8 @@ The program forms the differences over the integers and finds their
 least and greatest surviving $T$-exponents before specialization.
 It checks that each leading coefficient survives, constructs $B_X$,
 and repeatedly divides by the monic $L_X$. Reading the remainders
-by columns gives the two polynomials in the table. The Euclidean
-algorithm gives monic gcd one in every row over $\F_{101}$.
+by columns gives the two polynomials in the table. Each pair has
+monic gcd one over $\F_{101}$.
 
 \paragraph{Independent checks of identities.}
 The following counts specify the tested cases, so a reproduction can
@@ -60,5 +61,79 @@ injective multiplier projection for moduli 2 through 24. It tests
 the degree bounds of Lemma~\ref{lem:resultant} at 290,690 admissible
 integer tuples with $1\le p\le300$. It also checks 55,252
 complementary sums in Lemma~\ref{lem:allcomplete}, grouping
-contributions by the resulting monomial with multiplicities retained.
+the terms by monomial and retaining their multiplicities.
 \end{itemize}
+
+\clearpage
+\subsection{Lean proofs and kernel replay}\label{sec:lean}
+
+The formal development in \file{lean/} proves Theorem HFT and
+Corollary~\ref{cor:noncol} in Lean~4.36.0, including their interpretations
+as sums over edge subsets of finite simple trees. The proof of the
+Main Theorem in Sections~\ref{sec:induct}--\ref{sec:alpha} has not been
+formalized.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\file{StanleyM3.HFT.theorem_HFT} & Factor classification and primitive sign\\
+\file{StanleyM3.HFT.noncol} & Noncollinearity of both profiles\\
+\file{StanleyM3.Cuts.graph_HFT} & Factor theorem for graph cut sums\\
+\file{StanleyM3.Cuts.graph_noncol} & Both profiles for graph cut sums\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{From trees to edge subsets.}
+The recursive model takes a multiset of children at each vertex.
+For a finite simple graph $G$ with root $v$, \file{cutP} sums over
+$S\subseteq E(G)$ and takes the product of $p_{|C|}$ over components
+$C$ of $G-S$ excluding the component of $v$. The function \file{cutU}
+retains that component. The theorems \file{cut_sum} and
+\file{graph_cut_sum} pass between the recursive model and rooted finite
+trees, preserving order and both cut sums. The equivalence
+\file{cutP_eq_iff_iso} identifies equality of rooted cut sums with
+root-preserving isomorphism for trees. Thus the graph statements
+require no auxiliary choice of a recursive representation.
+
+\paragraph{Algebraic content.}
+In the ambient polynomial ring with variables indexed by $\mathbb N$,
+the proof recovers the largest index $r$ from divisibility and excludes
+index zero. It constructs a tree of order $r$, proves proportionality
+over $\Q$ and determines every primitive integral representative up to
+sign. The two profiles use exactly the coordinates $1,\ldots,b-1$
+over $\Q(p_1,\ldots,p_{b-1})$. Lean checks the eight rows for $r\le4$
+using polynomial identities and B\'ezout witnesses independently of the
+Python calculation.
+
+\paragraph{Comparison with the written proof.}
+The formal proof uses valuations to compare leading terms. In the case
+$2j<r$, \file{eliminate_near} cancels leading terms of two monic
+polynomials and uses the degree of the leading direction to force a
+sufficiently small residual to vanish. The lemma \file{force_equal}
+applies this conclusion to two nearby parameters and proves their
+equality. This algebraic argument avoids an analytic construction of
+Puiseux expansions and their automorphisms.
+
+\paragraph{Audit and reproduction.}
+The library comprises 160 modules with 1,043 named theorems.
+The sources contain no \file{sorry} or \file{native_decide}.
+The axiom audit covers the theorems and the \file{bagQPF} instance.
+Of the 1,044 declarations, 1,031 use \file{propext},
+\file{Classical.choice} and \file{Quot.sound}, twelve use only the
+first and third, and one uses no axioms. All 160 modules passed
+separate \file{leanchecker} replays using the Lean kernel. The umbrella
+file contains only imports.
+
+With the pinned dependencies available, run the following commands
+in \file{lean/}. The last line shows the replay command for one module.
+\begin{quote}\small\ttfamily
+lake build\\
+lake env lean VerifyAxioms.lean\\
+LEAN\_NUM\_THREADS=1 lake env leanchecker -v StanleyM3.HFT.Main
+\end{quote}
+Compare the axiom output with \file{AXIOMS.txt}. For a full replay,
+repeat the last command for every module listed in \file{REPLAY.txt}.

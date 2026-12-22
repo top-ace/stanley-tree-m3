@@ -7,18 +7,21 @@
 **Shuhao Yan** · Nankai University, Tianjin, China
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25514131-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25514131)
-[![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-98_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
-[![GitHub Release](https://img.shields.io/github/v/release/top-ace/stanley-tree-m3?style=flat-square&color=155C62)](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0)
+[![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-99_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
+[![Version 2.0.0](https://img.shields.io/badge/Version-v2.0.0-155C62?style=flat-square&logo=github&logoColor=white)](https://github.com/top-ace/stanley-tree-m3/releases)
+[![Lean 4.36 · HFT Verified (0 sorry, 160/160 leanchecker)](https://img.shields.io/badge/Lean_4.36-HFT_Verified_%280_sorry%2C_160%2F160_leanchecker%29-2E7D32?style=flat-square)](lean/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--6707--6889-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-6707-6889)
 [![Verification](https://img.shields.io/badge/Python_3.10%2B-8%2F8_Certificates_Verified-2E7D32?style=flat-square&logo=python&logoColor=white)](code/README.md)
 [![Manuscript License](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
 [![Code License](https://img.shields.io/badge/Code-MIT-6E5494?style=flat-square)](code/LICENSE)
 
-[**Zenodo Preprint (DOI)**](https://doi.org/10.5281/zenodo.25514131) · [**Read PDF (`main.pdf`)**](main.pdf) · [**Release `v1.0.0`**](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0) · [**Proof Architecture**](#proof-architecture) · [**Reproduce Verification**](#reproduce-the-verification) · [**Citation**](#citation)
+[**Zenodo · all versions**](https://doi.org/10.5281/zenodo.25514130) · [**v1.0.0 DOI**](https://doi.org/10.5281/zenodo.25514131) · [**Read PDF**](main.pdf) · [**Lean proofs**](lean/README.md) · [**Proof architecture**](#proof-architecture) · [**Reproduce**](#reproduce-the-verification) · [**Citation**](#citation)
 
 </div>
 
 ---
+
+**What changed in v2.0.0.** Lean 4.36.0 now verifies Theorem HFT, Corollary 3.17 on both weight profiles, and the finite simple graph interpretation of the deleted-edge sums. All 160 library modules passed kernel replay. The unrooted reconstruction proof for $m\ge3$ in Sections 4–7 remains unformalized. The blue DOI badge identifies the archived first version.
 
 ## Main Results
 
@@ -43,7 +46,8 @@ Independently of the centroid split condition, we establish a general factorizat
 | Solved Conjectures (Davis & Codex) | $m \ge 3$ **identical** copies, or $m \ge a - 1$ ($2a < n$) | Identical branch shapes or $m$ linear in $a$ |
 | Xu (Dec 2026 announcement) | $m \ge 13$ | Research announcement |
 | Atwell (Dec 2026 preprints) | $2m \ge a$ ($2a < n$), or $m = 3$ mixed-balance | $m$ linear in $a$, or even $a \ge 4$ with mixed bisecting branches |
-| **This paper (`v1.0.0`)** | **$m \ge 3$ (unconditional)** | **None** — independent of $n$, $a$, diameter, and branch shapes |
+| [Carptopus (21 Dec 2026)](https://doi.org/10.5281/zenodo.25490356) | $m\ge2$ largest branches of size $v$, with $c=n-mv$ and $1\le c<v$ | The tied-branch criterion requires $v-c\le m$, equivalently $n\ge(m+1)v-m$ |
+| **This paper (`v2.0.0`)** | **$m \ge 3$ (unconditional)** | **None** — independent of $n$, $a$, diameter, and branch shapes |
 
 ---
 
@@ -68,7 +72,33 @@ flowchart TD
 
 ## Reproduce the Verification
 
-The verification suite requires **Python 3.10+** with **zero third-party dependencies** and no network access:
+### Lean 4.36.0
+
+The [Lean project](lean/README.md) contains 160 library modules, 1,043 named theorems and no `sorry` or `native_decide`. All 160 modules passed `leanchecker` replay. The 1,044 [axiom reports](lean/AXIOMS.txt) cover the theorems and the `bagQPF` instance. Their only dependencies on axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+| Paper result | Recursive model | Finite simple graphs |
+| :--- | :--- | :--- |
+| Theorem HFT | [`StanleyM3.HFT.theorem_HFT`](lean/StanleyM3/HFT/Main.lean) | [`StanleyM3.Cuts.graph_HFT`](lean/StanleyM3/Cuts/GraphHFT.lean) |
+| Corollary 3.17 | [`StanleyM3.HFT.noncol`](lean/StanleyM3/HFT/ProfileField.lean) | [`StanleyM3.Cuts.graph_noncol`](lean/StanleyM3/Cuts/GraphProfiles.lean) |
+
+For $2j<r$ the formal proof uses valuations and algebraic elimination. The lemmas `eliminate_near` and `force_equal` avoid a term-by-term formalization of Puiseux expansions. The algebraic proof also checks the eight small-index rows without using Python.
+
+From the full source distribution, with Elan and Git installed, run the following commands. The first setup may download the pinned Lean toolchain, Mathlib and other dependencies. Omit the cache download when they are already available.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Smoke.lean
+lake env lean VerifyAxioms.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v StanleyM3.HFT.Main
+```
+
+The last command replays one module. Follow the [full replay instructions](lean/README.md#replay-all-160-modules) to check every module against [REPLAY.txt](lean/REPLAY.txt). The [theorem index](lean/THEOREMS.md) includes source lines and axiom dependencies.
+
+### Python certificates and checks
+
+From the repository root, the Python verification suite requires **Python 3.10+** with **zero third-party dependencies** and no network access:
 
 ```sh
 python3 -B code/run.py
@@ -102,7 +132,7 @@ All checks passed.
 
 </details>
 
-See [code/README.md](code/README.md) for per-module test descriptions. Only the eight $r \le 4$ modulo-101 rows enter the proof as finite certificates; all remaining checks verify algebraic identities and bounded parameter ranges.
+See [code/README.md](code/README.md) for per-module test descriptions. Of the Python computations, only the eight $r \le 4$ modulo-101 rows enter the proof as finite certificates; all remaining checks verify algebraic identities and bounded parameter ranges.
 
 ---
 
@@ -112,7 +142,7 @@ See [code/README.md](code/README.md) for per-module test descriptions. Only the 
 tectonic --untrusted main.tex
 ```
 
-The checked 98-page PDF (`main.pdf`) was compiled with **Tectonic 0.17.0** (zero errors, zero warnings, all 30 fonts embedded). No shell escape, BibTeX pass, external images, or code execution is required. With cached TeX bundles, `tectonic -C --untrusted main.tex` performs a fully offline build.
+The checked 99-page PDF (`main.pdf`) was compiled with **Tectonic 0.17.0** (zero errors, zero warnings, all 30 fonts embedded). No shell escape, BibTeX pass, external images, or code execution is required. With cached TeX bundles, `tectonic -C --untrusted main.tex` performs a fully offline build.
 
 ---
 
@@ -127,14 +157,38 @@ The checked 98-page PDF (`main.pdf`) was compiled with **Tectonic 0.17.0** (zero
 | **5** | Case $\gamma$: Prime-Characteristic Primitivity & Stepwise Path Extension | 41–48 |
 | **6** | Case $\beta$: Cross-Side Shared Remainder Shapes ($\beta_2$ and $\beta_1$) | 48–72 |
 | **7** | Case $\alpha$: Disjoint Remainder Lists ($m \ge 5$, $m = 4$, $m = 3$) & Main Proof | 72–95 |
-| **8–10** | Worked Examples, Exact Verification Details, Conclusion, and References | 96–98 |
+| **8–10** | Worked Examples, Exact Verification Details, Conclusion, and References | 96–99 |
+
+The four archives serve different purposes. The PDF and SHA-256 manifest are separate release assets. In a source-only checkout, build `main.pdf` before following the local PDF link.
+
+| Archive | Contents | Starting point |
+| :--- | :--- | :--- |
+| `paper-m3-source.zip` | Article sources, Python checks, Lean sources and audit records | `main.tex`, `code/`, `lean/` |
+| `paper-m3-latex.zip` | 12 LaTeX files, including the references and ten sections | `tectonic --untrusted main.tex` |
+| `verification-code.zip` | Standalone Python package | `python3 -B run.py` |
+| `lean-hft-v2.zip` | Standalone Lean project with its locked manifest, sources and audit records | `README.md`, then `lake build` |
+
+To check the complete distribution, place the four archives, `main.pdf` and `SHA256SUMS.txt` in one directory. Extract `paper-m3-source.zip` there and run `sha256sum -c SHA256SUMS.txt`. Extract the standalone packages in separate directories to keep their top-level files distinct.
 
 ```text
 stanley-tree-m3/
-├── main.pdf              # Compiled 98-page preprint
+├── main.pdf              # Compiled 99-page preprint
 ├── main.tex              # LaTeX entry point
-├── references.tex        # Bibliography (14 references)
+├── references.tex        # Bibliography (15 references)
 ├── sections/             # 10 modular LaTeX sections (01_intro.tex .. 10_conclusion.tex)
+├── lean/                 # Lean 4.36.0 project (MIT License)
+│   ├── StanleyM3.lean    # Import-only umbrella
+│   ├── StanleyM3/        # 160 library modules including HFT/ and Cuts/
+│   ├── lean-toolchain    # Compiler pin
+│   ├── lakefile.toml     # Project configuration
+│   ├── lake-manifest.json
+│   ├── Smoke.lean
+│   ├── VerifyAxioms.lean
+│   ├── THEOREMS.md       # 1,044 indexed declarations
+│   ├── AXIOMS.txt        # Expected output of the axiom audit
+│   ├── REPLAY.txt        # 160 per-module replay results
+│   ├── README.md
+│   └── LICENSE
 ├── code/                 # Zero-dependency Python 3.10+ verification suite (MIT License)
 │   ├── run.py            # One-command full verification runner
 │   ├── certificates.py   # Eight modulo-101 base certificates for Theorem HFT
@@ -150,14 +204,30 @@ stanley-tree-m3/
 ## Scope & Provenance
 
 - **Open cases remain:** Stanley's general tree isomorphism conjecture remains open, including unrestricted $m = 1, 2$ and bisecting edges with nonisomorphic rooted halves.
-- **Transparency:** The derivation and checking involved human and language-model collaboration. The finite certificates were recomputed by exact integer arithmetic; no complete Lean formalization is claimed in `v1.0.0`. Independent mathematical review and comments are warmly welcomed via GitHub Issues or email.
+- **Transparency:** The derivation and checking involved human and language-model collaboration. The eight finite certificates were recomputed by exact arithmetic and proved in Lean. In v2.0.0 the formal verification covers Theorem HFT, Corollary 3.17 and their graph interfaces. Sections 4–7 remain outside that verification.
 
 ---
 
 ## Citation
 
+**Version 2.0.0** includes the Lean proofs. The following citation uses the project URL. The concept DOI covers the version series. The DOI ending in `25514131` belongs exclusively to v1.0.0.
+
+```bibtex
+@misc{yan2026stanley_m3_v2,
+  author       = {Shuhao Yan},
+  title        = {Reconstructing trees with at least three edges of maximum split size},
+  year         = {2026},
+  month        = dec,
+  version      = {2.0.0},
+  url          = {https://github.com/top-ace/stanley-tree-m3}
+}
+```
+
 - **Version 1.0.0 DOI:** [10.5281/zenodo.25514131](https://doi.org/10.5281/zenodo.25514131)
 - **All-versions Concept DOI:** [10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130)
+
+<details>
+<summary>Citation for the archived v1.0.0 preprint</summary>
 
 ```bibtex
 @misc{yan2026stanley_m3,
@@ -172,8 +242,10 @@ stanley-tree-m3/
 }
 ```
 
+</details>
+
 ## License & Contact
 
 - **Manuscript** (`main.pdf`, `main.tex`, `references.tex`, `sections/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Verification code** (`code/`): [MIT License](code/LICENSE)
+- **Verification code** · [Python](code/LICENSE) and [Lean](lean/LICENSE) are distributed under the MIT License.
 - **Contact:** Shuhao Yan · `topaace@gmail.com` · `2612088@mail.nankai.edu.cn` · ORCID [0009-0002-6707-6889](https://orcid.org/0009-0002-6707-6889)

@@ -1,4 +1,6 @@
 /build/
+/lean/.lake/
+/lean/.scratch/
 /*.zip
 *.aux
 *.log
