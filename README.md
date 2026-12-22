@@ -28,7 +28,7 @@ For a finite tree $T$ of order $n \ge 2$ and each edge $e \in E(T)$ with $T - e 
 >
 > *No restriction is placed on tree order $n$, diameter, secondary split size, or isomorphism among the maximum centroid branches.*
 
-Independently of the centroid split condition, we establish a general factorization rigidity theorem over $\mathbb{Q}[p_1, p_2, \dots]$ (graded by $\operatorname{wt}(p_j) = j$) for the root-omitted cut enumerator $P_X$ and full cut enumerator $U_X$:
+Independently of the centroid split condition, we establish a general factorization rigidity theorem over $\mathbb{Q}[p_1, p_2, \dots]$ (graded by $\mathrm{wt}(p_j) = j$) for the root-omitted cut enumerator $P_X$ and full cut enumerator $U_X$:
 
 > [!NOTE]
 > **Homogeneous Factor Theorem (Theorem HFT).** Let $X, Y$ be nonisomorphic rooted trees of the same order. If a nonconstant irreducible weighted-homogeneous polynomial $f \in \mathbb{Q}[p_1, \dots, p_r]$ with largest variable $p_r$ divides $P_X - P_Y$, then $f$ is a rational multiple of $U_Z$ for some tree $Z$ of order $r$. In particular, a primitive integral representative of $f$ has coefficient $\pm 1$ at $p_1^r$.
