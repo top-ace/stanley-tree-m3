@@ -6,7 +6,7 @@
 
 **Shuhao Yan** · Nankai University, Tianjin, China
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25514131-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25514131)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25526420-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25526420)
 [![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-99_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
 [![Version 2.0.0](https://img.shields.io/badge/Version-v2.0.0-155C62?style=flat-square&logo=github&logoColor=white)](https://github.com/top-ace/stanley-tree-m3/releases)
 [![Lean 4.36 · HFT Verified (0 sorry, 160/160 leanchecker)](https://img.shields.io/badge/Lean_4.36-HFT_Verified_%280_sorry%2C_160%2F160_leanchecker%29-2E7D32?style=flat-square)](lean/README.md)
@@ -15,13 +15,13 @@
 [![Manuscript License](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
 [![Code License](https://img.shields.io/badge/Code-MIT-6E5494?style=flat-square)](code/LICENSE)
 
-[**Zenodo · all versions**](https://doi.org/10.5281/zenodo.25514130) · [**v1.0.0 DOI**](https://doi.org/10.5281/zenodo.25514131) · [**Read PDF**](main.pdf) · [**Lean proofs**](lean/README.md) · [**Proof architecture**](#proof-architecture) · [**Reproduce**](#reproduce-the-verification) · [**Citation**](#citation)
+[**Zenodo v2.0.0**](https://doi.org/10.5281/zenodo.25526420) · [**All versions**](https://doi.org/10.5281/zenodo.25514130) · [**Read PDF**](main.pdf) · [**Lean proofs**](lean/README.md) · [**Proof architecture**](#proof-architecture) · [**Reproduce**](#reproduce-the-verification) · [**Citation**](#citation)
 
 </div>
 
 ---
 
-**What changed in v2.0.0.** Lean 4.36.0 now verifies Theorem HFT, Corollary 3.17 on both weight profiles, and the finite simple graph interpretation of the deleted-edge sums. All 160 library modules passed kernel replay. The unrooted reconstruction proof for $m\ge3$ in Sections 4–7 remains unformalized. The blue DOI badge identifies the archived first version.
+**What changed in v2.0.0.** Lean 4.36.0 now verifies Theorem HFT, Corollary 3.17 on both weight profiles, and the finite simple graph interpretation of the deleted-edge sums. All 160 library modules passed kernel replay. The unrooted reconstruction proof for $m\ge3$ in Sections 4–7 remains unformalized. Archived on Zenodo at [10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420).
 
 ## Main Results
 
@@ -210,7 +210,7 @@ stanley-tree-m3/
 
 ## Citation
 
-**Version 2.0.0** includes the Lean proofs. The following citation uses the project URL. The concept DOI covers the version series. The DOI ending in `25514131` belongs exclusively to v1.0.0.
+**Version 2.0.0** includes the Lean 4.36.0 proofs of Theorem HFT and Corollary 3.17:
 
 ```bibtex
 @misc{yan2026stanley_m3_v2,
@@ -219,12 +219,15 @@ stanley-tree-m3/
   year         = {2026},
   month        = dec,
   version      = {2.0.0},
-  url          = {https://github.com/top-ace/stanley-tree-m3}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25526420},
+  url          = {https://doi.org/10.5281/zenodo.25526420}
 }
 ```
 
-- **Version 1.0.0 DOI:** [10.5281/zenodo.25514131](https://doi.org/10.5281/zenodo.25514131)
+- **Version 2.0.0 DOI:** [10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420)
 - **All-versions Concept DOI:** [10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130)
+- **Version 1.0.0 DOI (archived):** [10.5281/zenodo.25514131](https://doi.org/10.5281/zenodo.25514131)
 
 <details>
 <summary>Citation for the archived v1.0.0 preprint</summary>
