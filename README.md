@@ -1,48 +1,174 @@
-# Reconstructing trees with at least three edges of maximum split size
+<div align="center">
 
-**Author:** Shuhao Yan (Nankai University, Tianjin, China)  
-**ORCID:** [0009-0002-6707-6889](https://orcid.org/0009-0002-6707-6889)  
-**Contact:** `topaace@gmail.com`, `2612088@mail.nankai.edu.cn`  
-**Date:** December 22, 2026  
+# Reconstructing Trees with at Least Three Edges of Maximum Split Size
 
-This repository contains the preprint manuscript (`main.pdf`), full LaTeX source (`main.tex`, `references.tex`, `sections/`), and standalone Python verification code (`code/`) for the following two results on Stanley's chromatic symmetric function of trees:
+### *Chromatic Symmetric Functions and Homogeneous Factors of Rooted Tree Polynomials*
 
-1. **Main Theorem.** For any finite tree $T$, let $b_T(e)$ be the order of the smaller component of $T - e$. If $\max_e b_T(e)$ is attained by at least three edges, then $T$ is uniquely determined up to isomorphism among all finite trees by its ordinary chromatic symmetric function $X_T$.
-2. **Homogeneous Factor Theorem (Theorem HFT).** If a nonconstant irreducible weighted-homogeneous polynomial $f \in \mathbb{Q}[p_1,\dots,p_r]$ with largest variable $p_r$ divides $P_X - P_Y$ for two nonisomorphic rooted trees $X, Y$ of the same order, then $f$ is a rational multiple of $U_Z$ for some tree $Z$ of order $r$.
+**Shuhao Yan** · Nankai University, Tianjin, China
 
-## Build the article
+[![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-98_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
+[![GitHub Release](https://img.shields.io/github/v/release/top-ace/stanley-tree-m3?style=flat-square&color=155C62)](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--6707--6889-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-6707-6889)
+[![Verification](https://img.shields.io/badge/Python_3.10%2B-8%2F8_Certificates_Verified-2E7D32?style=flat-square&logo=python&logoColor=white)](code/README.md)
+[![Manuscript License](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
+[![Code License](https://img.shields.io/badge/Code-MIT-6E5494?style=flat-square)](code/LICENSE)
 
-From the repository root run:
+[**Read PDF (`main.pdf`)**](main.pdf) · [**Release `v1.0.0`**](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0) · [**Proof Architecture**](#proof-architecture) · [**Reproduce Verification**](#reproduce-the-verification) · [**Citation**](#citation)
 
-```sh
-tectonic --untrusted main.tex
+</div>
+
+---
+
+## Main Results
+
+For a finite tree $T$ of order $n \ge 2$ and each edge $e \in E(T)$ with $T - e = A \sqcup B$, let $b_T(e) = \min\{|V(A)|, |V(B)|\}$ be the smaller split size, and let $a = \max_e b_T(e)$ occur with multiplicity $m = |\{e \in E(T) : b_T(e) = a\}|$.
+
+> [!IMPORTANT]
+> **Main Theorem.** Let $T$ be a finite tree. If the maximum smaller component size $a = \max_e b_T(e)$ obtained by deleting a single edge of $T$ is attained by **at least three edges** ($m \ge 3$), then $T$ is uniquely determined up to isomorphism among **all finite trees** by its ordinary chromatic symmetric function $X_T$.
+>
+> *No restriction is placed on tree order $n$, diameter, secondary split size, or isomorphism among the maximum centroid branches.*
+
+Independently of the centroid split condition, we establish a general factorization rigidity theorem over $\mathbb{Q}[p_1, p_2, \dots]$ (graded by $\operatorname{wt}(p_j) = j$) for the root-omitted cut enumerator $P_X$ and full cut enumerator $U_X$:
+
+> [!NOTE]
+> **Homogeneous Factor Theorem (Theorem HFT).** Let $X, Y$ be nonisomorphic rooted trees of the same order. If a nonconstant irreducible weighted-homogeneous polynomial $f \in \mathbb{Q}[p_1, \dots, p_r]$ with largest variable $p_r$ divides $P_X - P_Y$, then $f$ is a rational multiple of $U_Z$ for some tree $Z$ of order $r$. In particular, a primitive integral representative of $f$ has coefficient $\pm 1$ at $p_1^r$.
+
+---
+
+## Position Relative to Centroid-Branch Results
+
+| Result | Condition on Maximum Centroid Branches | Restrictions |
+| :--- | :--- | :--- |
+| Solved Conjectures (Davis & Codex) | $m \ge 3$ **identical** copies, or $m \ge a - 1$ ($2a < n$) | Identical branch shapes or $m$ linear in $a$ |
+| Xu (Dec 2026 announcement) | $m \ge 13$ | Research announcement |
+| Atwell (Dec 2026 preprints) | $2m \ge a$ ($2a < n$), or $m = 3$ mixed-balance | $m$ linear in $a$, or even $a \ge 4$ with mixed bisecting branches |
+| **This paper (`v1.0.0`)** | **$m \ge 3$ (unconditional)** | **None** — independent of $n$, $a$, diameter, and branch shapes |
+
+---
+
+## Proof Architecture
+
+The proof compares two putative nonisomorphic counterexamples with equal $U$-polynomials via induction on a common prefix $\mathcal{I}(k)$ of root-omitted layers and upper remainder trees, eliminating all three configurations at a first disagreement until a genuine-root product exceeds the weight interval bound $a - 1$:
+
+```mermaid
+flowchart TD
+    A["Centroid Data & Weight Interval<br/>(Sec. 2: single-edge invariance, small-branch reductions)"] --> C
+    B["Theorem HFT (Sec. 3)<br/>(r <= 4 mod-101 certificates; j > r/2, j = r/2, j < r/2)"] --> C
+    C["First Failure of Common Prefix I(k)<br/>(Sec. 4: path off-branch product C_b & pairing)"]
+    C --> G["Case gamma (Sec. 5)<br/>Shared upper tree or absent descendant<br/>(prime-char primitivity + stepwise extension)"]
+    C --> BE["Case beta (Sec. 6)<br/>Shared type across sides, varying lists<br/>(two-scale elimination & matched-pair descent)"]
+    C --> AL["Case alpha (Sec. 7)<br/>Disjoint upper remainder lists<br/>(m >= 5, m = 4 two-mark, m = 3 original-variable descent)"]
+    G --> Z["Common prefix through floor((a - 1) / m)<br/>Genuine-root product weight >= a > a - 1 ==> Contradiction"]
+    BE --> Z
+    AL --> Z
 ```
 
-The entry point is `main.tex`. All ten sections and the bibliography are included. Tectonic 0.17.0 was used to build the checked PDF (`main.pdf`). A first build on a new installation may download the TeX resource bundle; with cached resources, `tectonic -C --untrusted main.tex` performs an offline build. No shell escape, external graphics, BibTeX run, or code execution is needed to typeset the paper.
+---
 
-## Reproduce the calculations
+## Reproduce the Verification
+
+The verification suite requires **Python 3.10+** with **zero third-party dependencies** and no network access:
 
 ```sh
 python3 -B code/run.py
 ```
 
-Requires Python 3.10 or newer with no third-party dependencies. On Windows with WSL and Python 3 installed, double-click `code/run-wsl.cmd`. See [code/README.md](code/README.md) for individual commands and coverage. The eight finite certificate rows for $r \le 4$ are independently reconstructed from exact integer cut counts and verified against the table in `sections/03_homogeneous_factors.tex`.
+On Windows with WSL and Python 3 installed, you can also run `code/run-wsl.cmd`.
 
-## Reading order
+<details>
+<summary><b>Click to view verified output summary (8/8 certificates + 290,690 resultant bounds + 55,252 complementary sums)</b></summary>
 
-- **Section 1** states the results, reviews related work, and outlines the proof architecture.
-- **Section 2** sets global notation, weight-interval reductions, single-edge cut invariance, and the terminal contradiction.
-- **Section 3** proves Theorem HFT independently of the centroid comparison.
-- **Sections 4–7** analyze the first failure of a common prefix (Cases $\gamma$, $\beta$, $\alpha$) and prove the Main Theorem.
-- **Sections 8–10** present worked examples, verification details, and conclusions.
+```text
+()        degree= 0 lc= 1 pair=(0, 0) [1] [1] gcd=1
+(())      degree= 2 lc= 2 pair=(0, 1) [4, 2] [2] gcd=1
+(()())    degree= 6 lc=95 pair=(0, 1) [57, 18, 95] [57, 2] gcd=1
+((()))    degree= 6 lc= 6 pair=(0, 1) [99, 52, 6] [22, 31] gcd=1
+(()()())  degree=20 lc=37 pair=(0, 2) [70, 70, 47, 36, 62, 37] [2, 90, 62, 36, 44] gcd=1
+(()(()))  degree=19 lc=43 pair=(0, 1) [79, 77, 37, 48, 28] [29, 0, 70, 91, 69] gcd=1
+((()()))  degree=19 lc=58 pair=(0, 1) [88, 69, 59, 98, 77] [66, 6, 65, 70, 24] gcd=1
+(((())))  degree=20 lc=64 pair=(0, 1) [14, 2, 88, 28, 23, 64] [11, 82, 17, 0, 88] gcd=1
+HFT: all eight certificates verified
+Article table: every printed entry agrees with the recomputation
+Paths: 486 rooted trees, 647 segment checks, 1697 marked derivatives, 9 mismatches for the obsolete rule
+Barred attachment polynomials: 486 distinct rooted profiles through order 9 in each characteristic (2, 3, 5, 7)
+Two marks: 11 rooted trees, 162 host comparisons, 75 negative budgets, 28 nonzero mixed, 51 nonzero pure squares
+Node variation: 1140 node evaluations, 156 paired-product evaluations
+Affine orbits: 1363 translation-free groups for moduli 2..24, no full orbit in {8: 4, 24: 28}
+Resultant bounds (1 <= p <= 300): {6: 44850, 8: 119900, 24: 125940}, total 290690
+Complementary positions: 55252 sums, 14493 fixed-point contributions
+All checks passed.
+```
 
-## Scope and provenance
+</details>
 
-Stanley's general tree conjecture remains open, including the unrestricted cases of one or two maximizing edges ($m = 1, 2$) and a bisecting edge with nonisomorphic rooted halves. The derivation and verification involved human and language-model collaboration; finite certificates were recomputed by exact arithmetic, and no complete Lean formalization is claimed in this release.
+See [code/README.md](code/README.md) for per-module test descriptions. Only the eight $r \le 4$ modulo-101 rows enter the proof as finite certificates; all remaining checks verify algebraic identities and bounded parameter ranges.
 
-## License
+---
 
-- **Manuscript (`main.pdf`, `main.tex`, `references.tex`, `sections/`):** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-- **Verification code (`code/`):** Licensed under the [MIT License](code/LICENSE).
+## Build the PDF from Source
 
-See [LICENSE](LICENSE) for full details.
+```sh
+tectonic --untrusted main.tex
+```
+
+The checked 98-page PDF (`main.pdf`) was compiled with **Tectonic 0.17.0** (zero errors, zero warnings, all 30 fonts embedded). No shell escape, BibTeX pass, external images, or code execution is required. With cached TeX bundles, `tectonic -C --untrusted main.tex` performs a fully offline build.
+
+---
+
+## Manuscript Roadmap & Repository Layout
+
+| Section | Content | Pages |
+| :---: | :--- | :---: |
+| **1** | Introduction, Main Theorem, Theorem HFT, and Proof Architecture | 1–2 |
+| **2** | Global Notation, Weight-Interval Reductions, Single-Edge Invariance, Terminal Lemma | 5–20 |
+| **3** | Proof of the Homogeneous Factor Theorem ($r \le 4$, $j > r/2$, $j = r/2$, $j < r/2$) | 21–33 |
+| **4** | First Divergence, Path Off-Branch Product $C_b$, Pairing, Repeated-Label Lemma | 34–41 |
+| **5** | Case $\gamma$: Prime-Characteristic Primitivity & Stepwise Path Extension | 41–48 |
+| **6** | Case $\beta$: Cross-Side Shared Remainder Shapes ($\beta_2$ and $\beta_1$) | 48–72 |
+| **7** | Case $\alpha$: Disjoint Remainder Lists ($m \ge 5$, $m = 4$, $m = 3$) & Main Proof | 72–95 |
+| **8–10** | Worked Examples, Exact Verification Details, Conclusion, and References | 96–98 |
+
+```text
+stanley-tree-m3/
+├── main.pdf              # Compiled 98-page preprint
+├── main.tex              # LaTeX entry point
+├── references.tex        # Bibliography (14 references)
+├── sections/             # 10 modular LaTeX sections (01_intro.tex .. 10_conclusion.tex)
+├── code/                 # Zero-dependency Python 3.10+ verification suite (MIT License)
+│   ├── run.py            # One-command full verification runner
+│   ├── certificates.py   # Eight modulo-101 base certificates for Theorem HFT
+│   ├── trees.py          # Exact integer cut-enumerator oracle
+│   ├── paths.py          # Off-branch path & marked-derivative checks
+│   ├── marks.py          # Two-mark highest-vertex recursion checks
+│   └── arithmetic.py     # Affine groups, resultant bounds & interpolation checks
+└── LICENSE               # Dual license (Manuscript: CC BY 4.0 / Code: MIT)
+```
+
+---
+
+## Scope & Provenance
+
+- **Open cases remain:** Stanley's general tree isomorphism conjecture remains open, including unrestricted $m = 1, 2$ and bisecting edges with nonisomorphic rooted halves.
+- **Transparency:** The derivation and checking involved human and language-model collaboration. The finite certificates were recomputed by exact integer arithmetic; no complete Lean formalization is claimed in `v1.0.0`. Independent mathematical review and comments are warmly welcomed via GitHub Issues or email.
+
+---
+
+## Citation
+
+```bibtex
+@misc{yan2026stanley_m3,
+  author       = {Shuhao Yan},
+  title        = {Reconstructing trees with at least three edges of maximum split size},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  institution  = {Nankai University},
+  url          = {https://github.com/top-ace/stanley-tree-m3}
+}
+```
+
+## License & Contact
+
+- **Manuscript** (`main.pdf`, `main.tex`, `references.tex`, `sections/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Verification code** (`code/`): [MIT License](code/LICENSE)
+- **Contact:** Shuhao Yan · `topaace@gmail.com` · `2612088@mail.nankai.edu.cn` · ORCID [0009-0002-6707-6889](https://orcid.org/0009-0002-6707-6889)
