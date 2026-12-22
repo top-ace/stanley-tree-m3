@@ -1,0 +1,91 @@
+% Run tectonic main.tex, or repeat a standard LaTeX build until the references settle.
+\documentclass[11pt,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[a4paper,textwidth=159mm,textheight=238mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{xcolor,microtype}
+\definecolor{ink}{HTML}{193F5C}
+\definecolor{refs}{HTML}{155C62}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=refs,urlcolor=refs,
+  bookmarksnumbered,pdfauthor={Shuhao Yan},
+  pdftitle={Reconstructing trees with at least three edges of maximum split size},
+  pdfsubject={Chromatic symmetric functions and homogeneous factors of rooted tree polynomials}]{hyperref}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=6000
+\widowpenalty=6000
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem*{hft}{Theorem HFT}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\dd}{\partial}
+\newcommand{\coef}[2]{[#1]\bigl(#2\bigr)}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\inv}{^{-1}}
+\newcommand{\vord}{\operatorname{ord}_t}
+\newcommand{\eqwt}[1]{\equiv_{<#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mset}[1]{\{\!\{#1\}\!\}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sect}[1]{\par\input{sections/#1}}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\color{ink}\sffamily\leftmark\hfil\thepage}
+  \let\@evenhead\@oddhead
+  \def\sectionmark##1{\markboth{\thesection\quad ##1}{}}}
+\makeatother
+\begin{document}
+\pagestyle{paper}
+\input{sections/01_intro}
+\clearpage
+\markboth{Contents}{}
+\tableofcontents
+\clearpage
+\sect{02_preliminaries}
+\clearpage
+\sect{03_homogeneous_factors}
+\clearpage
+\sect{04_first_divergence}
+\addtocontents{toc}{\protect\newpage}
+\sect{05_shared_upper}
+\sect{06_cross_side}
+\sect{07_disjoint}
+\clearpage
+\sect{08_examples}
+\clearpage
+\sect{09_verification}
+\clearpage
+\sect{10_conclusion}
+\input{references}
+\end{document}

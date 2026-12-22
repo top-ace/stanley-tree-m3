@@ -1,0 +1,172 @@
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Reconstructing trees with at least three\\[2pt]
+edges of maximum split size\par}
+\vspace{.38em}
+{\large Chromatic symmetric functions and homogeneous factors\\
+of rooted tree polynomials\par}
+\vspace{.55em}
+{\large\bfseries Shuhao Yan\par}
+\vspace{.15em}
+{\small Nankai University, Tianjin, China\par}
+{\small\href{mailto:topaace@gmail.com}{\texttt{topaace@gmail.com}},
+ \href{mailto:2612088@mail.nankai.edu.cn}{\texttt{2612088@mail.nankai.edu.cn}}\par}
+{\small ORCID: \href{https://orcid.org/0009-0002-6707-6889}{\texttt{0009-0002-6707-6889}}
+ \quad$\cdot$\quad December 22, 2026\par}
+\end{center}
+\vspace{-.4em}
+\begin{abstract}
+For each edge of a tree, record the order of the smaller component of
+its deletion. We prove that if the largest entry occurs at least three
+times, the ordinary chromatic symmetric function determines the tree
+among all finite trees. The branches attaining the maximum can have
+arbitrary rooted shapes. The proof compares products of rooted
+polynomials in an interval of weights and follows the first disagreement
+down nested subtrees. Independently, we classify the irreducible
+weighted-homogeneous divisors of a difference of two root-omitted
+polynomials of the same order. Stanley's general question remains open,
+including the unrestricted cases of one or two maximizing edges and
+the case of a bisecting edge with nonisomorphic rooted halves.
+The derivation involved human and language-model collaboration.
+The finite certificates have been recomputed. There is no complete
+Lean formalization.
+
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 05C60. Secondary 05C05, 05C15, 05E05.
+\par\noindent\textit{Keywords.} Chromatic symmetric functions, tree reconstruction,
+homogeneous factors.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+For a tree $T$ of order $n\ge2$ put
+\[
+ b_T(e)=\min\{|V(A)|,|V(B)|\},\qquad T-e=A\sqcup B .
+\]
+Write $a=\max_e b_T(e)$ and $m=|\{e:b_T(e)=a\}|$.
+The multiset of values of $b_T$ is visible in the two-part terms of the
+power-sum expansion of the ordinary chromatic symmetric function
+\[
+ X_T=\sum_{\kappa}\prod_{v\in V(T)}x_{\kappa(v)},
+\]
+where $\kappa$ runs over proper colourings by positive integers.
+It gives a test for the hypothesis of our result.
+
+\begin{mainthm}
+Let $T$ be a finite tree. If the maximum of the smaller component
+sizes obtained by deleting a single edge of $T$ is attained by at least
+three edges, then $T$ is uniquely determined up to isomorphism by its
+ordinary chromatic symmetric function $X_T$ among all finite trees.
+\end{mainthm}
+
+For example, join a new vertex to the roots of three arbitrary
+trees of order $a$ and any number of trees of orders less than $a$.
+Exactly three edges attain the maximum, whatever the internal shapes.
+
+\paragraph{The algebraic result.}
+To a rooted tree $X$ associate $P_X$ by deleting arbitrary subsets of
+edges, recording a variable $p_j$ for each remaining component of order
+$j$ other than the one containing the root, multiplying within each
+outcome and summing. Recording the root component as well gives $U_X$.
+Use the grading $\wt p_j=j$. The following assertion concerns ordinary
+polynomials over $\Q$ and makes no hypothesis on edge splits.
+
+\begin{hft}[Homogeneous Factor Theorem]
+Let $X,Y$ be nonisomorphic rooted trees of the same order.
+If a nonconstant irreducible weighted-homogeneous polynomial $f$
+divides $P_X-P_Y$, and $p_r$ is the variable of largest index occurring
+in $f$, then $f$ is a rational multiple of $U_Z$ for a tree $Z$ of
+order $r$. In particular a primitive integral representative of $f$
+has coefficient $\pm1$ at $p_1^r$.
+\end{hft}
+
+A first differing weight need not be small. The pure coefficient
+in Theorem HFT gives a parity obstruction at any such weight.
+
+\paragraph{Relation to earlier work.}
+Stanley posed the tree question in his study of the chromatic symmetric
+function \cite{Stanley}. The positive cut enumerator used here is the
+tree specialization of the $U$-polynomial of Noble and Welsh \cite{NW}.
+Aliste-Prieto, de Mier and Zamora \cite{AMZ} proved rooted
+reconstruction using the rooted $U$-polynomial. Loehr and Warrington
+\cite{LW} proved completeness for a rooted colouring invariant.
+The ordinary function has no distinguished vertex and does not label
+the edges realizing a deletion partition, a distinction relevant to
+Orellana and Scott \cite{OS}. Connected-set counts are among the
+data recovered by Aliste-Prieto, Martin, Wagner and Zamora
+\cite{AMWZ}. Earlier reconstruction results include spiders
+\cite{MMW}, trees with exactly two vertices of degree at least three
+\cite{WYZ} and trees of diameter less than six \cite{GOT}.
+
+The closest comparisons concern maximum branches at a centroid.
+The \emph{Solved conjectures} project \cite{DavisCopies,DavisLayers}
+treats a hub with at least three copies of one rooted tree and gives
+a separate criterion $m\ge a-1$ for $2a<n$. Xu \cite{Xu} announced
+the range $m\ge13$. Atwell's preprints give the sufficient condition
+$2m\ge a$ for $2a<n$ \cite{AtwellDegree} and treat $m=3$ with
+even $a\ge4$ when some but not all maximum branches have a bisecting
+edge \cite{AtwellMixed}. Our argument shares the use of a centroid
+product, logarithmic derivatives and recovery of the centroid
+component. We prove all needed identities here. The bound $m\ge3$
+is independent of $a$ and allows arbitrary coincidences among
+the rooted branches.
+
+\paragraph{Proof architecture.}
+A comparison of two putative counterexamples gives two lists of $m$
+rooted branches. We call an identity \emph{common} if it holds with
+the same value on all $2m$ entries, and call two lists \emph{matched}
+if they agree as multisets. This distinction accounts for much of the
+proof. Near the top of a large branch, removing a descendant of order
+$a-k$ leaves an upper rooted tree of order $k$. One can test its
+polynomial by marking components of order $a-k$. In doing so one must
+also count components whose highest vertex lies above the cut.
+\begin{center}
+\vspace{-4pt}
+\begingroup
+\small
+\setlength{\unitlength}{.00205\linewidth}
+\newcommand{\flowtext}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\flowhead}[3]{\flowtext{#1}{#2}{\color{ink}\sffamily\bfseries #3}}
+\begin{picture}(450,152)
+\color{ink}
+\put(0,151){\line(1,0){450}}
+\put(0,1){\line(1,0){450}}
+\put(135,118){\vector(4,-1){40}}
+\put(315,118){\vector(-4,-1){40}}
+\put(145,91){\vector(-4,-1){48}}
+\put(225,91){\vector(0,-1){12}}
+\put(305,91){\vector(4,-1){48}}
+\put(97,33){\vector(4,-1){48}}
+\put(225,33){\vector(0,-1){12}}
+\put(353,33){\vector(-4,-1){48}}
+\color{black}
+\flowhead{112}{139}{Centroid data}
+\flowhead{338}{139}{Homogeneous factors}
+\flowtext{112}{126}{Weight interval and single-edge counts}
+\flowtext{338}{126}{Parity and noncollinearity}
+\flowhead{225}{100}{Comparison of the upper trees at a first failure}
+\flowhead{72}{70}{Case $\gamma$}
+\flowhead{225}{70}{Case $\beta$}
+\flowhead{378}{70}{Case $\alpha$}
+\flowtext{72}{56}{One type or no descendant}
+\flowtext{225}{56}{Shared type, varying lists}
+\flowtext{378}{56}{Disjoint lists}
+\flowtext{72}{43}{Extend the common path}
+\flowtext{225}{43}{Follow the matched pairs}
+\flowtext{378}{43}{Decrease a positive weight}
+\flowtext{225}{12}{Common prefix through $\lfloor(a-1)/m\rfloor$
+\quad$\Longrightarrow$\quad contradiction at a genuine root}
+\end{picture}
+\endgroup
+\vspace{-4pt}
+\end{center}
+After the global reductions and the independent factor theorem,
+the induction treats the three cases in the order $\gamma,\beta,\alpha$.
+The final sections give examples, exact checks and conclusions.
+
+\paragraph{Scope and provenance.}
+Stanley's general question remains open, including the unrestricted
+cases $m=1,2$ and a bisecting edge with unequal rooted halves.
+Human and language-model collaborators developed and checked the
+arguments. The finite certificates were recomputed by exact arithmetic.
+There is no complete formal verification in Lean.

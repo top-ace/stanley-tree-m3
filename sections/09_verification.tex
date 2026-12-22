@@ -1,0 +1,64 @@
+\section[Exact verification]{Exact verification and reproducibility}\label{sec:verification}
+
+\paragraph{What enters the proof.}
+The only finite polynomial certificate needed is the eight-row
+calculation of Lemma~\ref{lem:small}. Its inputs, reductions and
+target columns are given in the proof. All other computations below
+test particular identities in the argument. The proofs of those
+identities apply without the computational bounds.
+
+\paragraph{Reproduction.}
+The accompanying directory \file{code/} is self-contained.
+From that directory run \file{python3 run.py} with Python 3.10 or
+newer. On Windows with Python in WSL, \file{run-wsl.cmd} invokes
+the same entry point. The checks use only the standard library,
+exact integers, rational numbers and modular arithmetic. There are no downloads, random seeds or computer algebra
+packages. A failed check exits with an error. If the manuscript
+is adjacent to that directory, the entry point also compares every
+printed certificate entry with the computed values.
+
+\paragraph{Finite certificate.}
+The generator in \file{trees.py} constructs each rooted type once
+by taking a nondecreasing multiset of smaller children with prescribed
+total order. The orders one through four give $1,1,2,4$ types.
+For every subset of the edges, it accumulates sizes from the leaves
+to the root, with a cut edge closing one component. This computes
+$P$ and $U$ directly. In \file{certificates.py} a part tuple of sum
+$h$ from a tree of order $r$ contributes to $T^{r-h}$ in $D$.
+The program forms the differences over the integers and finds their
+least and greatest surviving $T$-exponents before specialization.
+It checks that each leading coefficient survives, constructs $B_X$,
+and repeatedly divides by the monic $L_X$. Reading the remainders
+by columns gives the two polynomials in the table. The Euclidean
+algorithm gives monic gcd one in every row over $\F_{101}$.
+
+\paragraph{Independent checks of identities.}
+The following counts specify the tested cases, so a reproduction can
+distinguish a shortened run from the full one.
+\begin{itemize}
+\item \file{paths.py} uses all 486 rooted trees of orders one through
+nine. It verifies that their barred polynomials in \eqref{eq:DX}
+remain distinct within each order modulo $2,3,5,7$, checks 647
+consecutive segments in \eqref{eq:correctpath}
+and compares 1,697 derivatives in \eqref{eq:markpath}. Substituting the entire
+earlier upper polynomial for its off-path product would fail in nine
+of the segment checks. All three examples in Section~\ref{sec:examples}
+are also checked by edge subsets, including both trees of order 19.
+\item \file{marks.py} uses eleven rooted trees for 162 host
+comparisons in \eqref{eq:twohost}. Of these, 75 have negative
+budgets. The script checks ordinary squares against half the second
+derivative and mixed coefficients against mixed derivatives.
+Of 14 slices in \eqref{eq:triD}, nine have nonzero diagonal and four
+have nonzero lower corrections. These local tests do not require
+any equality of whole-tree invariants.
+\item \file{arithmetic.py} checks both expansions of
+\eqref{eq:pairfirst} for $3\le m\le20$. It compares \eqref{eq:K}
+with direct product variation at 1,140 nodes and checks the factor
+of two in Lemma~\ref{lem:jq} in 156 paired-product evaluations.
+It enumerates 1,363 affine subgroups with
+injective multiplier projection for moduli 2 through 24. It tests
+the degree bounds of Lemma~\ref{lem:resultant} at 290,690 admissible
+integer tuples with $1\le p\le300$. It also checks 55,252
+complementary sums in Lemma~\ref{lem:allcomplete}, grouping
+contributions by the resulting monomial with multiplicities retained.
+\end{itemize}

@@ -1,0 +1,1906 @@
+\section[Disjoint remainders and proof of the main theorem]{Eliminating disjoint remainder shapes}\label{sec:alpha}
+
+By Theorems~\ref{thm:gamma} and \ref{thm:beta} only case $\alpha$
+remains. At the first failure $k$ the two lists of upper types are
+disjoint. The last actual segments at $k$ are therefore disjoint
+by Lemma~\ref{lem:path}. We still have $mk<a$ and a common omitted
+prefix below $k$. We will follow successive changes without presuming
+that $k$ can be replaced by a later index in these hypotheses.
+
+\subsection{Records, weights and marked comparisons}
+
+Use $b_0=k<b_1<\cdots$ for successive actual positions at which the
+segment from the immediately preceding actual position is not common
+to all rows. Call such a position a record. Let $d_p$ be that
+segment's order and $W_{p,i}$ its rooted type. In the original ring
+and after geometric specialization, respectively, write
+\begin{align*}
+ R^{\rm orig}_{p,i}&=P_{W_{p,i}}(p_l t^l),&
+ h_p&=\min_{i,l}\vord(R^{\rm orig}_{p,i}-R^{\rm orig}_{p,l}),\\
+ R_{p,i}&=P_{W_{p,i}}(\xi t^l),&
+ u_p&=\min_{i,l}\vord(R_{p,i}-R_{p,l}).
+\end{align*}
+Minima are over all rows, on either side. By rooted separation and
+the value at $t=1$,
+\begin{equation}\label{eq:hu}
+                1\le h_p\le u_p\le d_p-2.
+\end{equation}
+Until otherwise stated use geometric coefficients, after all
+differentiations. Put $b=b_p$, $d=d_p$, $u=u_p$, $R_i=R_{p,i}$,
+$\gamma_i=[t^u]R_i$, $L_i=C_{i,b}=C_{i,b-d}R_i$ and $E_i=E_{i,b}$.
+We assume $2b<a$ and each previous step satisfies
+$b_l-b_{l-1}\le u_{l-1}$. Thus all earlier segment differences
+start at least at $d$. Write $A_i$ for the complete geometric $Q_i$.
+For $p\ge1$ put $b'=b_{p-1}$, $f=b-b'$, $u'=u_{p-1}$,
+$d'=d_{p-1}$ and $\gamma'_i=[t^{u'}]R_{p-1,i}$, using the prime
+on these local symbols for the preceding record. The two lists
+are distinguished by superscripts $+,-$. Then
+\[
+ u<d\le f\le u'<d'\le k,\qquad b\ge k+d .
+\]
+
+\begin{lemma}[Translation and moments]\label{lem:alphamom}
+Suppose marks in a branch are mutually exclusive and linear, with
+slopes $B_{l,i}$ common below $s_l\le k$. Work in the original
+variables or after geometric specialization. Add $t^{k-s_l}Z_l$
+to their scaled values and a free increment $x$ to $p_a$.
+Then the joint moments of total degree through $N$ in the columns
+\[
+ (A_i-A_*)/t^k,\qquad (B_{l,i}-B_{l,*})/t^{s_l}
+\]
+agree modulo $t^k$ between the lists. Stars denote the common
+prefixes below the stated orders. This holds also if the higher
+mark terms are common, in which case they are removed by a common
+translation in $x$.
+\end{lemma}
+\begin{proof}
+Before any translation by common polynomials, fixed powers of $t$
+and the increments other than $x$ permit only one power of $x$,
+since a baseline occurrence pays its full original weight, and each
+increment has a fixed displacement between cost and original weight.
+At a genuine root the constant term in the other increments starts
+with $-1$. The least total degree argument of Lemma~\ref{lem:inject}
+applies. Cross differences have order at least $k$, so $F$ vanishes
+below $mk$. When the smaller products are unequal, $[x^m]F$
+gives the same lower bound for their difference. They can be divided
+out to this precision as series over the field of rational functions
+in the increments since their values at zero increments have constant
+one. Subtract the common prefix, the common linear parts and any
+common higher terms in $x$, then add $t^k X$. Each branch factor
+is divisible by $t^k$. Before division the $X^l$ coefficients gained
+$kl$ beyond $mk$, so after dividing by $t^{mk}$ all positive
+$X$-coefficients agree modulo $t^k$. Newton's identities followed
+by coefficient extraction in the independent increments give all
+the moments. These arguments also allow rational costs after a common
+power substitution in $t$.
+\end{proof}
+
+We will repeatedly use two consequences of this proof. First, when
+the individual cross orders are known, their sum is the order of
+$F$ in every row and column by genuine-root evaluation, provided
+the free factors have a common constant layer and the leading product
+is nonzero. After cancellation of the common leading smaller factor
+the products of the leading cross factors are identical up to the
+orientation sign. Second, if the common starting order of differences
+is $r>0$ and the product order is $mr+\lambda$, scaling $x$ at $r$
+after a common translation gives monic products whose difference at
+order $\lambda$ is independent of the new root variable. Its positive
+root-variable coefficients are $O(t^{\lambda+r})$ by the extra cost
+of that variable. The smaller product difference has order at least
+$mr+\lambda$ from the highest $x$ row and cannot affect this comparison.
+
+\begin{lemma}[An interval from an earlier completion]\label{lem:alpharoom}
+Suppose the current segment lists are disjoint. With only
+$x=p_a,z=p_{a-b}$ free, let $w$ be the geometric order of $F$.
+Then $w\le m(d-2)$. For $m\ge4$,
+\begin{equation}\label{eq:shortbudget}
+                 a\ge mb+s+1-w+k>m(b-d)+k .
+\end{equation}
+For $m=3$ one has the stronger inequality
+\begin{equation}\label{eq:longbudget}
+                      a\ge (m+1)b+s+2-w .
+\end{equation}
+In fact \eqref{eq:longbudget} holds for all $m\ge3$.
+\end{lemma}
+\begin{proof}
+At every $l<b$ the slope $E_{i,l}$ is common below $d$ by
+\eqref{eq:geopath}--\eqref{eq:georeturn}, since all earlier segment
+products are common there, the omitted prefix is common, and only
+quotient coefficients below $d$ can contribute. This includes
+missing positions. At $b$ the slope is $L_i$ below $d$.
+Each cross factor therefore starts with $z$ times a nonzero scalar
+at order at most $d-2$ by \eqref{eq:hu} and the equal value at one
+for each pair. Freeing a further $Y_l=p_{a-l}$ for any $0<l<b$
+does not change these leading terms. The first product is
+a nonzero multiple of $z^m$ after removing the smaller factor.
+In the original coordinates the terms of $z$-degree less than $m$
+through order $w$ vanish. To see this, evaluate at the constant
+part of the root at the least such degree and compare the least $Y_l$-power
+using the original interval. The $x^m$ row consequently gives
+agreement of the smaller products through $w$, since $s<a$ and
+they use at most one such high mark. Divide by this common unit.
+The first layer of the large product difference is exactly
+$\delta z^m$, $\delta\ne0$, because its total mark degree is at most
+$m$. With the smaller product restored the pure $z^m$ term remains.
+
+Put $l=a-mb-s-1+w$. The lower weight bound gives $l\ge0$.
+If $l<b$, complete $z^m$ by $Y_l$ (meaning $x$ if $l=0$) in
+$U_T$ at remaining weight $w$. Completing a low variable would use
+an earlier layer, completing $z$ needs fewer than $m$ copies, and
+completing $Y_l$ gives the nonzero term alone. If $l=b$, use
+$z^{m+1}$, with only one ordinary completion by $z$. Thus $l\ge b+1$.
+Using only the exclusions $l<k$ already gives \eqref{eq:shortbudget}.
+This argument still works with geometric coefficients because,
+after coefficient extraction, completion by an unmarked variable multiplies
+the corresponding earlier weight by $\xi$ and raises its $t$-degree
+by the missing size.
+\end{proof}
+
+For $m\ge5$ at a later disjoint record,
+$m(b-d)+k-2(b+u)\ge(m-1)k-2d-2u>0$.
+At $b=k$ and $m\ge4$ we have $2(k+u)<a$ directly.
+The stronger estimate \eqref{eq:longbudget} even gives
+$2(b+u)<a$ at every later disjoint record for $m=4$ since
+$b>2d$. We will also give a coefficient proof for four branches
+using only \eqref{eq:shortbudget}, to track the repeated-mark
+boundary independently.
+
+For three branches at a disjoint record, $a-2b>k$ by $a>3k$
+at the start and $a-2b\ge2b-3d+s+8>k$ subsequently.
+For four at a later disjoint record even \eqref{eq:shortbudget}
+gives $a-2b>2b-4d+k\ge3k-2d>k$.
+Thus throughout a proposed step $1\le e_0\le u$ we may take
+\begin{equation}\label{eq:localbudgets}
+ r=a-b-e_0>b,\quad 2r>a-b,\quad 3r>a,\qquad
+             g=a-2r=2(b+e_0)-a<e_0 .
+\end{equation}
+For $m\ge5$ these follow immediately from $2(b+u)<a$.
+For $m=3,4$ use $a>2b+k$, $b\ge k>e_0$, which also gives
+$2a>3b+3e_0$. The relevant proper descendants are comparable with the
+subtree at $b$ because $r>b$, and inside it form a chain because
+$2r>a-b$, even when $2r\le a$. Throughout this interval
+$I_l=n_{i,a-l}$ is a common zero or one by Theorem~\ref{thm:onecut}.
+We use $Y_{i,l},V_{i,l}$ also in the extended range when $I_l=1$.
+
+\subsection{Reading two successive segments}
+
+Put $v_l=p_{a-b-l}$ for $0\le l\le e_0$, so $v_0=z$, $v_{e_0}=v$.
+Let $B_{l,i}=\dd_{v_l}Q_i$ and $B_i=B_{e_0,i}$. If a variation
+occurs at $b+e_0$, assume it is the first one following $b$ and
+write $T_i$ for the entire upper tree of order $e_0$ measured from
+the descendant at $b$. Its type is equivalent to the type of the last
+new segment since intervening segments are common.
+
+\begin{lemma}[Geometric expansion]\label{lem:alphaexp}
+For $l<e_0$ there are common series $G_l$, $G_0=1$, such that
+$B_{l,i}=L_iG_l+O(t^{d+l})$. At a new variation one has
+\begin{equation}\label{eq:alphaB}
+ B_i=L_i\bigl(S_i-\one_{e_0=u}t^u\gamma_i\bigr)+O(t^{d+e_0}),
+ \qquad S_i-S_j=P_{T_i}-P_{T_j},\qquad S_i(0)=1 .
+\end{equation}
+If there is no variation through $e_0=u$, the same formula holds
+with a common $G$ in place of $S_i$, possibly with $G(0)=0$.
+At the initial record
+$E_i=L_i+C+t^k\theta_i$, $\theta_i=[t^k]P_i$, for a common $C$.
+At subsequent records
+\begin{equation}\label{eq:alphaE}
+ E_i=L_i+C+t^f D_1(t)\gamma'_i+O(t^{d+u}),
+                       \qquad D_1=0\quad\text{if }f<u' ,
+\end{equation}
+where $C,D_1$ are common.
+\end{lemma}
+\begin{proof}
+Divide the common omitted prefix at the cut by $L_i$. The descendant
+at $b$ has common omitted layers below $u$ and variation $-\gamma_i$
+up to a common term at $u$. For a mark $v_l$ inside that descendant
+the highest-vertex formula therefore gives a common $G_l$ until
+the first varying segment. At $e_0$ the new upper tree contributes
+its $Q$, with geometric completed part depending only on order,
+and the root supplies the indicated correction if $e_0=u$.
+On the way up, all side trees avoid $v_l$. The first possible
+completion derivative has weight $d+l$, proving the first two formulas.
+The initial expression for $E_i$ is \eqref{eq:geopath} and
+\eqref{eq:georeturn} at $k$.
+
+For \eqref{eq:alphaE}, expand along the path, retaining the product
+$L_i$ and the derivatives of completed components at the earlier
+hosts. An actual position $l<b'$ costs at least $f+d'>d+u$.
+At $b'\le l<b$ the completion derivative costs $b-l\in[d,f]$.
+If completion itself supplies $z$, it reads the omitted layer at
+$b-l$ of the host. Division by $C_{i,l}$ of the common original
+prefix gives a common coefficient except at $l=b',f=u'$, where
+the variation is $-\gamma'_i$ up to a common term.
+If $z$ belongs to the omitted part, geometric completion uses
+$\xi$ times the sum of the derivative coefficients, that is, its
+value at $t=1$, multiplied by $t^{b-l}$. These sums agree.
+Indeed start at $b$ with derivative one. At each earlier host the
+omitted derivative at one multiplies the next full derivative by
+the corresponding segment's omitted value at one, fixed by size.
+The full derivative there is $(1+\xi)$ times the omitted derivative
+plus the directly completed layer just computed. Descending to
+$b'$ in position, only the last direct layer can vary. The outer
+path products for all these contributions need only their common
+parts below $u$, since the contributions cost at least $d$.
+This proves \eqref{eq:alphaE}.
+\end{proof}
+\begin{lemma}[Two marks and the highest available vertex]\label{lem:twohigh}
+Under \eqref{eq:localbudgets}, consider $v=p_r$ and $Y=p_{r+L}$
+for $0<L<e_0$. Use ordinary coefficients with the two marks initially
+zero and all unmarked variables scaled. The maximal residual weights
+in $[v^2]Q_X,[vY]Q_X,[Y^2]Q_X$ are respectively
+\begin{equation}\label{eq:budgets}
+                    g,\qquad g-L,\qquad g-2L .
+\end{equation}
+A negative budget gives zero. Each coefficient is obtained by a
+triangular recursion using only the linear coefficients through its
+own budget and the common off-path factors at these weights.
+If the segment at $b+e_0$ varies, put
+$\tau_{ij}=\vord(P_{T_i}-P_{T_j})$ for different types.
+All three coefficients agree within a type. Between different types
+their differences have order at least $\tau_{ij}$.
+The coefficients using two marks earlier than $v$ are common on
+all rows. With no new variation all these quadratic coefficients
+are common on all rows.
+\end{lemma}
+\begin{proof}
+In the descendant at $b$ no two marks fit since $2r>a-b$.
+Each possible highest vertex of an enclosing descendant is on the
+path back to the original root, since $r>b$. At a host of order $M$
+let $S$ be its off-path product, and denote the child's ordinary
+linear coefficients by $A_v,A_Y$ and quadratic ones by $D_{vv}$,
+$D_{vY},D_{YY}$. No off-path factor contains either mark.
+Writing $\mathcal C_l(F)=F+R_l(F)$ on inputs of weight below $l$
+and interpreting absent inputs and negative layers as zero, the new
+quadratic coefficients are
+\begin{align}
+ D'_{vv}&=\mathcal C_{M-2r}(S D_{vv})+[S A_v]_{M-2r},\notag\\
+ D'_{vY}&=\mathcal C_{M-2r-L}(S D_{vY})
+                  +[S A_v]_{M-2r-L}+[S A_Y]_{M-2r-L},\label{eq:twohost}\\
+ D'_{YY}&=\mathcal C_{M-2r-2L}(S D_{YY})+[S A_Y]_{M-2r-2L}.\notag
+\end{align}
+Here $R_l$ is applied before specialization. The slice notation means
+the actual layer, including its $t$-power. The omitted terms have
+both marks already. Completion either preserves both, or makes the
+second one, in the mixed case with either size as the completed part.
+For equal sizes the latter possibility is counted just once.
+In particular $[v^2]Q_X=\tfrac12(\dd_v^2Q_X)|_{v=Y=0}$ after also
+setting the other mark to zero, while $[vY]Q_X$ uses the mixed
+derivative without a factor of two. The same halving applies to
+$Y^2$. Since $M\le a$ these formulas give \eqref{eq:budgets}.
+
+All budgets are at most $g<e_0\le u<d$. The first upward multiplication
+uses $R_i$ with a common prefix below $u$, and each preceding segment
+is common below $d$. At a host reached on the way up,
+$M-(r+L)\ge d+e_0-L>g$, so neither linear coefficient can be changed
+by completion at the weights being read. They can therefore be read
+backwards from the top by dividing by these common units. The
+earlier mark has a common linear part through $g$ by
+Lemma~\ref{lem:alphaexp}. For $v$ the corresponding layers agree
+within each $T$ and across all rows strictly below the first
+differing layer.
+The baseline derivative agrees with the linear coefficient there
+since $g<r$. Thus \eqref{eq:twohost} is linear in the data being read
+and never lowers a difference order. For two distinct earlier
+marks of sizes $r+L_1,r+L_2$ replace the residual index in the
+mixed row of \eqref{eq:twohost} by $M-2r-L_1-L_2$. The two direct
+terms now read the linear coefficients of these earlier marks only
+through $g-L_1-L_2<e_0$. Both inputs agree, so the mixed row also
+agrees, starting from zero in the descendant at $b$.
+\end{proof}
+
+We will need the precise triangular diagonal of this calculation.
+When $g\ge0$ set $w_l=p_{r+l}$ for $1\le l\le g$, and put
+$D^{[0]}=[v^2]Q_X$, $D^{[l]}=[vw_l]Q_X$.
+Write $b_q=[t^q v]Q_X$ after setting the other named marks to zero.
+For every row difference $\delta$ we have
+\begin{equation}\label{eq:triD}
+ \delta D^{[g-q]}=t^q\delta b_q+
+        \sum_{i<q}T_{qi}(t)t^i\delta b_i,\qquad 0\le q\le g,
+\end{equation}
+with common regular coefficients. In fact a host supplying both marks
+has order at least $a-q$, so at a proper host the residual budget
+is strictly smaller than $q$. At the original root only completing
+$w_{g-q}$ from the linear $v$ coefficient can use $b_q$, with
+coefficient one. At $q=g$ the repeated mark is completed once.
+The other linear coefficient is common at the required layers.
+Formula \eqref{eq:twohost} proves \eqref{eq:triD} inductively.
+
+\begin{lemma}[Another variation in the geometric range]\label{lem:geomnext}
+At every disjoint record satisfying the preceding spacing conditions
+and \eqref{eq:localbudgets} for $1\le e_0\le u$, a next varying
+segment occurs by $b+u$.
+\end{lemma}
+\begin{proof}
+Suppose none occurs. Use $z,v=v_u$ and at a later record also
+$z'=p_{a-b'}$. The last two of \eqref{eq:localbudgets} ensure that
+the only additional term possible is $v^2$. It is common by
+Lemma~\ref{lem:twohigh}. Apply Lemma~\ref{lem:alphamom} at costs
+$k-u,k-u$ and, if needed, $k-u'$.
+The normalized slopes and unmarked column have matching joint moments
+through degree $N$ modulo $t^k$. In particular the constant columns
+$\gamma,\gamma'$ (or $\gamma,\theta$ initially) have matching
+joint moments to that degree.
+
+Choose $C_*$ to be the common prefix of $C_{i,b-d}$ below $d$
+(or the full common product at the start). Subtract common terms
+from $(GE_i-B_i)/(C_* t^u)$. The result is a regular linear
+combination of the normalized slopes and a constant.
+By Lemma~\ref{lem:alphaexp} it equals, modulo $t^d$,
+\[
+ R_i\gamma_i+
+ \begin{cases}
+   t^{k-u}(G/C_*)\theta_i,&p=0,\\
+   t^{f-u}D_*(t)\gamma'_i,&p>0 .
+ \end{cases}
+\]
+In powers of this expression involving the second term, replace
+$R_i$ by its common prefix below $u$. The loss starts at $k$ or
+$f$, both at least $d$. The resulting terms cancel by the joint
+moments at cost zero. Thus
+\begin{equation}\label{eq:extramoment}
+       \left\langle(R\gamma)^l\right\rangle=0\bmod t^d
+                                     \qquad (1\le l\le N).
+\end{equation}
+Taking degree $u$ for $l=N$ gives $N\langle\gamma^m\rangle=0$
+after the lower moments cancel. Newton's identities therefore match
+the two lists of $\gamma$.
+
+Now free both $z,v$ as independent increments $Z,V$ at cost zero.
+For different residues $\gamma$ the leading cross factor has direction
+$L_0=Z+(G(0)-1)V$, at order $u$. For equal residues the direction
+is $L_1=Z+G(0)V$, at the actual contact order below $d$ of the
+segment difference, by \eqref{eq:alphaB} and \eqref{eq:alphaE}.
+The possible quadratic term is common. The two directions are
+not proportional. Thus all groups of equal residues have a common
+size $n$ on each side, by the common leading product
+$\Phi=c L_0^{m-n} L_1^n$, $c\ne0$.
+Let the first order be $mu+\lambda$. Here $\lambda>0$ since each
+residue occurs opposite itself. Translate by the common prefix,
+including the common quadratic, and divide each factor by $t^u$.
+The normalized monic product difference starts at $\lambda$ with
+constant-in-$X$ coefficient $\Phi$. Group the factors by residue.
+Their moduli at $t=0$ are coprime powers of linear polynomials in
+$X$ over $\Q(\xi,Z,V)$, with root differences
+$(\gamma_i-\gamma_j)L_0$. A first difference before $\lambda$
+is impossible by reducing modulo each group power.
+At $\lambda$ the group difference is $\Phi$ times the inverse of
+the other powers modulo its own. In the least residue group in a
+real embedding, its $X^{n-1}$ coefficient is a nonzero scalar times
+$L_1^n/L_0^{n-1}$, for the order-$n-1$ Taylor terms in the inverse
+all have the same sign after removal of their common direction.
+But this coefficient is the difference of sums of normalized factors,
+a polynomial in $Z,V$. Thus $n=1$.
+
+Each matched-residue pair consequently has contact $u+\lambda<d$.
+Write $\delta_i=[t^{u+\lambda}](R_i^+-R_i^-)\ne0$ in that pairing.
+The positive $X^{m-1}$ coefficient at the first layer gives
+$\sum_i\delta_i=0$ by taking the $Z$ coefficient.
+At $u+\lambda$ in \eqref{eq:extramoment}, each paired difference
+of $R^l$ contributes $l\delta_i$. We obtain
+$\sum_i\gamma_i^l\delta_i=0$ also for $1\le l\le N$.
+Vandermonde inversion contradicts the nonzero differences.
+\end{proof}
+\subsection{What a shared type at the next cut would imply}
+
+Assume that the next varying position is $b+e_0$ with
+$1\le e_0\le u$. Put
+$\sigma=\min_{i,j}\vord(S_i-S_j)$, $\xi_i=[t^\sigma]S_i$.
+For different new types their contact is
+$\tau_{ij}=\vord(S_i-S_j)\le e_0-2$.
+Use the two free increments $z,v$ and set other variables at the
+geometric baseline. At the initial record we may also keep the
+intermediate increments $v_l$ for $0<l<e_0$.
+
+\begin{lemma}[Multiplicity at a new cut]\label{lem:alphamatch}
+If a type of $T$ occurs on both sides, the lists match with all
+types distinct. In this indexing put
+$p_i=\vord(L_i^+-L_i^-)$ and $r_i=\sum_{l\ne i}\tau_{il}$.
+The first product order $w$ is
+\begin{equation}\label{eq:alphaorder}
+ w=p_i+r_i,\qquad u\le p_i\le d-2 .
+\end{equation}
+Either $e_0=u$ and $p_i=u$ for all $i$, or the corrections
+$\one_{e_0=u}t^u\gamma_i$ in \eqref{eq:alphaB} agree within pairs.
+\end{lemma}
+\begin{proof}
+For different types the cross leading term has order $\tau_{ij}$,
+and is $v$ times a polynomial with nonzero constant, possibly with
+linear terms from \eqref{eq:twohost}. For identical types the leading
+term has the order $p$ of the old $L$ difference and is a nonzero
+scalar times
+\[
+ Z_*+\epsilon v,\qquad
+ Z_*=\sum_{l<e_0}G_l(0)v_l,\qquad
+ \epsilon=1-\one_{e_0=u,\ p=u}.
+\]
+For just two marks take $Z_*=z$. This follows from
+\eqref{eq:alphaB}, since $L_i(0)=1$, and within-type quadratic
+coefficients agree. The $z$-degree in the common leading product is
+the number of equal types on the opposite side. Thus every type
+occurs with the same multiplicity $c_0$ on both sides.
+If $m=3$, necessarily $c_0=1$.
+
+For completeness suppose $c_0>1$. Retain just $z,v$.
+Let $q$ be the largest contact between different new types. Among
+a cluster agreeing below $q$ with at least two types choose the one
+with smallest coefficient at $q$ in a real embedding, say $J$.
+The sum $\sum_{K\ne J}c_0/[t^q](S_K-S_J)$ in that cluster is
+nonzero. If two rows of this type on one side have different current
+segments, their old $L$-difference starts at $p_0<d$ with
+$p_0\ge u>q$. Their exact roots differ from order $p_0$ and the
+leading difference at $v=0$ is a nonzero multiple of $z$.
+As in Lemma~\ref{lem:highcol}, the ratio of genuine-root evaluations
+must be $1+O(t^{p_0})$. After removing total powers of $t$, within-type
+ratios are regular at $v=0$ since the leading denominator has a
+nonzero $z$ term there. Between-type ratios start at one, with first
+possible change at $p_0-q$. At this order the pole at $v=0$ has
+residue the indicated nonzero sum times a nonzero scalar and $z$.
+A quadratic term in $v$ does not change this residue. No within-type
+ratio can cancel it. Hence on each side the current segment in type
+$J$ is fixed, so all same-side roots in the type agree below $d$.
+The two sides have old contact $p<d$. Adding $t^p X$ to one genuine
+root yields a first layer proportional to $X^{c_0}-(X+D)^{c_0}$,
+$D\ne0$, because all outside leading factors match. It must be
+independent of $X$, impossible for $c_0>1$.
+This proves the multiplicity and \eqref{eq:alphaorder}.
+Finally each row has only one linear factor with a $z$ term. The
+lowest total-degree part of the product therefore gives common
+$\epsilon$, proving the alternative.
+\end{proof}
+
+\begin{lemma}[Recovering a path factor at the initial record]\label{lem:affpath}
+For $b=k$ there is an affine combination $\widehat L_i$ of
+$A_i,B_{0,i},\ldots,B_{e_0-1,i}$ over $\Q(\xi)[[t]]$ such that
+$\widehat L_i=L_i+O(t^{d+e_0})$.
+\end{lemma}
+\begin{proof}
+Write $h=k-d$. For any row difference $\delta$ put
+$a_q=[t^{k+q}]\delta P_X$. Then
+\begin{align}
+ \delta A&=\sum_{q\ge0}t^{k+q}a_q,\notag\\
+ \delta B_l&=G_l\delta L+
+       \sum_{q=0}^l K_{l-q}(t)t^{k+q}a_q,\quad 0\le l<e_0,\label{eq:convpath}\\
+ K_r(t)&=\one_{r=0}+
+ \sum_{\substack{1\le j\le\min(h,r)\\I_j=1}}
+             Q_{V_j}(t)\{1/C_j\}_{r-j} .\notag
+\end{align}
+The root and positions $1,\ldots,h$ in \eqref{eq:geopath} give this
+convolution on expanding the common inverses. At and below $k$
+the host prefixes through $l$ are common inside the descendant at
+$k$. The term at $k$ uses $Q_{V_k}$ with difference $\delta L$.
+For a lower actual position let $T$ be its local upper tree inside
+that descendant. The full upper factor has difference
+$\delta L\,Q_T$, since in \eqref{eq:georeturn} terms from positions above
+$k$ are common and the remaining off-path products contain $L$,
+including the term completing the local upper tree at $k$. Thus
+the contribution is exactly $G_l\delta L$, which proves
+\eqref{eq:convpath} also for missing $l$.
+
+Choose $c_0=1$ and recursively $\sum_{r=0}^q c_{q-r}K_r=1$.
+Then
+\[
+ \sum_{l=0}^n c_{n-l}\delta B_l-\delta A
+      =M_n\delta L+O(t^{k+n+1}),\qquad M_n=\sum_{l=0}^n c_{n-l}G_l .
+\]
+Some $M_n$ is a unit for $\max(0,e_0-h-1)\le n\le e_0-1$.
+Indeed $K_r(0)=I_r$ through $h$ and is zero afterwards, and
+\[
+ M_{e_0-1}(0)+\sum_{r=1}^{\min(h,e_0-1)}I_rM_{e_0-1-r}(0)
+                            =\sum_{l<e_0}G_l(0)\ge1 .
+\]
+At that $n$, $k+n+1\ge d+e_0$. Divide by $M_n$ and add a common
+term fixed using one reference row.
+\end{proof}
+
+\begin{lemma}[Separation of one pair]\label{lem:isolate}
+Suppose the two lists match as in Lemma~\ref{lem:alphamatch}.
+Assume we have columns $\widehat L,B$ with
+$\widehat L_i^\pm(0)=1$, $\vord\nabla\widehat L_i=p_i$, and
+\[
+ B_i^\pm=S_i^*\widehat L_i^\pm+O(t^{d+e_0}),\qquad
+                  \vord(S_i^*-S_j^*)=\tau_{ij}\quad(i\ne j).
+\]
+Then it is impossible that all polynomial moments of these columns
+through total degree $N$ agree modulo $t^{w+1}$.
+\end{lemma}
+\begin{proof}
+Fix an index $j$ and take $\prod_{l\ne j}(B-S_l^*\widehat L)$.
+At the pair $j$ the difference is
+$((\widehat L_j^+)^N-(\widehat L_j^-)^N)
+ \prod_{l\ne j}(S_j^*-S_l^*)+O(t^{w+1})$.
+It has order exactly $p_j+r_j=w$ in characteristic zero.
+Replacing a factor of order at most $e_0-2$ by an error of order
+$d+e_0$ costs more than $p_j$. At every other index $i$ the
+self-factor gives order at least $d+e_0+r_i-\tau_{ij}>w$.
+The required signed sum cannot vanish.
+\end{proof}
+
+For mutually exclusive marks, the hypotheses about moments in the
+last lemma are supplied as follows. At the first layer the evaluated
+product has lowest total increment degree $m$ excluding $x$.
+Thus every term below that degree vanishes through $w$ before
+evaluation by the original interval and induction on increment degree.
+Any retained smaller product has at most one such mark when all are
+larger than $a/2$, so the $x^m$ row allows division by the common
+smaller factor through $w$. The monic products in $x$ now agree in
+every positive coefficient through $w$. Newton's identities and
+polarization give all moments of $A$ and the linear columns through
+degree $N$ modulo $t^{w+1}$, also for integral affine combinations.
+For $b=k,m\ge4$ this applies with $\widehat L$ from
+Lemma~\ref{lem:affpath}. When the correction in \eqref{eq:alphaB}
+is paired, absorb it into $S_i^*$, preserving $\tau_{ij}$.
+Then Lemma~\ref{lem:isolate} excludes this alternative at $b=k$.
+\subsection{Directions and opposite vertices for \texorpdfstring{$m\ge4$}{four or more branches}}
+
+\begin{lemma}[A direction list]\label{lem:hull}
+Let $m\ge4$ distinct noncollinear points in a plane over a purely
+transcendental extension of $\Q$ admit the following completion. At each point take the
+unoriented directions to the other $m-1$ points with multiplicity.
+Adding one direction at each point gives the same list of size $m$.
+Then $m=4$ or $6$. The points are an invertible affine image of a
+regular polygon. With circular indices modulo $m$, directions are
+indexed by $i+j$ and the missing direction at $i$ has index $2i$.
+\end{lemma}
+\begin{proof}
+Use a real embedding and let $h$ be the number of convex hull vertices,
+$D$ the number of actual directions. Write $\mathbf P_i$ for the hull vertices in circular order.
+At a vertex the directions to the other vertices are distinct, so $D\ge h-1$. If $D=h-1$, both
+parallel supporting lines for every direction would contain edges,
+since no vertex misses an actual direction. This requires
+$2(h-1)\le h$. In general each singleton supporting line accounts
+for a missing direction at a vertex. The other supports are the $h$
+edge lines. Thus $2D-h\le h$, whence $D=h$ and every missing direction
+at a vertex is a singleton support.
+
+A point inside an edge would give from another vertex a ray leaving
+through the interior of that edge, in a direction neither to a vertex
+nor on the singleton support. If a point lies inside the hull, every
+ray from a vertex through it must meet another vertex. Reversal of
+rays about that point preserves circular order and is a fixed-point-free
+involution, so it pairs vertices half a turn apart. These diagonals
+can meet in at most one point, and then $m=h+1$. At that point
+$h/2$ directions occur twice. The common list would have size at
+least $h+h/2>h+1$. Hence $m=h$.
+
+Number the directions in angular order modulo $\pi$. At vertex $i$
+the directions to $i+1,\ldots,i-1$ are consecutive, the missing one
+outside the interior angle. If $a_i$ indexes the outgoing edge, then
+$a_i=a_{i+1}+m-2\bmod m$, since it is last at the next vertex.
+Thus a chord has index $a_0+i+j-1$. Relabel by subtracting $a_0-1$.
+For $e_i=\mathbf P_{i+1}-\mathbf P_i$, the three-step chord is parallel to its
+middle edge, giving $e_{i-1}+e_{i+1}=\lambda_i e_i$.
+The four-step chord is parallel to the middle two-step chord
+(the zero chord also satisfies the determinant equation).
+Thus $(\lambda_{i-1}-1)e_{i-1}+(\lambda_i-1)e_i$ is parallel to
+$e_{i-1}+e_i$, yielding a constant $\lambda$. The recurrence
+matrix has determinant one and order exactly $m$, since a shorter period
+would repeat an oriented convex edge direction. Its eigenvalues are
+reciprocal primitive $m$th roots of unity. The trace belongs to
+the rational function field, hence is a rational algebraic integer
+strictly between $-2$ and $2$. This leaves $m=4,6$.
+Solving the recurrence and summing the edges gives a constant plus
+two independent vector multiples of $\omega^i,\omega^{-i}$,
+the asserted affine polygon.
+\end{proof}
+
+\begin{lemma}[Lifting the directions]\label{lem:directionslift}
+Let $m\ge4$ and suppose a varying segment following a disjoint
+record has matched types as in Lemma~\ref{lem:alphamatch}.
+Use the new mark with slope $B$ of first differing order $\sigma$
+and an old mark with slope $J$ of first differing order $r_0>\sigma$.
+Assume all these marks are mutually exclusive, each old cross
+difference occurs by order $k-2$, and the first values $\beta$
+of $J$ differ within at least one new pair. Write $\xi_i=[t^\sigma]S_i$.
+The first values of $B$ equal $\xi_i$ up to a common shift.
+Then $m=4$ or $6$ and the lists admit circular orders for which
+all sums of opposite vertices, in both lists, agree modulo
+$t^{r_0+1}$ in the normalized coordinates
+\begin{equation}\label{eq:liftpoints}
+  \mathbf P_i=\bigl((B_i-B_*)/t^\sigma,\ (J_i-J_*)/t^{r_0}\bigr).
+\end{equation}
+Here stars are common lower parts, with a common term of the first
+varying order subtracted if necessary to give the indicated residues.
+A third mutually exclusive column, normalized by its
+first varying order $u_*\le r_0$, may be included in this conclusion.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:alphamom} the joint moments of the residue points
+$(\xi_i,\beta_i^\pm)$ of \eqref{eq:liftpoints} through degree $m-1$ match.
+The first coordinate varies, and two points with equal first
+coordinate differ in the second. Thus the points are noncollinear.
+If a point is shared, remove one copy on each side. The remaining
+$m-1$ points match by Newton's identities on a generic linear projection
+and monic factorization. Otherwise the two supports are disjoint.
+
+We first analyze the matched point lists, allowing repetitions.
+Use costs $1$ for the old mark and $r_0+1-\sigma$ for the new,
+with increment variables $Z,V$. Every cross difference has order
+$r_0+1+\lambda_{ij}$ with
+$\lambda_{ij}=\vord(\mathbf P_i^+-\mathbf P_j^-)$ (minimum of coordinate orders),
+because the old column ensures $r_0+1+\lambda_{ij}<k$.
+Hence the unmarked parts do not contribute. Put
+$\lambda=\sum_j\lambda_{ij}$, independent of row or column by the
+root comparison. Translate and scale at $r_0+1$. Taking total
+degree $m$ after scaling and using the positive-root-power
+precision following Lemma~\ref{lem:alphamom} gives
+\begin{equation}\label{eq:liftproduct}
+ \Delta\prod_i (X+\mathbf P_i\cdot(V,Z))
+     \equiv D(V,Z)\pmod{t^{\lambda+r_0+1}},
+                       \qquad \vord D=\lambda .
+\end{equation}
+In fact evaluating at the linear roots gives the nonzero cross
+product at order $\lambda$. Denote that leading form by $\Phi$.
+
+For each distinct residue point $P$ of multiplicity $n_P$ let
+$l_P=P\cdot(V,Z)$. Reduction at that group as in
+Lemma~\ref{lem:geomnext} gives its product difference at $\lambda$
+as
+\[
+ \Phi\prod_{Q\ne P}(X+l_Q)^{-n_Q}\pmod{(X+l_P)^{n_P}} .
+\]
+The coefficient of $X^{n_P-1}$ is a polynomial in $V,Z$.
+For any line of residue points take an endpoint $P$ in a real
+embedding, and let $D_l$ be the linear form for its direction.
+In the Taylor coefficient of degree $n_P-1$ the highest pole along
+$D_l$ has order $n(l)-1$, where $n(l)$ counts all entries on
+the line. Indeed assigning the full Taylor degree to on-line
+factors gives that order, with all contributions of one sign after
+removing the common off-line factors. Thus $D_l^{n(l)-1}$ divides
+$\Phi$. If a point of multiplicity $n\ge2$ sees $d_1\ge2$ directions,
+these lines force degree at least $m-n+d_1(n-1)$.
+This exceeds $m$ except when $d_1=n=2$. In that case a joining
+line between one other point on each of the two lines adds a third
+direction and at least one degree. Thus no point repeats.
+The leading products now give each point the directions to the
+other $m-1$ points plus one reduced direction for the same point
+on the opposite side. Lemma~\ref{lem:hull} applies.
+
+Consider instead disjoint point lists. We claim the $\xi_i$ are
+distinct. Give the old mark cost zero and the new one
+$r_0-\sigma-1/2$. Between different $\xi$ values the leading
+direction is $V$ alone. Between equal ones disjointness makes
+the $\beta$ values different, giving $Z$ alone. Group after
+scaling at $r_0-1/2$ by the common multiset of $\xi$. In a least
+group of size $n$ the coefficient of $X^{n-1}$ in its first possible
+difference is a nonzero scalar times the leading cross product
+divided by $V^{m-1}$, by the same Taylor calculation with all
+points on one line. Polynomiality requires at least $m-1$ copies
+of $V$, whereas a row of multiplicity $n$ gives $m-n$. Hence $n=1$.
+The leading product has the same degrees in $V,Z$ in every row,
+so the same multiplicity holds in every group.
+Write $c_i=(\beta_i^+-\beta_i^-)/2$, $b_i=(\beta_i^++\beta_i^-)/2$.
+The moments involving the first three powers of $\beta$ give
+\[
+ c_i=D_0/\prod_{j\ne i}(\xi_i-\xi_j),\qquad
+ b_i=A+B\xi_i,\qquad c_i^2=q(\xi_i),\quad\deg q\le2 .
+\]
+Indeed the weighted sums against $1,b,3b^2+c^2$ vanish through
+powers $m-2,m-3,m-4$ of $\xi$, respectively. Here $D_0\ne0$.
+By Lemma~\ref{lem:polygon} these are two disjoint affine polygons,
+one with parameters $s_0\omega^i$, the other $s_0^{-1}\omega^j$
+after reversing its order. In coordinates $(s,s^{-1})$ the
+direction joining $s,t$ is $(1,-1/(st))$, so it depends only on
+$i+j$, with $m$ different directions in each row. We again have
+$m=4,6$. Return from the auxiliary half-integral costs to costs
+$1$ and $r_0+1-\sigma$ on the old and new marks, respectively.
+All cross differences now have order $r_0+1$, since no two opposite
+residue points coincide. Translation at this order and extraction
+of total degree $m$ gives \eqref{eq:liftproduct} with $\lambda=0$.
+
+In both cases the reduced linear factors in every row have distinct
+plane directions indexed by $i+j$. If a third coordinate is used,
+give its mark cost $r_0+1-u_*$. A pair of coincident plane residues
+is the only factor per row whose extra order could decrease.
+If a decrease occurred the equality of row orders would force one
+in every row. Each leading product would then have a single pure
+third-variable factor. Cancel it and set that variable to zero.
+All vertices would have identical lists of the other $m-1$
+directions, contradicting the missing direction $2i$ of
+Lemma~\ref{lem:hull}. Thus no extra order decreases and every
+reduced factor retains its nonzero plane projection.
+Equation \eqref{eq:liftproduct} holds in all coordinates with the
+same precision.
+
+Evaluate at each linear root and divide by $t^\lambda$.
+The products of the linear forms of
+$t^{-\lambda_{ij}}(\mathbf P_i^+-\mathbf P_j^-)$ agree modulo $t^{r_0+1}$ up
+to sign. In one row set a chosen form to zero by solving for a
+variable whose coefficient is a unit. In another row all other
+forms reduce to nonzero polynomials on this hyperplane, since their
+plane directions differ. Their product has order zero. Therefore
+the corresponding form vanishes modulo $t^{r_0+1}$ on the hyperplane.
+This proves parallelism to that precision, including in three
+coordinates. Restoring powers of $t$ preserves it.
+
+Over a constant extension write the finite Fourier expansions
+$\mathbf P_i^+=\sum_l U_l\omega^{il}$,
+$\mathbf P_j^-=\sum_l V_l\omega^{jl}$, with indices modulo $m$.
+For each $n$ all $\mathbf P_i^+-\mathbf P_{n-i}^-$ are parallel. Taking Fourier
+coefficients and putting $q=\omega^{-n}$ gives
+\[
+ (U_1-q V_{-1})\wedge(U_l-q^l V_{-l})=0\bmod t^{r_0+1}.
+\]
+For $2\le l\le m-2$ the exponents $0,1,l,l+1$ are distinct
+modulo $m$. Thus all four coefficients vanish, and $U_l=V_{-l}=0$
+to this precision since $U_1,V_{-1}$ have independent plane
+projections modulo $t$. The first moments give $U_0=V_0$.
+Opposite indices in the even polygon now sum to $2U_0$ on both
+sides. This proves the assertion.
+\end{proof}
+\begin{prop}[Preservation of disjointness with linear marks]\label{prop:alphalinear}
+Let $m\ge4$ and let the next variation after a disjoint record
+satisfy $2(b+e_0)<a$. If all earlier recorded segments were disjoint,
+so are the new ones.
+\end{prop}
+\begin{proof}
+Suppose the new types match. We show in this indexing that
+\begin{equation}\label{eq:oldpair}
+ e_0=u\ \Longrightarrow\ \nabla\gamma=0,\qquad
+ p\ge1,\ f=u'\ \Longrightarrow\ \nabla\gamma'=0.
+\end{equation}
+If the second implication fails use $J=E_{b'}$, $r_0=u'$ in
+Lemma~\ref{lem:directionslift}, with $E$ as third coordinate.
+Otherwise, if the first fails use $J=E$, $r_0=u$.
+In the latter case $e_0=u$ and all $p_i=u$ by
+Lemma~\ref{lem:alphamatch}. In both choices the previous disjointness
+bounds each old cross order by the corresponding segment size minus
+two. All marks are exclusive and $\sigma\le e_0-2<r_0$.
+At $p=0$ only the second choice of $J$ is needed.
+
+In the original new-type indexing the opposite-vertex pairs agree
+between the lists. In fact if $i$ has opposites $j,l$ on the two
+sides, the opposite sums in the $B$ coordinate imply
+$S_j=S_l\bmod t^{e_0}$, using the common $L$ head below $e_0$
+in \eqref{eq:alphaB}. Distinct $S$'s differ by $e_0-2$ at the
+latest, hence $j=l$. Choose $i$ with $\xi_i$ different from its mean.
+Its opposite $j$ has $\xi_i\ne\xi_j$. We have
+\[
+ \nabla(E_i+E_j)=O(t^{u+r_0+1}),\qquad
+ \nabla(B_i+B_j)=O(t^{\sigma+r_0+1}).
+\]
+For $J=E_{b'}$, $r_0=u'\ge d$ and the previous first-value sums
+agree. Formula \eqref{eq:alphaE} therefore gives the same cancellation
+for $L_i+L_j$ through $d+e_0-1$. For $J=E$ at a later record the
+earlier correction is paired, and \eqref{eq:alphaE} gives cancellation
+modulo $t^{\min(2u+1,d+u)}$. At $p=0$, if $k>u+\sigma$ use
+$E=L+C+t^k\theta$ through $u+\sigma$. Otherwise $d\le k\le u+\sigma<2u$,
+so the same identity gives cancellation below $d$. Division by
+$C_{b-d}$ makes the sum difference of the two $R$'s zero in full
+by degree. In all cases
+\[
+ \nabla(L_i+L_j)=O(t^{p_i+\sigma+1}),\qquad p_i\le r_0 .
+\]
+This also gives $p_i=p_j$ with opposite leading differences.
+If the current correction in \eqref{eq:alphaB} is paired, absorb
+it into $S$ without changing the first varying coefficient.
+Otherwise $e_0=u=p_i$, and $\nabla(\gamma_i+\gamma_j)=0$ gives
+$t^u\nabla(L_i\gamma_i+L_j\gamma_j)=O(t^{2u})$ using the common
+head below $u$. In either case
+\[
+ [t^{p_i+\sigma}]\nabla(B_i+B_j)
+              =([t^{p_i}]\nabla L_i)(\xi_i-\xi_j)\ne0 ,
+\]
+contrary to the opposite sums. This proves \eqref{eq:oldpair}.
+
+For $p=0$ the moment separation after Lemma~\ref{lem:isolate}
+now applies. For $p\ge1$ put $\widehat L_i=E_i-C$ using
+\eqref{eq:alphaE}. Its difference from $L_i$ modulo $t^{d+e_0}$
+is paired by \eqref{eq:oldpair}, of order at least $f\ge d$.
+Absorb the current paired correction into $S_i$ and set
+$S_i^*=B_i^+/\widehat L_i^+$. Then
+$\vord(S_i^*-S_l^*)=\tau_{il}$ since the modification starts at $d$.
+Cross multiplication gives $B_i^-=S_i^*\widehat L_i^-+O(t^{d+e_0})$,
+since the remaining product of an earlier correction and $\nabla L_i$
+has order at least $f+p_i\ge d+e_0$.
+The evaluated first product is homogeneous of degree $m$ in $z,v$.
+Thus the required moments through $w$ follow by the lowest-degree
+argument after Lemma~\ref{lem:isolate}, and that lemma gives the
+contradiction. In particular the argument includes $m=6$.
+\end{proof}
+
+\begin{cor}[At least five branches]\label{cor:five}
+Case $\alpha$ is impossible for $m\ge5$.
+\end{cor}
+\begin{proof}
+Starting at $b_0=k$, \eqref{eq:shortbudget} and the estimates following
+it give $2(b_p+u_p)<a$ at each record.
+Lemmas~\ref{lem:geomnext} and \ref{prop:alphalinear} supply a new
+disjoint segment at distance at most $u_p$. Thus
+$1\le u_{p+1}\le d_{p+1}-2\le u_p-2$, which cannot continue.
+\end{proof}
+\subsection{Four branches and the repeated-mark boundary}
+
+\begin{prop}[The four-branch quadratic calculation]\label{prop:four}
+For $m=4$ the weaker estimate \eqref{eq:shortbudget} alone suffices
+to exclude a step to $2(b+e_0)\ge a$.
+\end{prop}
+\begin{proof}
+The initial range has $2(k+u_0)<a$. At any subsequent disjoint
+record, $a>4(b-d)+k$ by \eqref{eq:shortbudget}.
+If two or more steps have occurred, $b\ge k+2d$ by decreasing
+segment orders, so $a-2b>3k>2u$. Thus the only case to check is
+$b=b_1$, $a>5k$, $d\le b-k\le u_0\le k-2$.
+By Lemma~\ref{lem:geomnext} there is a next variation. Suppose
+$2(b+e_0)\ge a$, so $0\le g<e_0$ in \eqref{eq:localbudgets}.
+
+Use $x=p_a,y_0=p_{a-k},z=p_{a-b},v=p_r$ from zero, leaving the
+other variables geometric. Each factor has the form
+\[
+              x+A_i+y_0 J_i+zE_i+vB_i+v^2 D_i .
+\]
+Here $J_i$ is the initial slope. The change from a baseline derivative
+to a linear coefficient affects $B_i$ only from $r>b\ge d+e_0$
+onwards. Thus \eqref{eq:alphaB} and \eqref{eq:alphaE} apply.
+By Lemma~\ref{lem:twohigh}, $D_i$ has degree at most $g$ and its
+differences have order at least the new contact $\tau$ or vanish
+within a type.
+
+Let $c_0$ be the number of opposite rows of the same new type,
+zero or one by Lemma~\ref{lem:alphamatch}. The earlier $J$ is common
+below $d$. In every row the lowest $v$-power of the leading product
+is $4-c_0$, with coefficient $\delta z^{c_0}$, $\delta\ne0$.
+By the original interval all smaller $v$-powers vanish through the
+first order $w$ even before evaluation. Indeed a least $v$-power
+would survive at $x=-1-z-y_0$ by its lowest total degree in $z,y_0$.
+Thus at $y_0=0$ the coefficient of $t^w v^{4-c_0}$ evaluates at
+$x=-1-z$ to $\delta z^{c_0}$.
+
+\smallskip\noindent\emph{A common new type.}
+For $c_0=1$ this coefficient has degree at most two in $x,z$.
+Its part independent of $z$ vanishes by injectivity at $x=-1$.
+A lone $zv^3$ has weight $2a-2g+e_0+w<3a$ since
+$w\le d-2+3(e_0-2)$ and $a>5k$. Therefore the coefficient is
+$A xz+B z^2$ with $A=B\ne0$. If $\sigma>g$, the quadratic is common.
+Translating it into $x$ leaves the $v^3$ row unchanged because
+the lower $v$ rows vanish. But four linear factors cannot give $xzv^3$.
+Thus $\sigma\le g$. Choose a row in a smallest residue group of
+the matched new types. At least two opposite contacts are $\sigma$,
+so $w\le d+e_0-4+2\sigma\le d+e_0-4+2g$.
+Including $w$, the weights of $xzv^3,z^2v^3$ are respectively
+$3a+w+e_0-2g$ and $3a+w+e_0-2g-b$.
+Complete the latter by $p_{a-l}$ where
+$l=w+e_0-2g-b-s-1\ge0$. Then
+$s+1+l\le d+2e_0-4-b<k<r$. At $l>0$ this earlier mark just
+translates $x$ at the leading layer by $I_l p_{a-l}$. The completed
+coefficient is $B+I_l A$. At $l=0$ it is $B+A$ by completing $x$
+or $z$. Neither can vanish. Completion by $v$ uses a lower power
+and low variables use an earlier layer, so this is impossible.
+
+\smallskip\noindent\emph{Disjoint new types.}
+Now $c_0=0$ and some $x^i v^4$ occurs. The case $i=0$ has weight
+at most $2a-2g+4(e_0-2)<3a$, hence $i=1$ or $2$.
+Translating a common quadratic again shows $\sigma\le g$.
+A row in a smallest residue group across the two lists has at most
+two opposite entries of the same residue. Thus
+\[
+           w\le2\sigma+2(e_0-2),\qquad M=w-2g\le2e_0-4<b .
+\]
+Keep also $w_l=p_{r+l}$, $1\le l\le g$, free. The cross leading
+factors still all contain $v$, since an earlier linear mark differs only
+from $u$ on, an earlier quadratic is common, and a mixed difference
+has order at least $\tau$. The leading order remains $w$ since
+setting these extra marks to zero retains the leading terms.
+The lower $v$-powers still vanish through $w$.
+
+Successively invert \eqref{eq:triD}. The differences of the mixed
+coefficients for $l>0$ span the lower contributions
+$t^q\delta b_q$ for $q<g$ by a triangular matrix with ones on the
+diagonal. Thus substituting $w_l=\lambda_l(t)v$ with common regular
+series cancels these contributions in the quadratic coefficient.
+Terms with two earlier marks are common. Translate the remaining
+common quadratic into $x$. The new form is
+\[
+ x+\widetilde A_i+y_0J_i+zE_i+v\widetilde B_i+v^2t^g\beta_i,
+ \qquad\beta_i=b_{g,i},\qquad [t^g]\widetilde B_i=\beta_i+
+                  \text{a common value}.
+\]
+These substitutions preserve the $t^w v^4$ row since no lower
+$v$-power occurs through $w$. If $w<2g$ there is no $x^2v^4$
+contribution. If $w\ge2g$ the $x^3v^2$ row gives
+$\langle\beta\rangle=0$ and $x^2v^3$ at $2g$ gives equality of
+$\sum_{i\ne j}\beta_i(\beta_j+\text{a common value})$.
+Hence $\Delta e_2(\beta)=0$ and the $x^2v^4$ row
+$t^{2g}\Delta e_2(\beta)$ vanishes.
+
+Only $xv^4$ remains at $z=y_0=0$. In original coordinates its weight
+is $3a+M$, so $s<M<r$ and $w>2g$. To prove $M\ge k+s+1$, suppose instead that $l=M-s-1$ lies in $[0,k)$ and one can complete to
+$xp_{a-l}v^4$. At $l>0$ completion by the new variable and by $x$
+gives the original coefficient multiplied by $1+I_l$, while at
+$l=0$ there is just one completion. All other terms miss a $v$
+or an earlier layer. This is impossible. The lone $zv^4$ has
+weight $3a+M-b<3a$. To give a constant at $x=-1-z$ the $xv^4$
+term must therefore have a nonzero $xzv^4$ companion.
+
+For $K=J,E$, the $x^3$ row with its mark and the $x^2v^2$ row
+with the same mark give
+\[
+ \langle K\rangle=0\bmod t^{w+1},\qquad
+ \langle K\beta\rangle=0\bmod t^{w-g+1}.
+\]
+Indeed the latter uses one slope and one quadratic on different
+indices, and the product of the single sums cancels.
+Also $\langle\beta^2\rangle=0$. For $xv^4$ with this mark we get
+$t^{2g}\Delta\sum_iK_i e_2(\beta_{l}:l\ne i)$, which therefore
+equals $t^{2g}\langle K\beta^2\rangle$ through $w$.
+In particular $\mathcal D(K)=\langle K\beta^2\rangle$ has order
+at least $M$ for both columns, by vanishing below $w$.
+
+The functional $\mathcal D$ has constant weights in $t$.
+Since $M>k$, the initial slope $J$ below $k$ identifies
+$\mathcal D(R_0)=0$ in full after division by the common path unit.
+Thus $\mathcal D(\gamma_0)=0$ too. In \eqref{eq:alphaE}
+the preceding correction drops out, and $L$ is a common unit times
+$R_0 R$. The product of the two varying parts has order at least
+$u_0+u\ge d+u$. Thus modulo $t^{d+u}$, $\mathcal D(E)$ is a common
+unit times $\mathcal D(R)$. As $d-1<k<M<d+u$ this forces
+$\mathcal D(R)=0$ in full, and $\mathcal D(E)$ also vanishes at $M$.
+This excludes the required $xzv^4$ term.
+\end{proof}
+
+\begin{cor}[Four branches]\label{cor:four}
+Case $\alpha$ is impossible for $m=4$.
+\end{cor}
+\begin{proof}
+By Lemma~\ref{lem:geomnext} the next variation exists. Its mark
+is linear by Proposition~\ref{prop:four} or \eqref{eq:longbudget}.
+Proposition~\ref{prop:alphalinear} preserves disjointness, strictly
+decreasing $u_p$ by \eqref{eq:hu}. This cannot continue.
+\end{proof}
+\subsection{Three lemmas in the original variables for three branches}
+
+Now $m=3$. We strengthen the spacing hypothesis to
+$b_l-b_{l-1}\le h_{l-1}$ and assume it for the already completed
+steps. In this subsection \emph{all variables remain independent}.
+Suppress the superscript on the original segment series, put
+$h=h_p$, $n_0=d-h$ and write
+\[
+ R_i=R_*+t^h X_i,\qquad X_i=\sum_{l=0}^{n_0-1}x_{l,i}t^l,\qquad
+ \alpha_i=x_{0,i}.
+\]
+The bilinear form $(A,B)=\langle AB\rangle$ on the six rows is
+nondegenerate. It is applied coefficientwise to series by convolution.
+For $p>0$ write $h'=h_{p-1}$ and $\alpha'=[t^{h'}]R_{p-1}$.
+We make explicit an arithmetic consequence of HFT used here.
+If three nonzero differences of paired same-order omitted polynomials
+have every weight column proportional to a single homogeneous
+integral column $\beta$ of three nonzero entries with $\sum\beta_i=0$,
+this is impossible. Divide $\beta$ by its total gcd including content.
+A common scalar on each weight must be an integral polynomial since
+its denominator divides all entries. An entry with nonunit content
+would make a pair identical in prime characteristic. Every primitive
+irreducible factor of an entry divides a full omitted difference and
+is homogeneous, so HFT gives it pure $p_1$ coefficient $\pm1$.
+Three odd pure coefficients cannot sum to zero. This argument
+includes constant entries.
+
+\begin{lemma}[Original weights at the initial disjoint record]\label{lem:rawfirst}
+If $b=k$ and $2(k+h)<a$, a new segment varies by $k+h$.
+\end{lemma}
+\begin{proof}
+Suppose no such segment varies. Let $C=C_{i,k-d}$ be the common
+path product. Put $E_i=E_{i,k}$, $B_{l,i}=E_{i,k+l}$ and
+$\theta_i=[t^k]P_i$ in original variables. For a common term $C_0$,
+\[
+ U_i=\frac{E_i-C_0-C R_*}{Ct^h}=X_i+t^{n_0} V_i,\qquad
+ [t^l]V\in\operatorname{span}\{1,x_0,\ldots,x_{n_0-1},\theta\}.
+\]
+To see this, begin with derivative one at the marked descendant.
+Multiplication on the way up gives $C R_i$. Completing a term already
+containing the mark is a linear combination of its weight layers
+and begins at cost $d$. Completing the mark itself reads $\theta_i$
+at the top, and at a proper ancestor of position $j<k$ reads the
+omitted coefficient of weight $k-j$ obtained by division of the
+common prefix by the common path product. These are all possibilities.
+The varying terms therefore have exactly the stated span bound.
+No equality of the completed $U$'s of different rooted trees is used.
+
+In the descendant at $k$ the omitted prefix is common below $h$
+and its variation at $h$ is $-\alpha$ up to a common term.
+By \eqref{eq:markpath} its slopes at $l<h$ are common $G_l$,
+and at $h$ the slope is $G-t^h\alpha_i$.
+Returning to the top gives
+\[
+ B_{l,i}=C R_i G_l+O(t^{d+l})\ (l<h),\qquad
+ B_{h,i}=C R_i(G-t^h\alpha_i)+O(t^{d+h}).
+\]
+Take $Z_i=(G(E_i-C_0)-B_{h,i})/(Ct^h)$. Then
+\begin{equation}\label{eq:rawZ}
+                 Z_i=R_i\alpha_i+Gt^{n_0} V_i+O(t^d).
+\end{equation}
+By Lemma~\ref{lem:alphamom} the columns $1,U,Z$ and
+$T=(A-A_*)/t^k$, $T(0)=\theta$, have all mutual inner products
+zero modulo $t^k$. Here $A_i$ is the unmarked original scaled factor.
+In \eqref{eq:rawZ} the numerators used for $U,Z$ are common below $h$,
+so these columns are regular combinations of the marked ones.
+If $G(0)=0$ we may also use $B_l/G_l$ in place of $E-C_0$ in $Z$,
+where $l<h$ is the last actual local position, allowing $l=0$,
+$G_0=1$. Now $G$ has order at least $h-l$ by highest-vertex
+decomposition, so the new $Z$ equals $R\alpha+O(t^d)$.
+
+We give a proof of the moment step which will apply also in the
+presence of earlier varying segments. The goal is
+$\langle\alpha^3\rangle=0$. If $n_0>h$ or the error in $Z$ has been
+removed, the coefficient at $h$ of $(Z,Z)$ gives this directly,
+since the common part multiplies $\langle\alpha^2\rangle=0$ and the
+only other term is $2\langle\alpha^3\rangle$.
+Suppose $n_0\le h$. Put $D=\operatorname{span}\{1,\alpha\}$,
+a totally isotropic plane since $\alpha$ is nonconstant and the
+first two moments agree. From $U\equiv X$, $Z\equiv R_*\alpha$
+modulo $t^{n_0}$, every $x_l$ lies in $D^\perp$. Also $\theta\in D^\perp$
+and $(\theta,\theta)=0$ by the moments involving $T$. Thus every
+coefficient of $V$ is perpendicular to $D$.
+If $2n_0>h$ the square of the error cannot occur at $h$ and the
+cross term is zero, giving the goal.
+
+For $2n_0\le h$, the first $2n_0$ coefficients of $U$ lie in $D^\perp$.
+In the nondegenerate two-dimensional quotient $D^\perp/D$ the
+truncated series has norm zero modulo $t^{2n_0}$. If its first $n_0$
+coefficients have a nonzero image, the first such coefficient is
+isotropic, so the binary quadratic form splits into two independent
+linear factors over the field. Indeed in a basis starting with
+that vector it has form $y(2ax+by)$ with $a\ne0$.
+The orders of the two evaluated factors sum to at least $2n_0$.
+One is zero modulo $t^{n_0}$, so every $x_l$ maps into a single
+isotropic line. If $l$ is the first nonzero image, the coefficient
+at $l$ of $(U,T)$ gives $(x_l,\theta)=0$, since earlier $x$'s
+are in $D$ and the first $n_0$ coefficients of $T$ are in $D^\perp$
+by its pairings with $1,Z$. Thus the full span defining $V$ is
+totally isotropic. The same conclusion holds if all $x_l$ map to
+zero, using $(\theta,\theta)=0$. The coefficient at $h$ of
+$(Z,Z)$ now gives $2\langle\alpha^3\rangle=0$ even with the error.
+This proves the matching of residues $\alpha$ by Newton's identities.
+
+For the final contradiction we use only $E_i=C R_i+$ common
+terms modulo $t^d$, the formula for $B_h$ with additional factor
+$G-t^h\alpha_i$ modulo $t^d$,
+and $U\equiv X,\ Z\equiv R\alpha\bmod t^{n_0}$ with the stated
+moment equations. Free the two marks at $b,b+h$ with variables
+$Y,Z_0$. The leading cross directions for unequal and equal
+$\alpha$ are respectively $Y+(G(0)-1)Z_0$ and $Y+G(0)Z_0$,
+since all cross differences in $R$ start below $d$.
+The common product forces equal multiplicities of all residues.
+There are three entries per side and at least two residues, hence
+each occurs once. Pair by residue. All three paired orders in $R$
+equal some $q$, $h<q<d$, by equality of the sums of cross orders.
+Write $\delta_i=[t^q]\nabla R_i\ne0$.
+If $q<n_0$, the terms of degree $q-h$ in $(1,U),(U,U)$ and of
+degree $q$ in $(Z,Z)$ annihilate $\delta$ against $1,\alpha,\alpha^2$,
+respectively. This contradicts Vandermonde invertibility.
+If $q\ge n_0$, the equations $(1,U),(U,Z)$ give
+$\sum\nabla X_i=\sum\alpha_i\nabla X_i=0\bmod t^{n_0}$.
+In the second, replacing $R_i$ in $Z$ by $R_*$ costs a paired
+difference of order at least $h+(q-h)=q$ from $t^h X_i^2\alpha_i$.
+Both polynomial sums have degree below $n_0$ and vanish exactly.
+All weight columns of $\nabla R$ thus lie in the one-dimensional
+kernel generated by
+$(\alpha_2-\alpha_3,\alpha_3-\alpha_1,\alpha_1-\alpha_2)$.
+The arithmetic consequence at the start of the subsection gives
+the contradiction.
+\end{proof}
+
+\begin{lemma}[Original weights at a later disjoint record]\label{lem:rawlater}
+Let $p\ge1$, assume the current segment lists are disjoint, and
+suppose $2(b+h)<a$. Then some new segment varies by $b+h$.
+No disjointness is required at intermediate records.
+\end{lemma}
+\begin{proof}
+Assume no new variation. Write $C_i=C_{i,b-d}$ and $C_*$ for its
+common part below $d$. For $E_i=E_{i,b}$, $B_i=E_{i,b+h}$
+the two expansions needed over the original field are
+\begin{align}
+ E_i&=C_i R_i+C_0+C_* t^d V_i+O(t^{d+h}),\notag\\
+ B_i&=C_i R_i(G-t^h\alpha_i)+O(t^{d+h}),\label{eq:rawlate}\\
+ [t^l]V&\in\operatorname{span}\{1,x_0,\ldots,x_{n_0-1},\alpha'\}
+                                      \qquad (0\le l<h).\notag
+\end{align}
+For $E$ the completion derivatives from hosts before $b'$ cost
+at least $f+d'>d+h$. From $b'$ up to the present segment the
+completion budget is in $[d,f]$. Completion of the mark itself
+reads the host omitted layer at that budget, common by division
+of the original prefix since $f\le h'<k$, except possibly for
+$-\alpha'$ at $b'$ if $f=h'$. Completion with an already present
+mark acts linearly on the omitted derivative, which starts as $R_i$
+at the first host and subsequently is multiplied by common segment
+factors and completed by linear operations. Outside these terms
+only the common head below $h$ of the path product is needed.
+This proves the span statement, with common terms put into $C_0$.
+For $B$, division gives the new descendant variation $-\alpha$
+at $h$ and all proper positions used there are common.
+The first outer completion costs $d+h$.
+
+Form $U=(E-C_0-C_*R_*)/(C_*t^h)$ and
+$Z=(G(E-C_0)-B)/(C_*t^h)$. Thus
+\[
+ U_i=X_i+\frac{C_i-C_*}{C_*t^h}R_i+t^{n_0} V_i+O(t^d),\qquad
+ Z_i=R_i\alpha_i+Gt^{n_0} V_i+O(t^d).
+\]
+The old path term affects $U$ only from $n_0$ onwards and cancels
+from $Z$ to this precision. At each earlier record $b_j$, remove
+the common head from its slope, divide by $t^{h_j}$ and a common
+unit to get a column
+$U_j^*\equiv(R_j-R_{j,*})/t^{h_j}\bmod t^{d_j-h_j}$.
+Indeed the first host completion costs $d_j$ and earlier segments
+agree below $d_j$. Include all these marks with costs $k-h_j$,
+and the two current marks with costs $k-h$.
+By Lemma~\ref{lem:alphamom} every pairing among $1,U,Z,U_j^*$
+vanishes modulo $t^k$.
+
+For $n_0\le h$ the coefficients $x_l$ and all $[t^l]U_j^*$ for $l<n_0$
+are in $D^\perp$ for $D=\operatorname{span}\{1,\alpha\}$, by pairing
+with $1,Z$. In particular $\alpha'\in D^\perp$.
+When $2n_0\le h$, the additional term in $U$ through degree $2n_0-1$
+uses the old product only through $h+2n_0-1=d+n_0-1<2d$.
+Every old variation starts at $h_j\ge d$, so only one can enter
+a term. It uses at most the first $\min(n_0,d_j-h_j)$ varying
+coefficients of that segment, all covered by $U_j^*$.
+The current $R_i$ in that term contributes only its common part,
+since $n_0\le h$. Thus the first $2n_0$ coefficients of $U$ lie in
+$D^\perp$. Apply the two-factor argument of Lemma~\ref{lem:rawfirst}
+to $(U,U)$ in $D^\perp/D$. The images of all $x_l$ lie on one
+isotropic line or are zero. Pair the first nonzero image against
+$U_{p-1}^*$ at its own degree. Since the earlier $x$'s lie in $D$,
+the image is perpendicular to $\alpha'$. Since
+$(\alpha',\alpha')=0$, the entire span in \eqref{eq:rawlate}
+is totally isotropic. Thus the degree-$h$ coefficient of $(Z,Z)$
+is $2\langle\alpha^3\rangle$. For $2n_0>h$ the square error is later
+and the cross error vanishes by orthogonality if $n_0\le h$,
+or is itself later if $n_0>h$. Hence the residues match in all cases.
+Finally \eqref{eq:rawlate} modulo $t^d$ and the two normalized
+columns modulo $t^{n_0}$ give precisely the hypotheses of the final
+two-direction and one-dimensional-kernel argument of
+Lemma~\ref{lem:rawfirst}. It gives the contradiction.
+\end{proof}
+\begin{lemma}[Original weights with a genuine matching]\label{lem:rawmatched}
+Let $p\ge1$ and $2b<a$. The current segment lists are disjoint
+or match in three distinct types. In the second case, if
+$2(b+h)<a$, there is a new variation by $b+h$. Only the initial
+record is assumed disjoint.
+\end{lemma}
+\begin{proof}
+Let $E_j^*$ denote the column of unnormalized original slopes at
+record $b_j$, so $E_{i,j}^*=E_{i,b_j}$.
+For two opposite rows $i,l$ we claim
+\begin{equation}\label{eq:allold}
+ q_{il}:=\min_{j<p}\vord(E_{i,j}^*-E_{l,j}^*)
+       =\min_{j<p}\vord(R_{j,i}-R_{j,l}),\qquad d\le q_{il}<k .
+\end{equation}
+The minimum on the right is below $k$ by initial disjointness,
+and at least $d$ by the spacing. Take the earliest segment attaining
+it. Its first differing layer is below its own order, and all
+preceding segments agree through that layer. The slope at this
+position has the same difference up to a unit, as its first
+completion costs the entire segment order.
+
+Conversely, if all segments down to a target agree below $q\le k$,
+so do all the slopes there. Indeed each host's omitted prefix below
+$q$ is obtained from the initial prefix by division by its path
+product, since the descendants on the path have order $>a/2>k$.
+Return from the target with derivative one, multiplying at each
+step by the segment polynomial. At a host larger by $r$ than
+the target, completion starts at $r$. For $r<q$ it uses the host
+omitted layer $r$ when making the mark, and otherwise the derivative
+layers below $r$ multiplied by the corresponding completion variables.
+These data are common. This proves \eqref{eq:allold}.
+Consequently different current types give a difference in $E=E_p^*$
+of order below $d$, and equal types give order at least $q_{il}$.
+If the segment types also agree down to $b+h$ with $2(b+h)<a$,
+this last lower bound holds for $B=E_{i,b+h}$ as a column as well.
+At a missing position start at the last actual host, whose only
+possible contribution is direct completion of the mark, reading
+the indicated omitted layer. The upward recursion is unchanged.
+
+Free $x$, all old marks with increments collectively denoted $Y$,
+and the present one with increment $z$. For distinct current types
+the leading factor is proportional to $z$. For equal types it is
+a linear form of order $q_{il}<k$ with nonzero $Y$ part.
+The total $Y$-degree of the common leading product counts the
+occurrences of the current type on the opposite side. A positive
+count must be a common divisor of three, and a record has more
+than one type. This proves the first assertion.
+
+In the matching case index the rows by current type. Suppose there
+is no variation through $b+h$. Choose $q=\min_i q_{ii}$ and an old
+column $J=E_j^*$ attaining it for some pair. Put
+$D_i=t^{-q}\nabla J_i$, $J^*=(J-J_*)/t^d$ with the common head
+$J_*$ below $d$. Some $D_i$ is a unit. Apply
+Lemma~\ref{lem:alphamom} at costs $k-d,k,k$ on the marks for
+$J,E,B$. For $A=1,E,B$ the pairing with $J^*$ gives
+\[
+ \sum_i(t^{q-d}D_i\bar A_i+\overline{J^*}_i\nabla A_i)
+                         =0\bmod t^k.
+\]
+The second term has order at least $q$. After division by $t^{q-d}$
+we can use positive rows in place of means modulo $t^d$ to get
+\[
+      \sum_iD_i=\sum_iD_iE_i=\sum_iD_iB_i=0\bmod t^d.
+\]
+Here $E_i=C_* R_i$ and $B_i=C_*R_i(G-t^h\alpha_i)$ modulo $t^d$
+by the path computation in \eqref{eq:rawlate}. Subtracting the common
+head of $E$ gives $\sum D_i(0)\alpha_i=0$ as well as $\sum D_i(0)=0$.
+Relabel so $\alpha_1\ne\alpha_2$ and $D_3$ is a unit. This is possible
+also with a repeated value since then the nonzero entries are precisely
+on that repeated value.
+
+Now $\lambda=(B_2-B_1)/(E_2-E_1)$ is regular since the denominator
+has order $h$ and the numerator has order at least $h$.
+By the three sums, the difference between the third and first
+values of $B_i-\lambda E_i$ is killed by the unit $D_3$.
+Thus all three values agree modulo $t^d$.
+Thus $R_i(G-\lambda-t^h\alpha_i)=A_*\bmod t^d$ for a common $A_*$.
+The order-$h$ difference forces $G(0)-\lambda(0)=1$, so $A_*$
+is a unit. Every coefficient below $d$ of all three inverses $1/R_i$
+is now affine in $\alpha_i$ with common coefficients.
+This contradicts Corollary~\ref{cor:noncol}.
+\end{proof}
+\subsection{A shared type immediately after the first record}
+
+Return to geometric coefficients, with $m=3,b=k$. Assume a new
+type occurs on both sides at $k+e_0$. Label the three pairs by
+Lemma~\ref{lem:alphamatch}. Free all increments $v_l$, including
+$z=v_0$ and $v=v_{e_0}$, at zero cost. A branch has the form
+\[
+ x+A_i+\sum_{l=0}^{e_0}v_l B_{l,i}
+       +\sum_{1\le l\le j\le e_0}v_lv_j D_{lj,i}.
+\]
+By \eqref{eq:localbudgets} there are no other terms. The coefficients
+$D_{lj}$ are paired and have between-type differences of order
+at least $\tau_{ih}$ on rows $i,h$ by Lemma~\ref{lem:twohigh}.
+If $H\ne H'$, then $s<a-k<2r$ by Proposition~\ref{prop:global},
+so the smaller product has at most one increment and does not use $z$.
+
+\begin{lemma}[Removing terms with two marks in a branch]\label{lem:dequad}
+At this first step the first and second moments, including all
+mixed moments, of $A,B_0,\ldots,B_{e_0}$ agree modulo $t^{w+1}$
+under either of the following hypotheses.
+\begin{enumerate}
+\item the correction in \eqref{eq:alphaB} is paired,
+\item $e_0=u$, all $p_i=u$, and $w<2u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $E=B_0$, $a_i=\nabla A_i$, $d_i^*=\nabla E_i$. The orders
+of $a_i$ are at least $k$, those of $d_i^*$ are $p_i$.
+The first evaluated product has minimum total increment degree
+three. Induction on this degree before evaluation shows that all
+terms of degrees below three excluding $x$ vanish through $w$.
+The $x^3$ row thus allows division by the smaller product through
+$w$. The $x^2$ row gives the first moments, and the $x$ row with
+zero or one increment or with two including $z$ gives all pairings
+with $A$ or $E$. Indeed no quadratic uses $z$.
+
+Relabel so $\tau_{12}=\tau_{13}=\sigma$, $\tau_{23}=\lambda\ge\sigma$,
+as follows by taking orders of three differences. Thus
+$p_1=w-2\sigma$, $p_2=p_3=w-\sigma-\lambda$.
+In case 1 absorb the paired correction in $S_i^*$ and take
+$Y=B-S_1^*\widehat L$ from Lemma~\ref{lem:affpath}.
+Then $\vord\nabla Y_i\ge p_i+\sigma$ and
+$\vord(\bar Y_2-\bar Y_3)=\lambda$, since
+$\lambda<e_0\le u$ and $d+e_0>p_i+\sigma$.
+In case 2 all contacts are $\sigma$ by \eqref{eq:alphaorder}.
+Take $Y=B$. Then $\vord\nabla Y_i\ge u+1$ by cancellation in
+\eqref{eq:alphaB}, and $\vord(\bar Y_2-\bar Y_3)=\sigma$.
+In both cases we have
+\begin{equation}\label{eq:dequad}
+ \sum_i d_i^*=\sum_i a_i=\sum_i d_i^*\bar Y_i
+              =\sum_i a_i\bar Y_i=0\bmod t^{w+1}.
+\end{equation}
+For the last two sums subtract the common head from $E$ or $A$
+in the corresponding pairing. The terms with $\nabla Y$ then
+start at least at $u+\min p_i+\sigma>w$ in case 1, and at
+$2u+1>w$ in case 2.
+
+Fix a quadratic coefficient $D_i=D_{lj,i}$. Below $w$ the coefficient
+of $xzv_lv_j$ is zero. The three factors must supply $x,z,D_i$
+separately. Subtracting the product of the two single sums gives
+$\sum_i D_i d_i^*=0\bmod t^w$. Set
+$c=a_1/d_1^*$, of order at least $k-p_1>0$, and
+$b_i^*=a_i-cd_i^*$. Then $b_1^*=0$ and \eqref{eq:dequad} gives
+$b_2^*+b_3^*=b_2^*(\bar Y_2-\bar Y_3)=0\bmod t^{w+1}$.
+Since $\vord(D_2-D_3)\ge\lambda$, we get
+$\sum_i b_i^*D_i=0\bmod t^{w+1}$. Multiplying the earlier
+congruence by $c$ now gives $\sum_i a_iD_i=0\bmod t^{w+1}$.
+This removes the contribution of one $D$ and one $A$ to the
+$xv_lv_j$ coefficient. The remaining terms compare the sums
+on distinct indices of the two linear coefficients, hence also
+their same-index products by the first moments. For $l=j$ the
+distinct-index sum is over unordered pairs and is doubled before
+subtraction. This proves the assertion.
+\end{proof}
+
+Case 1 of Lemma~\ref{lem:dequad} would supply all moments needed
+in Lemma~\ref{lem:isolate}, with the affine recovery of
+Lemma~\ref{lem:affpath}. Thus
+\begin{equation}\label{eq:critical}
+   e_0=u,\qquad p_i=u,\qquad \tau_{ij}=\sigma\ (i\ne j),
+                       \qquad w=u+2\sigma .
+\end{equation}
+The three $\xi_i$ are distinct. Put $d_i^0=\nabla\gamma_i\ne0$.
+At the positive root the signed product is minus the product of
+the three opposite differences. Its lowest $v$-power at order $w$,
+with the intermediate increments zero, is $\delta zv^2$, where
+$\delta=d_i^0\prod_{j\ne i}(\xi_i-\xi_j)\ne0$ is independent of $i$.
+By interpolation of $1,X,X^2$ this gives
+\begin{equation}\label{eq:critdelta}
+  \sum_i d_i^0=\sum_i \xi_i d_i^0=0,\qquad
+                         \sum_i \xi_i^2 d_i^0=\delta .
+\end{equation}
+
+\begin{lemma}[Three-row reflection]\label{lem:rowreflection}
+Work modulo $t^l$ over a formally real coefficient field of
+characteristic zero. Suppose two lists of three rows of a collection
+of columns have matching first and second joint moments. Suppose
+one column $V$ has common paired values at order zero, nonconstant
+across pairs, and another column $U$ has $D=\nabla U$ nonzero at
+order zero. Then for every column $Z$,
+\[
+     \nabla Z=K_Z D,\qquad D\cdot\bar Z=D\cdot\one=0\bmod t^l
+\]
+with a regular scalar $K_Z$.
+\end{lemma}
+\begin{proof}
+Subtract the common means. In the two-dimensional zero-sum space
+the constant $D(0)$ is perpendicular to $V(0)$ and to $\bar U(0)$
+by the mixed and square moments. Thus $\bar U(0)$ is on the line of
+$V(0)$. On each side the two columns give a basis, since the two
+nonzero perpendicular vectors are independent over a formally real
+field. Their determinants are units. The common Gram matrix gives
+an isometry taking the first basis to the second and hence taking
+every other column to its mate by its two inner products.
+Its constant term fixes $V(0)$ and reverses $D(0)$. Its determinant
+is $-1$ throughout since the square is one and the other factor
+is a unit. In an orthonormal basis over a field extension, the
+transpose equals the inverse, which for determinant $-1$ has entries
+$(-d,b,c,-a)$ in row order for a matrix with entries $(a,b,c,d)$.
+Thus $a=-d$, $b=c$, and the isometry is an involution.
+The images of the two complementary projectors $(I\pm M)/2$ for
+this isometry $M$ are perpendicular lines. Indeed, lifts of
+nonzero constant eigenvectors chosen in the respective images
+give a basis by the unit determinant criterion.
+Differences belong to the line generated by $D$ and means to the
+other line. A unit coordinate of $D$ gives each multiplier already
+over the original ring. Restoring common means preserves the result.
+\end{proof}
+\begin{lemma}[Room at the critical first step]\label{lem:critroom}
+Under \eqref{eq:critical}, with $g=2(k+u)-a$, one must have
+\begin{equation}\label{eq:critroom}
+ 2\sigma<u,\qquad a\ge4k+u-2\sigma+s+1,\qquad
+ d\ge u+\sigma+2,\qquad 2(k+u+\sigma)<a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $g<\sigma$. All quadratic coefficients are common by
+Lemma~\ref{lem:twohigh}. Use Lemma~\ref{lem:alphamom} at costs
+$k-u$ on all marks before $v$ and $k-\sigma$ on $v$. The affine
+recovery of $L$ loses only $O(t^{d+u})$. Thus
+\[
+     l_i=(L_i-L_*)/t^u,\qquad b_i^*=(B_i-B_*)/t^\sigma
+\]
+have matching first and second joint moments modulo $t^{u+1}$,
+where stars indicate common heads. Their paired differences at order
+zero are $d_i^0$ and zero, and the second column at zero is $\xi_i$
+up to a common term. Apply Lemma~\ref{lem:rowreflection} to get, with
+$D_i=\nabla l_i$,
+\[
+ \nabla b^*=K_1D,\qquad D\cdot\bar b^*=D\cdot\bar l
+                         =D\cdot\one=0\bmod t^{u+1}.
+\]
+The order-$u$ coefficient of $\nabla B$ vanishes, so
+$\vord K_1\ge u-\sigma+1$. Dividing \eqref{eq:alphaB} in paired
+difference by $t^u$ yields
+$D_i(S_i-K)=L_*d_i^0\bmod t^{\sigma+1}$ with
+$K=t^{\sigma-u}K_1$ of positive order. Hence for a common unit $c(0)=1$,
+\begin{equation}\label{eq:rotate}
+       D_i=c(t)d_i^0-t^\sigma\xi_i d_i^0+O(t^{\sigma+1}).
+\end{equation}
+
+Let $S_*$ be the common part below $\sigma$ and put $s_i^*=S_i-S_*$.
+Subtract $L_*S_*$ from $\bar B$ before using the orthogonality,
+so an unknown sum of the $D_i$ beyond order $u$ is never needed.
+Modulo $t^{2\sigma+1}$ we have
+\[
+ \bar B_i-L_*S_*=L_*s_i^*
+            +t^u(\bar l_i S_i-L_*\bar\gamma_i).
+\]
+The dot product of the left side with $D$ is zero to this precision
+by the normalized moment, since $B_*=L_*S_*\bmod t^\sigma$.
+In the last term one can replace $S_i$ by $S_*$ at cost
+$u+\sigma>2\sigma$, and use \eqref{eq:rotate} and
+$\sum d_i^0\bar\gamma_i=0$ from the square moment at zero.
+It follows that $D\cdot s^*=0\bmod t^{2\sigma+1}$.
+Substitution of \eqref{eq:rotate} and \eqref{eq:critdelta} gives
+\begin{equation}\label{eq:plus}
+        \sum_i d_i^0 s_i^*=\delta t^{2\sigma}+O(t^{2\sigma+1}).
+\end{equation}
+This sum is a combination of differences of geometric omitted
+polynomials of order $u$, hence has degree below $u$ and vanishes
+at one. In particular $2\sigma<u$. Also
+$t^{-u}(\nabla R_i/d_i^0-\nabla R_j/d_j^0)$ starts at $\sigma$
+by \eqref{eq:rotate} after division by the common path factor.
+It vanishes at one and has degree at most $d-1-u$. This gives
+$d\ge u+\sigma+2$.
+
+We next determine the possible placements of the leading term
+without any assumption on $g$. Take $x,z,v$ free from zero, with
+the other variables geometric. Changing from increments to these
+variables shifts by terms of positive order and preserves the
+first layer. The two off-diagonal factors contain $v$ at that
+layer, so all lower powers of $v$ vanish through $w$ by the original
+interval and induction on the $z$-degree at $x=-1-z$. The
+coefficient of $t^w v^2$ evaluates there to $\delta z$.
+It has zero $z$-constant part since only one $x$-power is possible
+there. A smaller factor, if retained, has no $z$ and at most
+one $v$, so the $x^3$ row permits division through $w$ and the
+$v^2$ row is unchanged. Its total $x,z$-degree is at most two.
+Since $z$ and $xz$ cannot coexist in one weight interval, the
+only possibilities are
+\begin{equation}\label{eq:twoplaces}
+                  \delta z\qquad\text{or}\qquad-\delta(xz+z^2).
+\end{equation}
+
+In the first placement $zv^2$ has weight $2a+w-k-g$.
+Put $l=w-k-g-s-1\ge0$. If $l<k$, complete by $p_{a-l}$.
+For $0<l<k$ this additional mark changes the leading layer only
+by translating $x$ by $I_l p_{a-l}$, as its slope is common by
+$\I(k-1)$ and it cannot coexist with $v$. The leading row is
+independent of $x$ and its $z$-constant part vanishes. For $l=0$
+the completing mark is $x$ itself. In either case completion by
+$z$ or $v$ would use a missing term and completion by a low
+variable an earlier layer. Thus $l\ge k$, or
+$a\ge4k+u-2\sigma+s+1$. If $g\ge\sigma$ this would imply
+$2k+s+1\le w-g\le u+\sigma<2k$. Hence $g<\sigma$, and the
+conclusions already proved give
+$a-2(k+u+\sigma)\ge2k-u-4\sigma+s+1>0$ using $k\ge d$.
+
+In the second placement two $v$'s must coexist, so $g\ge0$ and
+$a\le2(k+u)$. A difference of smaller products would require
+$3k+1\le s<a-k<3k$, impossible. The weight of $xzv^2$ is
+$3a+w-k-g$, giving $w\le k+g$. If $g<\sigma$, translating the
+common quadratic into $x$ leaves the $v^2$ row unchanged, yet
+$xzv^2$ would then require four factors. Consequently
+\[
+     \sigma\le g\le2u-k-1,\qquad w=u+2\sigma\le k+g<2u .
+\]
+We show this leads to incompatible coefficients.
+
+Restore all intermediate increments. The off-diagonal leading
+factors still contain $v$, so powers below two vanish through $w$.
+Case 2 of Lemma~\ref{lem:dequad} gives the complete second moments.
+We may use $L$ itself by Lemma~\ref{lem:affpath}, since $d+u>w$.
+Put $D=\nabla L/t^u$. We have
+\[
+   \nabla B_i/t^u=S_iD_i-L_*d_i^0+O(t^u),\qquad
+                  \bar B_i=L_*S_i+O(t^u).
+\]
+Subtract $L_*,L_*S_*$ from $L,B$ respectively in the mixed and
+square moments. Since $w<2u$, division by $t^u$ gives
+\[
+ \sum_i D_i s_i^*=\sum_i s_i^*(S_iD_i-L_*d_i^0)
+                                             =0\bmod t^{2\sigma+1}.
+\]
+Thus $L_*\sum d_i^0s_i^*=\sum D_i(s_i^*)^2$ to this precision,
+giving \eqref{eq:plus} again. In particular every coefficient of
+$\bar B$ below $2\sigma$ lies in the span of $\one,\xi_i$, and
+its coefficient at $2\sigma$ has dot product $\delta$ with $d^0$.
+
+For the other reading put $\beta_i=[t^\sigma]B_i$, equal to $\xi_i$
+plus a common value. In \eqref{eq:triD} take $q=\sigma$.
+All lower terms are common, so modulo common columns the quadratic
+is $t^\sigma\beta_i$. The linear coefficient from zero and the
+baseline derivative agree at this weight. If $g>\sigma$, the
+$xzvw_{g-\sigma}$ row has only one $v$ and vanishes through $w$.
+If $g=\sigma$, the $xzv^2$ row at $w$ is $-\delta$. In either
+row the coefficient is $-t^\sigma\sum_i\beta_i\nabla E_i$ through
+$w$, since the product of single sums cancels and the quadratic
+is paired. Hence for $D'=\nabla E/t^u$,
+\[
+ \sum_i D'_i=0,\qquad
+ \sum_i \xi_i D'_i=\one_{g=\sigma}\delta t^\sigma
+                                      \pmod {t^{\sigma+1}} .
+\]
+All coefficients of $D'$ below $\sigma$ are multiples of $d^0$,
+and $D'(0)=d^0$. Now take order $w$ in
+$\sum\nabla E_i\bar B_i=0\bmod t^{w+1}$ from \eqref{eq:dequad}.
+The common head of $\bar B$ cancels by the first moment of $E$.
+The coefficient at $2\sigma$ contributes $\delta$, intermediate
+coefficients vanish by the span just proved, and the coefficient
+at $\sigma$ contributes $\one_{g=\sigma}\delta$.
+Their sum cannot be zero. This excludes the second placement.
+\end{proof}
+\begin{prop}[The first new segment is disjoint]\label{prop:firstthree}
+With $m=3$ the first variation after $k$ has no type in common
+between the two lists.
+\end{prop}
+\begin{proof}
+Otherwise \eqref{eq:critical} and Lemma~\ref{lem:critroom} give
+\eqref{eq:critroom}.
+In the original variables $h_0\le u$. If $h_0<u$ then
+$2(k+h_0)<a$ and Lemma~\ref{lem:rawfirst} gives a variation before
+$k+u$. Thus $h_0=u$. The three paired first differences at this
+weight are nonzero also in the original ring, since their geometric
+images are nonzero.
+
+Use the original scaled variables throughout this proof. Put
+$b_1=k+u$, $s_1=\min_{i\ne j}\vord(P_{T_i}-P_{T_j})\le\sigma$,
+$\alpha_i^\pm=[t^u]R_i^\pm$, $\eta_i=[t^{s_1}]P_{T_i}$ and
+$d_i^1=\nabla\alpha_i$. Write $C$ for the common product before
+the segment at $k$. For $E,B$ at $k,b_1$ we have, with $\delta_0$
+any row difference,
+\begin{equation}\label{eq:rawcritical}
+ \delta_0 E=C\,\delta_0 R+O(t^d),\qquad
+ B_i^\pm=C R_i^\pm(S_i-t^u\alpha_i^\pm)+O(t^{d+u}),
+ \qquad S_i-S_j=Q_{T_i}-Q_{T_j}.
+\end{equation}
+Indeed the descendant at $k$ has omitted variation $-\alpha_i^\pm$
+at $u$ by division, and the earlier positions in that descendant
+are common. The actual upper factor now uses $Q_{T_i}$, including
+the completed part which can vary in the original variables.
+The first completion above $k$ costs $d+u$ for $B$ and $d$ for $E$.
+
+Let $Z_l$ be the slope for $b_1+l$, $1\le l\le s_1$.
+All these marks are mutually exclusive by \eqref{eq:critroom}.
+Lemma~\ref{lem:alphamom} with costs $k-u,k-s_1,k$ gives the
+first and second joint moments modulo $t^k$ of
+\[
+              (E-E_*)/t^u,\quad (B-B_*)/t^{s_1},\quad Z_l .
+\]
+At zero the vector $d^1$ is perpendicular to $\one,\eta$.
+Since all three entries of $d^1$ are nonzero and $\eta$ is
+nonconstant, the $\eta_i$ are distinct. Lemma~\ref{lem:rowreflection}
+now applies with $D=\nabla E/t^u$. In particular
+$\nabla B=\lambda\nabla E\bmod t^{k+s_1}$ with $\vord\lambda>0$,
+since the normalized multiplier has order at least $u+1-s_1$ by
+cancellation at $u$. Through order $s_1-1$ in $\nabla B/t^u$,
+\eqref{eq:rawcritical} gives $S_iD_i-C\bar R_i d_i^1$ because
+$d\ge u+\sigma+2$. Both $S_i,\bar R_i$ are common at this precision.
+Dividing by the unit $S_i-\lambda$ gives
+\begin{equation}\label{eq:fixedD}
+                       D=c(t)d^1\bmod t^{s_1},\qquad c(0)=1.
+\end{equation}
+
+Suppose the first further variation is at $b_1+l$, $1\le l\le s_1$.
+Let $M_i^\pm$ be the omitted polynomial of the local upper tree
+of order $l$ in the descendant at $b_1$. Modulo $t^l$, $Z_l$
+is a common term plus a common unit times $M_i^\pm$.
+Indeed the path to $b_1$ is common below $s_1$, so the omitted
+prefix inside that descendant is common there by division.
+The local upper factor contributes $M_i^\pm$ below $l$,
+the earlier actual positions contribute common layers, and
+completion at a higher host costs at least $l$.
+By reflection and \eqref{eq:fixedD}, each layer of the paired
+mean of $M$ is in the plane perpendicular to $d^1$, spanned by
+$\one,\eta$, while its paired difference is on the line of $d^1$.
+The degree is below $l$, so in full we obtain
+\[
+           M_i^\pm=A(t)+L(t)\eta_i\ \pm\ N_0(t)d_i^1 .
+\]
+If $N_0\ne0$, the three nonzero differences contradict the integral
+parity argument preceding Lemma~\ref{lem:rawfirst}. If $N_0=0$,
+then $L\ne0$ by variation and the three different omitted profiles
+are collinear, contradicting Corollary~\ref{cor:noncol}.
+Thus no such $l$ exists.
+
+Let $d_1$ be the last segment order at $b_1$ and $R'_i$ its omitted
+polynomial. The preceding local path is common, so
+Lemma~\ref{lem:path} gives $s_1<d_1$ with the same first differences
+as those of the $\eta_i$. Its three types are distinct and paired.
+The full path product before it is common below $d_1\le u$,
+say $C'$ at this precision. Returning from $b_1$ and $b_1+s_1$
+gives, modulo $t^{d_1}$,
+\[
+             B_i=C'R'_i,\qquad Z_{s_1,i}=C'R'_i(G-t^{s_1}\eta_i).
+\]
+The second identity uses the just-proved absence of variation
+and the negative first difference in the descendant at $b_1$,
+whether or not the last position is actual. Both columns are paired
+to this precision. Their means are perpendicular to $D$, as is
+$\one$. For $B$ use the normalized column and restore its common head.
+The quotient of the first two row differences of $Z_{s_1}$ and $B$
+is regular, since the latter starts at $s_1$ and the former no
+earlier. Subtract the corresponding multiple of $B$ from $Z_{s_1}$.
+The residual difference on the third row is killed by the unit
+$D_3$, so $R'_i(G-\lambda_0-t^{s_1}\eta_i)$ is common modulo
+$t^{d_1}$ for this multiplier $\lambda_0$. At $s_1$ this forces
+$G(0)-\lambda_0(0)=1$. Hence the three inverse profiles below $d_1$
+are affine in $\eta$, contradicting Corollary~\ref{cor:noncol}.
+\end{proof}
+\subsection{The boundary for three branches}
+
+At a disjoint record $b$ the next variation exists at $b+e_0$
+with $e_0\le u$ by Lemma~\ref{lem:geomnext}. Suppose for now that
+$2(b+e_0)\ge a$, so $0\le g<e_0$ in \eqref{eq:localbudgets}.
+We use $I_l=n_{i,a-l}$ also for $b<l\le b+e_0$. These are common
+indicators by Theorem~\ref{thm:onecut}, since all subtrees in this
+range lie inside the descendant at $b$, since $r>b$, and they
+are nested since $2r>a-b$.
+When $b=k$ the inequalities $a\le2(k+u)$ and
+$3k+1\le s<a-k$ are incompatible, so $H=H'$. When $b>k$,
+\eqref{eq:longbudget} gives
+$a-s\ge4b+2-3(d-2)>b+e_0$, hence $s<r$.
+Thus we can work on the large factors alone through the first layer,
+using the $x^3$ row if necessary. In checking completions with
+a cancelled common $H$, we restore that factor. At the first layer
+only its constant in the unmarked variables can contribute. A mark
+taken from it requires a lower mark power of the large product
+difference, which we check in each comparison.
+
+\begin{lemma}[A disjoint next segment]\label{lem:threecross}
+If the new segment lists are disjoint then $2(b+e_0)<a$.
+\end{lemma}
+\begin{proof}
+Assume the boundary condition above and keep $x,z,v$ free from
+zero. Write $w$ for the new first order. Each cross leading term
+is $v$ times a polynomial of degree at most one with nonzero
+constant. Its order is the corresponding contact $\tau_{ij}$,
+since the previous slopes agree below $u$ and the quadratic
+difference starts no earlier by Lemma~\ref{lem:twohigh}.
+A smallest group with fixed residue at $\sigma$ across the two
+lists has at most three rows. Choose a row on its more frequent
+side. At most one opposite row has that residue, giving
+\begin{equation}\label{eq:threebound}
+                  w\le2\sigma+e_0-2\le3e_0-6 .
+\end{equation}
+At a genuine root the lowest $v$-power is $\delta v^3$, $\delta\ne0$.
+Thus all lower powers vanish through $w$ before evaluation by
+injectivity at $x=-1-z$ in increasing $z$-degree.
+The $t^wv^3$ coefficient is at most linear in $x,z$, since three
+$v$'s use at least two factors. The original interval forbids the
+simultaneous presence of $1,x$. Thus the row is either $\delta$
+or $-\delta(x+z)$.
+
+A lone $v^3$ has weight $2a+w-b-e_0-g$. The lower bound and
+completion by $p_{a-l}$ at $l=w-b-e_0-g-s-1$ force $l\ge k$.
+Indeed if $0\le l<k$, its slope is common, only translating $x$ in the
+leading layer, and the only nonzero completion is by this new mark.
+Indeed $s<w-b-e_0-g<r$, and completion by $v$ uses a lower power.
+But $w-b-e_0-g\le2e_0-6-b<k$. Hence we have $-\delta(x+z)$.
+If $\sigma>g$, the quadratic coefficient would be common and
+translation into $x$ would leave $v^3$ unchanged, whereas no three
+linear factors can supply $xv^3$. Thus
+\[
+              \sigma\le g,\qquad M=w-2g\le e_0-2 .
+\]
+The weight of $zv^3$ is $2a+e_0+M$. Put $l=e_0+M-s-1\ge0$.
+If $l<b$, retain $Y=p_{a-l}$ as well, taking $Y=x$ for $l=0$.
+For $l>0$ its slope is common below $d$ by the proof of
+Lemma~\ref{lem:alpharoom}, so the leading cross factors are unchanged.
+The same degree bound and evaluation at $-1-z-I_lY$ give the row
+$-\delta(x+z+I_lY)$. Here $s<e_0+M\le2e_0-2<a-b$,
+so no smaller factor contains $Y,z$, and any $v$ from it uses
+a vanished lower power. Completing $zv^3Y$ therefore gives
+$-(1+I_l)\delta$, including $l=0$ with $I_0=1$, a contradiction.
+Consequently
+\begin{equation}\label{eq:oldroom}
+                  e_0+M\ge b+s+1 .
+\end{equation}
+This is impossible for $b\ge k+d$. We are left with $b=k$.
+
+Set $\ell=g-\sigma$ and $L=M+\ell-s-1$.
+By \eqref{eq:threebound} and \eqref{eq:oldroom},
+\[
+        k-d<k-e_0\le L\le e_0+\sigma-g-s-3<k .
+\]
+Thus $I_L=0$ since $k-d$ was the last actual position before $k$.
+The slope at $L$ is common with zero constant. For $\ell>0$ take
+$V=p_{r+\ell}$ also free. By \eqref{eq:triD} the row difference
+of $[vV]Q$ is exactly $t^\sigma$ times the difference of
+$[t^\sigma v]Q$, since the lower inputs agree.
+The linear $V$ slope agrees below $u$, and $[V^2]Q$ is common.
+At the row chosen for \eqref{eq:threebound} let $q\ge2$ be the
+number of contacts exactly $\sigma$. In the lowest $v$-power each
+such leading factor gains a multiplier $1+V$, and the others
+are unchanged. The evaluated $t^wv^3V$ coefficient is $q\delta$.
+
+Set $z=0$. The original $xv^3V$ has weight $3a+M+\ell>3a$
+and cannot occur. Root substitution into $-\delta x$ supplies
+$I_{k+e_0-\ell}\delta$ at $V$, so before evaluation
+\begin{equation}\label{eq:qminus}
+        [t^wv^3V]\Delta\prod Q_i=(q-I_{k+e_0-\ell})\delta\ne0
+                             \qquad (x=z=0).
+\end{equation}
+For $\ell=0$ interpret $V=v$. Now $g=\sigma$, so the diagonal
+case of \eqref{eq:triD} gives the same multiplier $1+v$ in the
+$q$ factors. The evaluated $v^4$ coefficient is $q\delta$, the
+$xv^4$ term is excluded by weight, and $I_{k+e_0}=1$. This proves
+\eqref{eq:qminus} also for a repeated mark.
+
+Finally $v^3V$ has weight $2a+M+\ell=2a+s+1+L$.
+Complete by $p_{a-L}$. This mark is mutually exclusive with $v,V$
+and translates $x$ by a series with zero constant, leaving the
+first layer unchanged. Completing $v$ would require a lower power
+or, for $\ell=0$, the $v^3$ row with this missing high mark.
+Completing $V$ would also require that row. A smaller factor cannot
+contain $p_{a-L}$ since $s<e_0+M\le2e_0-2<a-k$,
+and a $v$ or $V$ from it would require a lower power or the absent
+pure $v^3$ term. Completion by a low variable requires an earlier
+layer. Thus the nonzero number in \eqref{eq:qminus} stands alone,
+contradicting equality of the complete cut polynomials.
+\end{proof}
+\begin{lemma}[A shared next segment at a later step]\label{lem:threecrossmatch}
+When $b>k$ and the new segment lists have a type in common,
+$2(b+e_0)<a$.
+\end{lemma}
+\begin{proof}
+Assume again that $2(b+e_0)\ge a$. Now $s<r$. By
+Lemma~\ref{lem:alphamatch} there are three distinct paired types.
+Choose a row with residue at $\sigma$ occurring only once in its
+list, so both other contacts are $\sigma$. Thus
+\[
+                      w\le d-2+2\sigma .
+\]
+At a genuine root the lowest $v$-power at $w$ has term
+$\delta zv^2$, $\delta\ne0$. Exactly as follows from injectivity
+at $x=-1-z$, the $v^0,v^1$ rows vanish through $w$ and the $v^2$
+row has zero $z$-constant term. Its degree in $x,z$ is at most two,
+and $z,xz$ cannot occur together. Evaluation therefore gives the
+two choices \eqref{eq:twoplaces}. In the first choice the weight
+of $zv^2$ is $2a+w-b-g$. If $0\le l=w-b-g-s-1<k$,
+the common slope for $p_{a-l}$ only translates $x$, and completion
+of $zv^2p_{a-l}$ cannot cancel because a missing $v$ or $z$ requires a
+zero coefficient. Thus $w-b-g\ge k+s+1$, contrary to
+$w\le d+2e_0-6$, $b\ge k+d$ and $e_0<k$.
+We must have $-\delta(xz+z^2)$. A common $v^2$ coefficient would
+give the impossible $xzv^2$ with linear factors after translation,
+so $\sigma\le g$.
+
+The complementary position for $z^2v^2$ is
+\[
+        l=w+2e_0-2g-s-1,\qquad 0\le l<d+2e_0<b+e_0 .
+\]
+The lower bound is the weight condition, the upper ones use
+$w\le d-2+2\sigma$ and $b>d+e_0$. If $l=b$ only completion by $z$
+contributes, and if $l=0$ completion by $x$ or $z$ gives
+$-2\delta$ in total. Exclude these two values and put $Y=p_{a-l}$.
+
+For $l<b$, $Y$ is exclusive with $v$ and its slope is common below
+$d$. For $b<l<b+e_0$, the slope is common below $u$, and the
+$vY$ residual weight is at most
+\[
+  g-(b+e_0-l)=w+e_0-b-g-s-1
+                   \le 2\sigma-g+e_0-k-s-3<\sigma .
+\]
+Hence $[vY]Q$ and $[Y^2]Q$ are common by Lemma~\ref{lem:twohigh}.
+The off-diagonal leading factors do not change. In the matched
+factor the leading $Y$ coefficient relative to $z$ is zero if
+$l<b$, and $I_l$ otherwise, because
+$B_{l-b,i}=L_iG_{l-b}+O(t^{d+l-b})$ and $G_{l-b}(0)=I_l$.
+Denote that relative coefficient by $\eta$.
+The evaluated $v^2$ row is now $\delta(z+\eta Y)$, the lower
+$v$-powers still vanish, and at $v=0$ the root starts with
+$-1-z-I_lY+O(Y^2)$ at cost zero.
+
+Before evaluation the part linear in $Y$ of the $v^2$ row has
+form $Y(A+B x+C z)$, since the marks $v,v,Y$ occupy at least
+two factors. Comparing the coefficients of $Y,Yz$ gives
+\[
+                 A-B=\eta\delta,\qquad C-B+I_l\delta=0 .
+\]
+Since $A,B$ cannot both be nonzero by the original interval,
+$C=-I_l\delta$ or $C=-(I_l+\eta)\delta$.
+But completing $z^2v^2Y$ requires $C-\delta=0$.
+Indeed completion by $Y$ contributes $-\delta$, by $z$ contributes
+$C$, and by $v$ uses a vanished lower power. This is impossible.
+\end{proof}
+
+\subsection{Continuing after a genuine matching}
+
+\begin{lemma}[A bound using all earlier marks]\label{lem:allcomplete}
+Suppose $m=3$, $p\ge2$, $2b_p<a$ and
+$b_{l+1}-b_l\le h_l$ for $l<p$. Suppose also that $b_0,b_1$ are
+disjoint records and the lists of current segments match in three
+distinct types. Then $a-2b_p>2k$.
+\end{lemma}
+\begin{proof}
+Put $b=b_p$, $d=d_p$ and keep all marks $Y_l=p_{a-l}$, $0\le l\le b$,
+free from zero. Write $x=Y_0,z=Y_b$. Use geometric values elsewhere.
+Take one current pair. Let $j$ be its last earlier position with
+different segments, and let $d^*$ be the size of these segments.
+Then $j\ge b_1$ by disjointness there. Let their geometric omitted
+difference start at $q$ with coefficient $c_*\ne0$. The spacing
+gives
+\[
+      d\le q\le d^*-2,\qquad j\ge k+d^*,\qquad b\ge j+d .
+\]
+Indeed earlier records have first weights at least $d^*$, and
+all actual segments after $j$ agree in this pair.
+
+At each actual position $l$ the path products in the pair agree
+below $q$, and their degree-$q$ difference is $c_*$ for $l\ge j$
+and zero before. The slope differences also vanish below $q$, with
+\begin{equation}\label{eq:lastD}
+ [t^q]\nabla E_l=c_*D_l,\qquad
+ D_l=\one_{l\ge j}I_l-\one_{l-q\ge j}I_{l-q},\qquad I_v=0\ (v<0).
+\end{equation}
+To see this use \eqref{eq:geopath} at the highest vertex.
+The exact target contributes the path difference at $l$, since
+any earlier completion in the upper factor has positive weight
+and depends geometrically only on size and an earlier path product.
+At a position $l-r_0$ with $0<r_0<q$, the omitted slice of weight
+$r_0$ and the upper multiplier in the remaining precision are common.
+For $r_0=q$ division by $C_{i,l-q}$ in the common prefix gives
+the negative path difference since $q<k$. Larger $r_0$ cannot
+contribute. This proves \eqref{eq:lastD} even at missing positions.
+
+Both other opposite factors start below $d$ with a nonzero multiple
+of $z$ because earlier marks agree below $d$. Since $D_j=1$, the
+leading product for this row after removal of the smaller factor
+has order $w$ and form
+\[
+       w\le d^*-2+2(d-2),\qquad
+             \Phi=\delta z^2\sum_{l=0}^bD_lY_l,\quad \delta\ne0 .
+\]
+The original interval kills every term of degree below three in
+$Y_1,\ldots,Y_b$ through $w$, excluding $x$ from this degree.
+A smaller product contains at most one of the marks, so the $x^3$
+row first permits division through $w$. No large factor supplies
+two marks. Consequently the cubic part before root evaluation is
+exactly $\Phi$, also after restoring the smaller product.
+Here it suffices to have computed the leading form for one pair.
+
+Set $M=a-2b-s-1+w$. Each nonzero $D_l$ requires $l\le M$ by
+the weight bound. If $M\le j+b$ then every such $l$ has complement
+$l'=M-l$ in $[0,b]$. In $z^2Y_lY_{l'}$ the only possible
+completions at remaining order $w$ are by $Y_l,Y_{l'}$.
+Indeed if both differ from $z$, completing $z$ leaves just one
+copy of $z$, absent from $\Phi$. If one equals $z$, that completion
+is already on the list. Low variables would need an earlier layer.
+Distinct complements therefore require $D_l+D_{l'}=0$ and a
+fixed point requires $D_l=0$ by ordinary coefficient extraction.
+Thus $\sum_{l=0}^bD_l=0$. But \eqref{eq:lastD} telescopes to
+\[
+              \sum_{l=\max(j,b-q+1)}^b I_l\ge1
+\]
+since $I_b=1$. Hence $M>j+b$ and
+\[
+ a-2b\ge b+j+s+2-w
+       \ge b+j-d^*-2d+s+8
+       \ge 2k+d^*-d+s+8>2k .
+\]
+\end{proof}
+
+\begin{cor}[Three branches]\label{cor:three}
+Case $\alpha$ is impossible for $m=3$.
+\end{cor}
+\begin{proof}
+Starting at $k$, Lemma~\ref{lem:geomnext} gives a next record
+$b_1$. Proposition~\ref{prop:firstthree} gives disjointness and
+Lemma~\ref{lem:threecross} gives $2b_1<a$. If $b_1-k>h_0$,
+then $2(k+h_0)<a$ and Lemma~\ref{lem:rawfirst} contradicts
+minimality of $b_1$. We have therefore reached the second disjoint
+record with the stronger spacing.
+
+Assume we have reached $b=b_p$, $p\ge1$, with $2b<a$ and the
+stronger spacing at all previous steps. Lemma~\ref{lem:rawmatched}
+classifies the record. If disjoint, the bounds after
+Lemma~\ref{lem:alpharoom} and Lemma~\ref{lem:geomnext} give a
+next record within $u_p$. Lemmas~\ref{lem:threecross} and
+\ref{lem:threecrossmatch} ensure $2b_{p+1}<a$. A distance larger
+than $h_p$ would give $2(b+h_p)<a$ and contradict
+Lemma~\ref{lem:rawlater}. If the record is matched, then $p\ge2$.
+Lemma~\ref{lem:allcomplete} gives $2(b+h_p)<a$, and
+Lemma~\ref{lem:rawmatched} gives a next record within $h_p$.
+In both alternatives
+\[
+          2b_{p+1}<a,\qquad 1\le h_{p+1}<d_{p+1}\le h_p .
+\]
+This would give an infinite strictly decreasing sequence of
+positive integers.
+\end{proof}
+
+\subsection{Proof of the main theorem}
+
+\begin{proof}[Proof of the Main Theorem]
+If $X_T=X_{T'}$ then the two trees have equal orders and equal
+cut polynomials by Lemma~\ref{lem:rooted}. By Lemma~\ref{lem:window}
+they have the same $a,m$ and unique centroids. Assume they are
+nonisomorphic. Theorem~\ref{thm:onecut} gives the common table,
+and $\I(0)$ of Definition~\ref{def:induction} holds.
+A first failure $1\le k\le\floor{(a-1)/m}$ would fall into
+exactly one of the three cases of that definition and the ensuing
+partition. Theorems~\ref{thm:gamma} and \ref{thm:beta} exclude
+$\gamma$ and $\beta$. Corollaries~\ref{cor:five}, \ref{cor:four}
+and \ref{cor:three} exclude $\alpha$ for every $m\ge3$.
+Thus the common omitted prefix extends through $\floor{(a-1)/m}$,
+also when this integer is zero. Lemma~\ref{lem:terminal} now
+contradicts nonisomorphism. This proves the assertion among all
+finite trees.
+\end{proof}

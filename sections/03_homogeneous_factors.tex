@@ -1,0 +1,995 @@
+\section{The Homogeneous Factor Theorem}\label{sec:hft}
+
+This section is independent of the centroid comparison. Its orders
+$r,j$ refer to a reduced factorization problem. The main variable $T$
+in this section is an indeterminate. For a rooted tree $X$ of order $b$
+put
+\begin{equation}\label{eq:DX}
+ D_X(T)=T^b Q_X(p_l/T^l)=L_X(T)+U_X,\qquad
+ L_X(T)=T\prod_{Z\text{ child of }X}D_Z(T).
+\end{equation}
+Both are monic of degree $b$. The linear functional
+\begin{equation}\label{eq:completionL}
+ \mathcal L(J)=-J(0)+\sum_{l\ge1}p_l[T^l]J
+\end{equation}
+annihilates $D_X$ by completion. A bar here means $p_l=z$ at every
+index. Thus $\overline D_X(1)=(1+z)^b$ and
+$\overline D_X(0)=z(1+z)^{b-1}$. Over any field, $\overline D_X$
+is Eisenstein at $z$ as a polynomial in $T$. Removing the constant,
+dividing by $T$ and factoring recovers the children recursively,
+including multiplicities. In particular two distinct rooted trees of
+the same order have different $P$ even modulo any prime.
+
+\subsection{Two multisets and eight finite certificates}
+
+\begin{lemma}[Reduction to two multisets]\label{lem:bags}
+If Theorem HFT fails for an irreducible $f$ of largest index $r$, there
+are two nonempty multisets $\A,\B$ of rooted trees with disjoint
+supports, equal total orders, all orders at most $r$ and at least
+one of order $r$, such that over
+$K_f=\Frac(\Q[p_1,\ldots,p_r]/(f))$ one has
+\begin{equation}\label{eq:bags}
+ \prod_{X\in\A}D_X(T)=\prod_{Y\in\B}D_Y(T),\qquad
+ U_X\ne0\quad(|X|=r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a pair of least common order witnessing failure for this $f$.
+Keep higher indexed variables over $K_f$. The child factors of order
+greater than $r$ remain monic linear in their highest variables.
+The others do not vanish, since they have constant one and the ideal
+is homogeneous of positive weight. Pair the higher factors by unique
+factorization. If any corresponding trees differ, truncating their
+congruence strictly below their order gives a smaller witnessing pair.
+To justify this truncation, embed the quotient domain in its fraction
+field to get ideal membership before localization, and use the grading
+of the ideal to separate layers. Cancel all common children.
+Some remain by Lemma~\ref{lem:rooted}. They have equal total orders.
+If all orders were below $r$, there would be a polynomial relation in
+the lower variables alone, impossible by degree in $p_r$.
+Homogenizing the products with $T$ preserves the congruence by
+homogeneity of $f$. Finally, $U_X$ is monic linear in $p_r$, so
+vanishing of any such $U_X$ already proves the assertion.
+\end{proof}
+
+\begin{lemma}[Small indices]\label{lem:small}
+The multisets in Lemma~\ref{lem:bags} cannot exist for $r\le4$.
+\end{lemma}
+\begin{proof}
+Fix an occurring $r$-tree $X$. In the original integer ring form
+\[
+ B_X=L_X'(T)\prod_{|Y|<r}D_Y(T)
+ \prod_{\substack{|Y|=r\\Y\not\simeq X}}
+ \frac{D_Y(T)-D_X(T)}{T^{\ord_T(D_Y-D_X)}} ,
+\]
+using every indicated rooted type once. No $p_r$ occurs. In $K_f[T]$
+each root of $D_X$ is nonzero and must occur on the other side.
+A smaller partner supplies a factor $D_Y$, an equal-order partner
+supplies a difference, and the derivative supplies the remaining
+multiplicity of a multiple root. Thus $D_X\mid B_X$.
+
+Repeated monic division gives $B_X=\sum_{i<r}T^i b_i(L_X)$ with
+integer polynomial coefficients in the lower variables. Reducing
+modulo $D_X$ gives $f\mid b_i(-U_X)$ for every $i$, integrally for
+a primitive representative by Gauss's lemma. If $\deg_T B_X=qr+h$,
+then $[V^q]b_h(V)=\lc_T B_X$. Hence the $p_r$-leading coefficient of
+$f$ divides this last coefficient, up to sign.
+
+Reduce modulo 101 with the available $p_1,\ldots,p_{r-1}$ set in order
+to $2,5,11$. In the table parentheses enclose the children of a root.
+Vectors list coefficients in ascending powers of $V$.
+The integer orders of vanishing in the displayed product are taken
+\emph{before} reduction. The nonzero leading entries certify that
+the degree has not dropped. All data can be checked by multiplication
+and Euclidean division, or by \file{certificates.py}.
+\begin{center}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrcll@{}}
+\toprule
+$X$&$\deg B_X$&$\lc B_X$&$(i,j)$&$b_i$&$b_j$\\
+\midrule
+\texttt{()} &0&1&$(0,0)$&$1$&$1$\\
+\texttt{(())} &2&2&$(0,1)$&$4,2$&$2$\\
+\texttt{(()())} &6&95&$(0,1)$&$57,18,95$&$57,2$\\
+\texttt{((()))} &6&6&$(0,1)$&$99,52,6$&$22,31$\\
+\texttt{(()()())} &20&37&$(0,2)$&$70,70,47,36,62,37$&$2,90,62,36,44$\\
+\texttt{(()(()))} &19&43&$(0,1)$&$79,77,37,48,28$&$29,0,70,91,69$\\
+\texttt{((()()))} &19&58&$(0,1)$&$88,69,59,98,77$&$66,6,65,70,24$\\
+\texttt{(((())))} &20&64&$(0,1)$&$14,2,88,28,23,64$&$11,82,17,0,88$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row the monic gcd of the two columns is one in $\F_{101}[V]$.
+Yet $f$ retains positive $p_r$-degree and $V=-U_X$ is an invertible
+affine change of $p_r$, a contradiction.
+\end{proof}
+
+\subsection{Eliminating the unused indices}
+
+We henceforth assume \eqref{eq:bags} and $r\ge5$. Call trees in
+the two multisets \emph{whole trees}, and those of order $r$
+\emph{maximal}. Let $j$ be the largest order among smaller whole
+trees and children of maximal trees. The lower variables
+$p_1,\ldots,p_{r-1}$ are algebraically independent in $K_f$.
+
+We specify the facts about expansions used below. Independent
+parameters may be embedded as algebraically independent real numbers.
+A simple root of a limiting polynomial lifts uniquely in formal series
+because at each step the multiplier of the new coefficient is the
+nonzero derivative at that root. For a general algebraic branch at infinity,
+clear denominators and take a separable minimal polynomial. Outside a
+large disk its leading coefficient and discriminant have no zeros.
+Continuation around the disk permutes finitely many roots. After a
+finite power substitution each root is single-valued, and the
+polynomial root bound gives at most polynomial growth. It therefore
+has a Laurent expansion with a finite highest exponent. The leading
+coefficient is algebraic over the coefficient field by balancing
+the highest powers. Subtract it and repeat to get the same property
+for every coefficient. This proves the fractional-power expansion
+facts we use. Conjugating coefficients in formal series fixes the
+expansion parameter. Degree at infinity means the highest exponent.
+
+\begin{lemma}[Unused indices]\label{lem:unused}
+The parts $[P_X]_b$ for $b<r-j$ are common to all maximal trees.
+Writing
+\[
+ K=\Q(p_1,\ldots,p_{j-1}),\qquad u=p_j,\quad
+ v=p_r+\sum_{j<h<r}p_h[P_X]_{r-h},
+\]
+we have $u$ transcendental over $K$ and $v$ algebraic over $K(u)$.
+\end{lemma}
+\begin{proof}
+Descend from $h=r-1$ to $j+1$. After the previous translations
+write the current highest parameter as $v_0$. The variable $p_h$
+occurs only in the constant term of $D_X$ as $p_h[P_X]_{r-h}$,
+since all children have order at most $j$. Suppose
+$v_0+p_h[P_X]_{r-h}$ is transcendental over the lower variables.
+Write its negative as $w^r$. Then the $r$ roots have leading terms
+$\zeta^i w$, with $\zeta$ a primitive $r$th root of unity.
+A smaller whole tree cannot supply any of them. Subtracting a matching
+maximal polynomial expresses $p_h$ as a polynomial in that root.
+Indeed a zero coefficient difference would give a polynomial over the
+lower field vanishing at a transcendental root, hence identical
+polynomials and isomorphic trees. Otherwise the polynomial has leading
+term $-T^h$, since all higher coefficients agree and the difference
+of the $T^h$ coefficients is precisely the difference of the
+$p_h$ coefficients. Two adjacent roots would give $\zeta^h=1$.
+This contradiction shows that each translated parameter is algebraic
+over the lower variables. Subtracting two translations shows their
+coefficients are equal. We can remove $p_h$ since adjoining an
+independent indeterminate preserves irreducibility by Gauss's lemma.
+No step needs $2h>r$.
+\end{proof}
+
+Whenever two maximal trees are compared we therefore have the
+identity in the original variables
+\begin{equation}\label{eq:hftdiff}
+ D_X-D_Y=\sum_{b=1}^j L_b(u)(T^b+p_b),\qquad
+ L_b(u)=[T^b](L_X-L_Y).
+\end{equation}
+A zero difference would force isomorphism. Distinct smaller whole
+trees have coprime $D$'s in $K(u)[T]$ by Gauss's lemma. Indeed
+each is irreducible in the polynomial ring by monic linearity in its
+own highest variable, and primitive over the coefficient ring by
+monicity in $T$.
+
+\subsection{A child of order \texorpdfstring{$j$}{j} with \texorpdfstring{$2j>r$}{2j greater than r}}
+
+Suppose $2j>r$ and put $d=r-j$. For a maximal $X$ write
+\[
+ D_X=A_X(T)+uB_X(T)+v,\qquad
+ \Theta_X=[P_X]_d,\quad A_X,B_X\in K[T].
+\]
+The $A_X$ are monic of degree $r$ and $\deg(A_X-A_Y)\le j$.
+If no $j$-child occurs, $B_X=\Theta_X$. Otherwise the $j$-child
+$Z_X$ is unique. Write $V_X$ for the upper tree of order $d$,
+$J_X=L_{V_X}$, $W_Z=D_Z-u$ for any $j$-tree and $W_X^*=W_{Z_X}$.
+Then
+\begin{equation}\label{eq:unbalanced}
+ A_X=J_XW_X^*+a_X,\quad
+ B_X=J_X+c_X=D_{V_X}+\Theta_X,\quad c_X=U_{V_X}+\Theta_X ,
+\end{equation}
+where $a_X=A_X(0)$. A marked $j$-component either is the entire
+child or contains the root. In the latter case the outside weight is
+$d$. These are precisely the two contributions in \eqref{eq:unbalanced}.
+
+\begin{lemma}[A missing child forces affinity]\label{lem:missingHFT}
+If any maximal $X$ has no $j$-child, then $v+\Theta_X u$ is algebraic
+over $K$.
+\end{lemma}
+\begin{proof}
+Suppose its negative is $w^r$ with $w$ transcendental.
+The roots of $A_X(T)=w^r$ are $B(\zeta^i w)$ with
+$B(w)=w+O(1)$ over $K$. A match to a $j$-tree gives $u=-W_Z(T)$.
+Another maximal tree with no $j$-child gives a rational expression
+of degree $j$ at infinity by subtraction, unless the two trees are
+identical. A smaller order than $j$ is impossible. For a partner $Y_i$
+having a $j$-child the expression is
+\[
+ u=R_i(T)=\frac{A_X-A_{Y_i}}{B_{Y_i}-\Theta_X}
+\]
+of denominator degree at most $d$. All expansions $R_i(B(\zeta^i w))$
+are equal. Comparing adjacent ones over the real embedding of $K$
+shows every nonzero exponent $l$ satisfies $r\mid 2l$. This rules out
+degree $j$. A bounded nonconstant expression would have first negative
+exponent of absolute value at most $d<r/2$. The only possibility
+is $r=2n$ and degree $n$.
+
+Write $R_0(B(w))=a w^n+b+O(w^{-n})$. Rotating by $\zeta^{-1}$ gives
+$R_1(B(w))$. Their sum minus $2b$ is $O(T^{-r})$ and has denominator
+degree at most $2d<r$, so is identically zero. Thus the nonconstant
+terms of $R_0(B(w))-b$ have only odd multiples of $n$ as exponents.
+It follows that $(R_0-b)^2-a^2 A_X$ is constant plus $O(T^{-r})$.
+The same denominator bound proves it is constant, so the rational
+functions $R_0,R_1$ have no finite poles and are polynomials.
+Monic division before specialization puts their coefficients in the
+original lower polynomial ring. With $\wt T=1$ they have weight $j$
+and degree $n<j$, so no coefficient has a constant term.
+In $A_X-A_{Y_i}=R_i(B_{Y_i}-\Theta_X)$ a linear lower variable
+can only come from $T^dR_i$. Adding the two identities leaves such
+terms only at $T^d$. Thus the counts at $p_hT^{r-h}$ for $h<j$
+agree between two copies of $X$ and the pair $Y_0,Y_1$. Their sums
+are $2(r-1)$ and $2(r-2)$, since each partner has a $j$-child, a
+contradiction.
+\end{proof}
+\begin{lemma}[No affine relation]\label{lem:noaffine}
+For $2j>r$, no relation $v=\lambda u+\mu$ with
+$\lambda,\mu\in\overline K$ is possible. Every maximal tree has a
+$j$-child.
+\end{lemma}
+\begin{proof}
+Under such a relation compare roots in $u$ over $\overline K(T)$.
+A maximal tree without a $j$-child with nonzero slope has a root of
+degree $r$ at infinity. A partner of this degree must have the same
+slope by its leading coefficient, and then the same $A_X$, impossible.
+All trees without a $j$-child thus become independent of $u$.
+
+For a tree with such a child the negative of the root in $u$ is
+\[
+ R=(J_XW_X^*+a_X+\mu)/(J_X+c_X+\lambda)\sim T^j.
+\]
+If matched to another such tree $Y$, then
+$A_X-A_Y=R(B_X-B_Y)$. The slope difference is a nonzero constant
+by degree. Thus $J_X=J_Y=J$, $V_X=V_Y$ by rooted reconstruction
+and $\delta=\Theta_X-\Theta_Y\ne0$. Comparing degree $j$ in the
+difference and then the constant term gives
+$R= (a_X-a_Y)/\delta + J(W_X^*-W_Y^*)/\delta$.
+Substituting and cancelling the constant term gives
+\[
+ \delta W_X^*-(a_X-a_Y)=(J+c_X+\lambda)(W_X^*-W_Y^*).
+\]
+The two children differ. The barred difference of their $D$'s is
+nonzero, so solving for $\lambda$ using a coefficient still nonzero
+under the bar makes that specialization legitimate. Since equal-order
+trees have equal barred $U$, $\overline{a_X-a_Y}=-z\bar\delta$.
+At $T=1$ we obtain $\bar\delta(1+z)^j=0$. The entire barred left
+side now vanishes, contradicting the nonzero right side.
+
+For a match to a whole $j$-tree $Y$, $R=W_Y$ gives
+\[
+ J_X(W_X^*-W_Y)=(c_X+\lambda)(W_Y-W_Y(0)).
+\]
+The monic factor on the right allows specialization of $c_X+\lambda$.
+At $T=1$ its multiplier becomes $(1+z)^{j-1}$ and the left vanishes.
+Thus the full specialized identity forces $Z_X=Y$. Back in the
+original identity $c_X+\lambda=0$, so $D_X=J_XD_Y$ and $U_X=0$
+in the quotient, impossible. If no maximal tree had a $j$-child,
+there would be a whole $j$-tree, which could only match its own type.
+This excludes affinity. Lemma~\ref{lem:missingHFT} now gives the
+last assertion.
+\end{proof}
+
+\begin{lemma}[Polynomial parameters]\label{lem:parameters}
+Let $r=j+d$, $1\le d\le j$. Suppose all maximal polynomials have form
+$A_X+u B_X+v_*$, with $A_X$ monic of degree $r$, $B_X$ monic of
+degree $d$, and $v_*$ algebraic over $K(u)$ with no affine conjugate
+over $\overline K$. Suppose every matching of a maximal root $t$ gives $u=R(t)$
+for $R\in K(T)$ with numerator degree at most $j$, denominator degree
+at most $d-1$, and leading term $-T^j$ if the degree at infinity is
+$j$. Then all such $R$ are polynomials with $0<\deg R<j$.
+\end{lemma}
+\begin{proof}
+Every such $t$ is transcendental over $K$, since otherwise the
+equation for $v_*$ would be affine. Assume first $R\sim-T^j$.
+Put $V(t)=-A_X(t)-R(t)B_X(t)$, of degree at most $r-1$ at infinity.
+If it has degree $j+b$, $0<b<d$, put $t=w^d$ and seek a second
+root in the form $s=w^b z$. Dividing its equation by $w^{d(j+b)}$
+gives leading equation $-z^d+$ a nonzero constant, since
+$rb<d(j+b)$. A simple nonzero root lifts. But then another matching
+$u=R'(s)$ has degree at most $jb<jd$ in $w$ (here $R'$ denotes
+a second parameter). Therefore $V=O(R)$ at infinity. This also
+holds at all finite poles of $R$, and there are no other poles of $V$.
+
+Write $R=N_0/D_0$ in lowest terms. For an indeterminate $U$ form
+the product of $V_0+A_X(t)+U B_X(t)$ over roots $t$ of
+$N_0(t)-U D_0(t)$. The latter equation has constant leading coefficient.
+Thus the product is monic in $V_0$ over $K[U]$ and contains the
+irreducible relation $F(U,V_0)$ of $u,v_*$. As $|U|$ grows, each
+$t$ approaches a pole or infinity, so all $V_0$ roots are $O(|U|)$.
+The factor $F$ can be made monic in $V_0$ by Gauss's lemma.
+Writing $e=\deg_{V_0}F$, each coefficient of $V_0^{e-i}$ has
+$U$-degree at most $i$. Thus the total degree is $e$.
+
+Factor $F(U,-A_X(T)-U B_X(T))$ over $K[T,U]$. It has no factor
+depending on $U$ alone, since at an algebraic root of such a factor
+$F(U,V_0)$ would vanish identically in $V_0$. Nor can a pure
+$T$-factor occur, since it would give an affine conjugate. At the
+generic point of each irreducible factor, $U$ is therefore
+transcendental and $-A_X(T)-UB_X(T)$ realizes a conjugate of $v_*$.
+The multiset identity is valid under this embedding. Thus this factor
+is linear in $U$ with leading coefficient of $T$-degree at most $d-1$
+by the matching hypothesis. Including repetitions, the total
+$T$-degree of the $U$-leading coefficient is at most $(d-1)e$.
+But that coefficient is $F_e(1,-B_X(T))$, with $F_e$ the top total
+part, of degree exactly $de$ by monicity. This excludes degree $j$.
+
+At any finite pole of a parameter one has $v_*=O(u)$ and a second
+root starting with $(-u)^{1/j}$, since scaling by this power gives
+the leading polynomial $z^d(z^j-1)$ with simple root one. Its matching parameter would
+have degree $j$ at infinity. Thus there are no finite poles, and a
+constant is excluded by transcendence of $u$.
+\end{proof}
+
+In the present case $2j>r$, a match to a whole $j$-tree gives
+$R=-W_Z$ and a match to a maximal tree gives
+\begin{equation}\label{eq:paramR}
+ R=\frac{A_Y-A_X}{B_X-B_Y},\qquad v=-A_X(t)-R(t)B_X(t).
+\end{equation}
+A zero denominator forces identical trees by transcendence.
+The denominator has degree at most $d-1$. In degree $j$ at infinity
+it is constant, so $V_X=V_Y$ and the leading term is $-T^j$ by
+\eqref{eq:unbalanced}. No affine conjugate can occur since an
+embedding taking one conjugate to another over $K(u)$ preserves
+$\overline K$. Lemma~\ref{lem:parameters} applies. A whole tree of order less
+than $j$ gives algebraic roots over $K$, and a whole tree of
+order $j$ gives a parameter of degree $j$. Neither can supply a
+maximal root. As different smaller types are coprime to each other,
+there are no smaller whole trees.
+
+\begin{lemma}[The two directions]\label{lem:reflection}
+In this case $r=2n$, and for some $c_*\ne0$, $\beta,\gamma\in K$
+we have $v=-c_*^{-2}u^2+\beta u+\gamma$. For every maximal tree
+there are polynomials $R_{X,\pm}$ with leading terms $\pm c_*T^n$
+and
+\begin{equation}\label{eq:twodir}
+ D_X=-c_*^{-2}(R_{X,+}-u)(R_{X,-}-u)
+\end{equation}
+after imposing the relation.
+\end{lemma}
+\begin{proof}
+Use a root $t$ as parameter and put $l=\deg R$. Then
+$v\sim-t^r$ since $l<j$. The $r$ roots start at $t_i=\zeta^i t+O(1)$.
+Each satisfies $u=R_i(t_i)$ over $K$. They have equal degree $l$,
+and the ratio of adjacent leading coefficients forces $\zeta^l$
+real in the chosen real embedding of $K$. Thus $r=2n$ and $l=n$.
+
+For clarity, reselect $t_i$ as formal parameter by inverting its
+Laurent series at infinity. In the chosen real embedding, take the
+automorphism of the Laurent series field fixing this new parameter
+$t_i$ and applying complex conjugation to every coefficient.
+It fixes $u=R_i(t_i)$ and $v=-A_X(t_i)-u B_X(t_i)$.
+It takes the branch beginning with $\zeta^{h-i}t_i$ to the unique
+one beginning with $\zeta^{i-h}t_i$. Thus $R_h=R_{2i-h}$.
+Compositions give equality within each parity, with opposite leading
+coefficients. The two polynomials $R_\pm-u$ account for $n$ distinct
+roots each. Comparing leading terms proves \eqref{eq:twodir}.
+At $T=0$ it gives the asserted quadratic, whose coefficients are
+common since $u$ is transcendental. The signs can be fixed throughout
+using either square root $c_*$ in $K$.
+\end{proof}
+\begin{lemma}[Elimination of the quadratic]\label{lem:noquad}
+The case $2j>r$ is impossible.
+\end{lemma}
+\begin{proof}
+Put $l=j-n=n-d>0$, $K_*=\Q(p_1,\ldots,p_n)$,
+$E_X^*=(R_{X,+}-R_{X,-})/(2c_*)$ and $\kappa=c_*^2\beta/2$.
+Comparing \eqref{eq:twodir} in $u$ gives
+\begin{equation}\label{eq:squareroot}
+ R_{X,\sigma}=\kappa+\tfrac12 c_*^2 B_X+\sigma c_* E_X^*,
+ \qquad (E_X^*)^2=A_X+\gamma+\tfrac14c_*^2(B_X+\beta)^2 .
+\end{equation}
+Here Lemma~\ref{lem:reflection} gives the same leading coefficient
+$c_*$ on all positive edges. Thus $E_X^*$ is monic of degree $n$. By factorization in
+$K(T)[u]$, pair equal $R$'s in \eqref{eq:bags}, giving each occurrence
+one edge of each sign. The sign agrees at the two ends by the leading
+coefficient. Work in any connected component of this matching graph.
+Use $\delta$ for the difference $X-Y$ along an oriented edge of
+sign $\sigma$. Then, before imposing the relation as well,
+\begin{equation}\label{eq:signededge}
+ D_X-D_Y=(u-R_{X,\sigma})\delta B,\qquad
+ \delta E^*=-\sigma c_* \delta B/2 .
+\end{equation}
+This holds because $v$ cancels. Put $b=\deg_T\delta B$.
+A constant slope difference would give equal upper trees and
+degree $j$ in \eqref{eq:paramR}, excluded by Lemma~\ref{lem:parameters}.
+Since $\deg\delta A=n+b\le j$ and $\deg\delta B<d$, we have
+$1\le b\le\min(l,d-1)$.
+Comparing leading coefficients in $\delta A=-R_{X,\sigma}\delta B$
+gives
+\[
+          c_*=-\sigma\,\frac{[T^{n+b}]\delta A}{[T^b]\delta B}.
+\]
+The numerator and denominator have respective weights $n-b,d-b$,
+so $c_*\in K_*$. All $B_X$ already lie in
+$K_*[T]$. Comparing powers $2n$ down to $n$ in \eqref{eq:squareroot}
+recovers every coefficient of $E_X^*$ over $K_*$ by monicity,
+since the terms containing $\beta,\gamma$ have degree below $n$.
+The coefficients of $E_X^*$ above degree $d$ agree across the
+component by \eqref{eq:signededge}.
+
+For completeness, the degree restriction on an individual edge
+has a geometric interpretation. Since $V_X\ne V_Y$, $\overline{\delta B}$
+is nonzero because its positive powers come from the difference of the two
+barred $D_V$'s with equal constants. In
+$\delta A=-R_{X,\sigma}\delta B$ perturb $p_i=z+\tau b_i$ for
+$i<j$ with independent $b_i$. The least $\tau$-order of a product
+adds, so the polynomial $R_{X,\sigma}$ has no pole there.
+If $\overline{\delta\Theta}\ne0$, evaluation of
+$\overline{D_X-D_Y}=(z-\overline R_{X,\sigma})\overline{\delta B}$
+at $T=0,1$ gives $\overline R_{X,\sigma}(0)=\overline R_{X,\sigma}(1)=z$.
+This polynomial is nonconstant by rooted reconstruction. The coefficients
+of the quadratic for $v$ are then regular as well, since a highest polar
+part in $v(R)=-A_X-RB_X$ would give a constant-coefficient polynomial
+relation on the nonconstant $\overline R$. At the two arguments the
+same $u=z$ and $v$ would annul $D_X$, although the values differ by
+$(1+z)^{r-1}$. Consequently $\overline{\delta\Theta}=0$ and
+$\overline{\delta B}$ has roots zero and one, so $l\ge2$.
+
+We now work in the original variables. Since \eqref{eq:completionL} gives
+$\mathcal L(\delta B)=-\delta\Theta$, \eqref{eq:signededge} gives
+\begin{equation}\label{eq:Ledge}
+ \mathcal L\bigl((c_*^2 B_X/2+\sigma c_* E_X^*)\delta B\bigr)
+                  =(\kappa-u)\delta\Theta .
+\end{equation}
+If $\delta\Theta=0$, the coefficient of $p_{n+b}$ on the left is
+$\sigma c_*[T^b]\delta B\ne0$ over $K_*$, impossible. Thus
+$[T^j]\delta A=\delta\Theta\ne0$, $b=l$, and with
+$\delta_0=[T^l]\delta B$ one has
+$\delta\Theta=-\sigma c_*\delta_0$. Divide \eqref{eq:Ledge} by
+$\delta\Theta$ and compare the left sides across edges.
+Since $\deg B_X\delta B\le d+l=n$, comparing $p_{n+h}$ for
+$1\le h\le l$ gives common coefficients
+$[T^{n+h}](E_X^*\delta B/\delta_0)$.
+Only the common terms of $E_X^*$ above $d$ enter. Descending in
+$h$ gives all positive powers of $\delta B/\delta_0$ by monicity.
+Completion supplies the constant of the corresponding difference of
+upper trees. Thus for one common polynomial $W$,
+\[
+ (D_{V_X}-D_{V_Y})/\delta_0=W,\qquad
+ \mathcal L(W)=0,\qquad \delta B/\delta_0=W-\sigma c_* .
+\]
+At a fixed $X$ the two signs give
+$\mathcal L((u-\kappa-c_*^2 B_X/2-\sigma c_* E_X^*)
+(W-\sigma c_*))=0$. Adding gives
+$2\mathcal L(E_X^*)=\mathcal L(B_X W)$.
+Subtract along an edge. The two sides become $-c_*^2\delta_0$ and
+$\delta_0\mathcal L(W^2)$. Clearing all denominators gives
+\begin{equation}\label{eq:Lsquare}
+ \mathcal L(M^2)=-(\delta\Theta)^2,\qquad M=D_{V_X}-D_{V_Y}.
+\end{equation}
+
+For every $J$ we have
+$\overline{\mathcal L(J)}=z\overline J(1)-(1+z)\overline J(0)$.
+Both values of $\overline M$ vanish, so \eqref{eq:Lsquare} gives
+$\overline{\delta\Theta}=0$ independently. Differentiating the polynomial identity \emph{before}
+specialization gives
+\[
+ \dd_{p_h}\mathcal L(M^2)=[T^h]M^2+
+                         2\mathcal L(M\dd_{p_h}M).
+\]
+After specialization the second term and the differentiated right
+side vanish. Thus every coefficient of $\overline M^2$ at degrees
+$1,\ldots,2l$ is zero, and the constant is zero as well.
+This gives $\overline M=0$, hence $V_X=V_Y$, a contradiction.
+\end{proof}
+
+\subsection{The equality case \texorpdfstring{$2j=r$}{2j = r}}
+
+\begin{lemma}[The two kinds of maximal roots]\label{lem:balanced}
+The value $2j=r$ is impossible.
+\end{lemma}
+\begin{proof}
+Here $r=2j\ge6$. Call a maximal tree balanced if it has a $j$-child.
+For a balanced tree the upper tree $V_X$ and child $Z_X$ both
+have order $j$. Use $J_X=L_{V_X}$ and $W_X^*=D_{Z_X}-u$.
+In this case $c_X=(U_{V_X}-u)+([P_X]_j-u)$ lies in $K$.
+To obtain these two terms, count the marked child and the marked
+root component separately, removing from each count the bisecting
+cut which supplies $u^2$.
+The two possible forms are
+\[
+ \begin{array}{ll}
+ J_X W_X^*+a_X+u(J_X+c_X)+u^2+v &\text{(balanced)},\\
+ A_X+\Theta_X u+v,\quad \Theta_X=[P_X]_j &\text{(unbalanced)} .
+ \end{array}
+\]
+The $u^2$ term counts the unique bisecting edge. The coefficients
+$L_b$ of \eqref{eq:hftdiff} are at most linear in $u$.
+For distinct balanced trees the difference of their slopes has degree
+between one and $j-1$. Indeed equality of the monic $J_X$ would
+identify the upper trees, and division of the common prefix below
+$j$ by $P_{V_X}$ would then recover the entire $P$ of the child.
+
+Suppose there is an unbalanced $X$. If $v+\Theta_Xu$ is transcendental
+over $K$, take it to be $-w^{2j}$. At each root starting with
+$\zeta^i w$ a whole $j$-tree or an unbalanced partner gives
+$u\sim-T^j$ by subtraction. A smaller whole order is excluded.
+For a balanced partner, \eqref{eq:hftdiff} takes the form
+\[
+ (u+b)(T^j+u)+\sum_{h=1}^{j-1}C_h(u)(T^h+p_h)=0,\qquad b\in K .
+\]
+Scaling by $T^j$ gives roots with leading ratios $-1$ and $0$.
+The latter is bounded and tends to $-b$, by the coefficient of $T^j$.
+If every $C_h(-b)=0$, cancel $u+b$ and the remaining leading term
+$T^j$ precludes bounded roots, while $u=-b$ violates transcendence.
+Otherwise let $h$ be largest with $C_h(-b)\ne0$. Then
+$u+b\sim-C_h(-b)T^{h-j}$. Adjacent $T$-roots cannot give the same
+unbounded $u$ since the leading signs are opposite. In the bounded
+case the limits and first exponents must agree, requiring
+$\zeta^{h-j}\in K$ despite $-j<h-j<0$. This is impossible in a real
+embedding. Hence $v=-\Theta_Xu+\mu$ over $\overline K$ for every
+unbalanced $X$, with a common $\Theta_X$.
+
+If a balanced tree remains, its two roots in $u$ as $T$ tends to
+infinity have limiting ratios $u/T^j$ satisfying $y^2+y+1=0$.
+A whole $j$-tree gives ratio $-1$, smaller and unbalanced factors are
+independent of $u$, and a second balanced tree gives ratio zero by
+the positive slope-difference degree. Thus none remains. A whole
+$j$-tree could now match only its own type, contrary to disjointness.
+This contradicts the definition of $j$.
+
+If all maximal trees are balanced put $v_*=v+u^2$,
+$A_X=J_XW_X^*+a_X$, $B_X=J_X+c_X$. In an affine relation
+$v_*=\lambda u+\mu$, roots in $u$ grow as $-T^j$, but subtracting
+two distinct balanced factors would give degree at most $j-1$.
+A whole $j$-tree $Z$ would require
+$J_X(W_X^*-W_Z)=(c_X+\lambda)(W_Z-W_Z(0))$.
+Specialize the coefficient determined by the monic second factor
+and take $T=1$. This forces its scalar multiplier to vanish under
+the bar, giving $Z_X=Z$ by the full barred identity. Hence
+$c_X+\lambda=0$ in the original field and $D_X=J_XD_Z$, contradicting
+$U_X\ne0$ in the quotient. This excludes all affine conjugates.
+Otherwise the slopes have degree $d=j$ and their differences have
+degree at most $j-1$ and at least one. Matches to maximal trees give
+\eqref{eq:paramR} with $v_*$ in place of $v$, of degree at most $j-1$.
+Only a whole $j$-tree can give degree $j$, with leading term $-T^j$.
+Lemma~\ref{lem:parameters} therefore gives polynomials of degrees
+$0<l<j$. Taking a root $t$ as parameter gives $v_*\sim-t^{2j}$
+and roots beginning with $\zeta^i t$. Adjacent leading coefficients
+force $2j\mid2l$, impossible.
+\end{proof}
+\subsection{The case \texorpdfstring{$2j<r$}{2j less than r} in the reduced problem}
+
+We are left with $2j<r$. In this part $k$ denotes the common number
+of $j$-children of a maximal tree, known from the common coefficient
+$[p_j]P_X$ by Lemma~\ref{lem:unused}. Use $\Gamma_X$ for the image
+of the constant term $U_X$ in the quotient.
+
+\begin{lemma}[Presence and separation of maximal children]\label{lem:separateHFT}
+One has $k>0$, $j\ge2$, and two distinct maximal types have no common
+$j$-child.
+\end{lemma}
+\begin{proof}
+If $k=0$, take a root $t$ of a whole $j$-tree $Z$, so
+$u=-W_Z(t)\sim-t^j$. It is transcendental over $K$. Only a maximal
+tree $X$ can match it, since smaller types are coprime. All children
+of $X$ are smaller than $j$. Hence $\Gamma_X\sim-t^r$ and all $r$
+roots start with $\zeta^i t$. A whole $j$-tree can match only when
+$\zeta^{ij}=1$. For another maximal partner the $L_b$ of
+\eqref{eq:hftdiff} are independent of $u$. If $L_j\ne0$ the same
+phase condition follows. Otherwise the largest nonzero $L_b$ gives
+a unique leading term. Thus at most $\gcd(r,j)<r$ phases can match.
+For $j=1$ the only maximal type is a rooted star. The opposite
+multiset must consist entirely of singleton whole trees. Evaluating
+at $T=-p_1$ annuls their product, whereas the star gives
+$D_X(-p_1)=\Gamma_X\ne0$ and any singletons on its own side would
+violate disjointness. Finally, a common $j$-child would make
+$L_X-L_Y$ divisible by $T D_Z$ of degree $j+1$, although its degree
+is at most $j$. A zero difference identifies the rooted trees.
+\end{proof}
+
+Put $h=r-kj>0$. For a maximal tree use the representation
+\begin{equation}\label{eq:centerform}
+ D_X=L_X(T,u)+\Gamma_X,\qquad
+ \Gamma_X=v+c_X(u),\qquad
+ L_X(T,u)=J_X(T)\prod_{\nu=1}^k(u+W_{Z_\nu}(T)),
+\end{equation}
+where $J_X$ is $T$ times the product for smaller children, monic of
+degree $h$ with zero constant. The $L_b$ in \eqref{eq:hftdiff} have
+$u$-degree at most $k$.
+
+\begin{lemma}[An irreducible difference]\label{lem:irrdiff}
+For distinct maximal types, an irreducible degree-$j$ difference
+\eqref{eq:hftdiff} in $K(u)[T]$ cannot give a common root of $D_X,D_Y$.
+\end{lemma}
+\begin{proof}
+If $t$ were such a root, eliminate $p_r$ using $D_X(t)=0$.
+The identity of the two products in a fresh variable, the relation
+$f=0$ and the nonvanishing of every maximal constant hold at each
+conjugate of $t$ by field embeddings. The unused variables are a
+purely transcendental extension and do not split the difference.
+Perturb all $p_i$, $i<r$, towards the same transcendental real $z$
+through algebraically independent tuples. The limiting difference
+is nonzero by \eqref{eq:DX} and has a zero at $T=0$. One can select
+a root tending to zero by using successively smaller circles about
+zero away from limiting zeros. On each circle, uniform convergence
+gives a straight-line homotopy of the polynomial values avoiding
+zero. Their winding number, the number of roots inside by
+factorization, is therefore unchanged. This also handles a drop of degree.
+For each such tuple the evaluation on the independent lower variables
+is a field isomorphism onto its image. It extends by taking the
+chosen root of the irreducible difference and defining $p_r$ by
+$D_X(t)=0$. Hence all the asserted nonvanishings hold before the
+limit. The resulting $p_r$ tends to $z-z(1+z)^{r-1}$, and every maximal
+constant tends to zero. The limiting maximal polynomials are therefore
+$T\prod\overline D_Z$ and the smaller ones are $\overline D_Y$.
+
+Choose a $j$-child $Z$ of $X$. The barred child polynomials are
+irreducible and distinct over $\Q(z)$, so their root sets are
+disjoint. By Lemma~\ref{lem:separateHFT}, only a whole $Z$ on the
+opposite side can supply that factor. No such whole tree occurs on
+the side of $X$. In a sufficiently small perturbation a root of this
+whole $Z$ can therefore be matched only to a copy of $X$, since
+monicity keeps all roots bounded and the other limiting factors are
+coprime to $\overline D_Z$. But $D_X=\Gamma_X\ne0$ at any root of
+$D_Z$. This contradicts \eqref{eq:bags}.
+\end{proof}
+
+\begin{lemma}[Exclusion of the natural scale]\label{lem:scale}
+For every conjugate of the relation, in a fixed real embedding of
+$K$, as positive $u$ transcendental over $K$ tends to infinity,
+\begin{equation}\label{eq:large}
+ |\Gamma_X|/u^{r/j}\longrightarrow\infty .
+\end{equation}
+Consequently both multisets consist solely of maximal trees.
+\end{lemma}
+\begin{proof}
+First compare distinct maximal trees. Put $a_0=\max_b\deg_u L_b$
+in \eqref{eq:hftdiff}. No common root can satisfy $|T|\to\infty$
+and $|T|/u^{1/j}\to0$. If $\deg_u L_j=a_0$, the term $uL_j$
+dominates. Otherwise among coefficients of degree $a_0$ choose the
+largest positive $T$-power. It dominates since $|T|^j=o(u)$.
+For $T/u^{1/j}$ tending to a finite nonzero limit, the exponents
+of the leading $T$-terms are $\deg_u L_b+b/j$.
+Only $u L_j$ can tie the largest, so $\deg_u L_j=a_0$ and the limit
+has $j$th power $-1$. To prove irreducibility of the difference
+in this case, put $u=w^j,T=wy$. The leading equation is $y^j+1=0$, all roots
+simple, and rotating $w$ by a primitive $j$th root acts transitively
+on the $j$ expansions. Any factor over $\overline K(u)$ must contain
+all of them. Lemma~\ref{lem:irrdiff} excludes this case.
+Thus a maximal root on this latter scale can match only a whole
+$j$-tree. A whole tree of order less than $j$ has bounded roots.
+
+Suppose on a subsequence $\Gamma_X/u^{r/j}\to c_0$ finite.
+Dividing \eqref{eq:centerform} by $u^{r/j}$ with $T=u^{1/j}y$
+gives the limiting polynomial $y^h(y^j+1)^k+c_0$.
+If $c_0\ne0$, its nonzero roots cannot match. Thus $c_0=0$ and
+exactly $kj$ roots, counted with multiplicity, must match whole
+$j$-trees. The other $h$ roots are bounded, since an unbounded
+subsequence would be on the excluded intermediate scale.
+At a bounded root \eqref{eq:centerform} gives $\Gamma_X=O(u^k)$.
+
+Let $s_*=[K(u,\Gamma_X):K(u)]$. Select a whole $j$-partner $Z$
+occurring along a subsequence. At a matched root $t$,
+\[
+ u=-W_Z(t),\qquad \Gamma_X=-L_X(t,-W_Z(t)).
+\]
+The second polynomial in $t$ has degree at most $kj$ since
+$|t|\asymp u^{1/j}$ and $\Gamma_X=O(u^k)$. Thus $\Gamma_X$ is integral
+over $K[u]$ and all its conjugates are $O(u^k)$, by taking all roots
+of the monic equation $W_Z(t)+u=0$. The coefficients of its monic
+minimal polynomial at distance $i$ from the top have degree at most
+$ki$ in $u$. Hence
+\[
+ \mathcal N_X(T,u)=\prod_{\Gamma\text{ conjugate to }\Gamma_X}
+                         (L_X(T,u)+\Gamma)\in K[u,T]
+\]
+has $u$-degree at most $ks_*$. For every conjugate the limiting
+constant after rescaling is zero, since $k<r/j$. Each contributes
+$kj$ roots matched to whole $j$-trees. The minimal polynomial over
+$K(u)$ of each such root is $u+W_Y(T)$, irreducible by monicity
+in $T$ and linearity in $u$. All its $j$ roots are on this scale.
+By separability and counting multiplicity, $ks_*$ such factors are
+required. Monicity gives divisibility in the polynomial ring, so they
+exhaust the $u$-degree. The residual polynomial lies in $K[T]$ and
+has degree $hs_*>0$.
+
+At one of its roots $t_0\in\overline K$ some conjugate is
+$-L_X(t_0,u)$. Hence $\Gamma_X\in\overline K[u]$ of degree at most $k$,
+since conjugation over $K(u)$ preserves algebraic constants.
+Over $\overline K(u)$ the factors $u+W_Y$ remain irreducible by the
+same monic linear argument. The $kj$ roots of $D_X$ on the stated
+scale require $k$ such factors. The quotient is independent of $u$,
+and comparison at $u^k$ gives
+\[
+ J_X\prod_{\nu=1}^k D_{Z_\nu}+\Gamma_X
+       =(J_X+b)\prod_{\nu=1}^k D_{Y_\nu},\qquad b\in\overline K.
+\]
+Remove the constant in $T$ to get
+\[
+ J_X\left(\prod D_{Z_\nu}-\prod D_{Y_\nu}\right)
+       =b\left(\prod D_{Y_\nu}-\prod U_{Y_\nu}\right).
+\]
+The monic factor on the right expresses $b$ by a polynomial coefficient
+on the left. Specialize all variables to $z$ and take $T=1$.
+The left vanishes but the multiplier of $b$ is nonzero. Thus
+$\bar b=0$ and the barred polynomial identity identifies the two lists
+of children by factorization. Returning to the original ring gives
+$b=0,\Gamma_X=0$, impossible. This proves \eqref{eq:large}.
+Every maximal root now has $|T|/u^{1/j}\to\infty$ by
+\eqref{eq:centerform}. No smaller tree can match such a root, and
+different smaller types are coprime.
+\end{proof}
+\subsection{Algebraic degrees of the large-root directions}
+
+\begin{lemma}[Affine orbits]\label{lem:orbits}
+Let $K$ be a purely transcendental extension of $\Q$ and $a_0\ne0$
+algebraic over $K$. Among the numbers $a_0\zeta_M^i$ for a primitive
+$M$th root $\zeta_M$, at least one has degree over $K$ at least
+$\varphi(M)$ if $8\nmid M$, and at least $\varphi(M)/2$ otherwise.
+\end{lemma}
+\begin{proof}
+Put $E=K(a_0^M)$, $e=[E:K]$. The splitting group of $X^M-a_0^M$
+over $E$ acts on its roots as affine permutations $x\mapsto ax+b$
+of $\Z/M$. Its multiplier image $P$ has order
+$[E(\zeta_M):E]\ge\varphi(M)/e$ by cyclotomic irreducibility and
+pure transcendence. Every root generates a field containing $E$.
+It suffices to find an orbit of size $|P|$ or more, with the allowed
+loss of a factor two. If the translation subgroup has order $t>1$,
+pass to its orbits, identified with $\Z/(M/t)$. Orbit lengths lift
+with factor $t$ and the multiplier image loses at most that factor
+since every residue has at most $t$ lifts. Repeat until the translation
+kernel is trivial. The remaining modulus divides the original one.
+The group now embeds in its multiplier image and is abelian.
+
+Choose a point by its prime-power coordinates. On a coordinate
+$\ell^b$ where some multiplier differs from one modulo $\ell$,
+that map has a unique fixed point and commutativity makes it a
+common centre. Choose the coordinate different from this centre
+modulo $\ell$. Any stabilizing multiplier there must be one.
+At remaining coordinates the multiplier groups are $\ell$-groups.
+An element of prime order $\ell$ fixing the point could therefore have
+nontrivial multiplier only in the $\ell$-coordinate. For odd $\ell$
+the units congruent to one modulo $\ell$ have at most one subgroup
+of order $\ell$ (the order-$\ell$ elements are $1+c\ell^{b-1}$,
+by the binomial expansion). For $\ell=2,b\le2$ the same bound holds.
+As the multiplier map is injective, one can avoid the fixed set of a
+generator of that subgroup. For $2^b$, $b\ge3$, the three possible
+nonidentity multipliers of order two are $-1,1+2^{b-1},-1+2^{b-1}$,
+from $(a-1)(a+1)\equiv0\bmod 2^b$. Their affine fixed sets have
+sizes at most $2,2^{b-1},2$ respectively by a linear congruence.
+For $b>3$ avoid all three. For $b=3$ choose a coordinate in at most
+one fixed set, possible since the sum is at most eight.
+Combine the choices by the Chinese remainder theorem. If the
+exceptional coordinate is present, projection of the stabilizer to
+the units modulo eight is injective. Indeed Cauchy's theorem would
+supply a prime-order element in any nontrivial kernel, whereas the
+coordinate choices exclude every such element with trivial projection. Every nonidentity
+unit modulo eight has order two. Thus the stabilizer has size at most
+two, and in the absence of this coordinate it is trivial by the same
+prime-order argument. Orbit--stabilizer proves the claim.
+\end{proof}
+
+\begin{lemma}[Possible directions]\label{lem:directions}
+Fix a maximal $X_0$ and a branch of $\Gamma=\Gamma_{X_0}(u)$ at
+infinity. Write its leading term $c_0 u^{rq/p}$ with coprime positive
+$p,q$. Put
+\[
+ M=r/\gcd(r,p),\qquad
+ D_*=\min\{\floor{k/q},\floor{(j-1)/p}\}.
+\]
+Then $q=1$, $r=Mp$, and the possibilities are
+\begin{equation}\label{eq:directions}
+\begin{array}{c|c|c|c}
+ M&D_*& k&\text{range of }j\\\hline
+ 6&2&2&2p<j<3p\\
+ 8&2&2,3&2p<j<8p/k\\
+ 24&4&4,5&4p<j<24p/k .
+\end{array}
+\end{equation}
+The roots of $1+c_0 a_0^M=0$ all have degree at most $D_*$ over
+$K$ and meet at least two distinct conjugacy classes of degree $D_*$.
+\end{lemma}
+\begin{proof}
+For every $X$ the difference $c_X-c_{X_0}$ grows at most as $u^{r/j}$.
+Indeed the possible $u^{k+1}$ term comes from $[T^j]J_X$, common if
+$h\le j$ (zero for $h<j$, one for $h=j$), and otherwise $k+1<r/j$.
+By Lemma~\ref{lem:scale} we have $p/q<j$. Thus all $r$ roots start with
+$\zeta^i t_0 u^{q/p}$, where $t_0^r=-c_0$ and $\zeta$ is a
+primitive $r$th root of unity, since the limiting equation has
+simple roots. Each root has an opposite partner of a type different
+from its own. We do not require distinct partners at different roots.
+In \eqref{eq:hftdiff} weigh $u^aT^b$ by $pa+qb$. The $p_b$ terms
+have strictly lower degree than their corresponding $T^b$ terms,
+including $b=j$. At least two terms in $0\le a\le k$, $1\le b\le j$
+attain the top weight. Their exponent differences are multiples
+of $(q,-p)$. After removing a monomial this gives a nonzero relation
+of degree at most $D_*$ for each $(\zeta^i t_0)^{-p}$. These numbers
+are a scalar times all $M$th roots of unity. Also
+$qD_*^2p\le k(j-1)<r$, whence $qD_*^2<M$.
+
+By Lemma~\ref{lem:orbits} we need $\varphi(M)^2<M$ or, if $8\mid M$,
+$\varphi(M)^2<4M$. Now
+\[
+ \varphi(M)^2/M=\prod_{\ell^b\parallel M}\ell^{b-2}(\ell-1)^2 .
+\]
+A prime $\ell\ge5$ contributes at least $16/5$, with the factor
+from two at least $1/2$ in general and at least $2$ for $8\mid M$.
+For powers of two and three the factors at positive exponents $a,b$
+are $2^{a-2}$ and $4\cdot3^{b-2}$, and a missing factor contributes
+one. Testing these increasing powers gives $M=2,6,8,24$ for $M>1$.
+The value two forces $p\ge r/2>j-1$. For the other three, the degree
+lower bound and $qD_*^2<M$ give exactly $D_*=2,2,4$ and $q=1$.
+Since $r>kj>D_*^2p$ and $M\le2D_*^2$, the integer
+$p/\gcd(r,p)$ is less than two. Thus $r=Mp$.
+Use $k\ge D_*$ and $kD_*<M$ for the table and the ranges.
+The directions now satisfy $1+c_0 a_0^M=0$.
+
+If at most one degree-$D_*$ class occurs, at most $D_*$ of the $M$
+directions have that degree. As $2D_*<M$, two adjacent ones have
+smaller degree. Their quotient is a primitive $M$th root. For $M=6,8$
+both would lie in $K$. For $M=24$ their compositum has degree at most
+nine and divisible by eight, hence eight. Both degrees then divide
+eight and are at most three, so are at most two, giving compositum
+degree at most four. Both alternatives contradict cyclotomic degree.
+\end{proof}
+
+\subsection{Inverting a branch and comparing resultants}
+
+Let $F(u,V)\in K[u,V]$ be the primitive irreducible relation of
+$\Gamma$ over $K(u)$ and put
+\[
+ \mathcal G_X(T,u)=F(u,-L_X(T,u)-c_X(u)+c_{X_0}(u)).
+\]
+We use the variable $u$ as unknown over $K(T)$.
+
+\begin{lemma}[Reverse roots]\label{lem:reverse}
+Each irreducible factor of $\mathcal G_X$ can be made monic in $u$
+over $K[T]$. Its degree in $u$ is at most $k$, and at most two
+when $k=3$. It has at least one unbounded root at $T=\infty$.
+\end{lemma}
+\begin{proof}
+For fixed $T$, $\mathcal G_X/F(u,0)\to1$ as $u$ grows, by taking
+the product of ratios over all conjugates in \eqref{eq:large} and
+using the growth bound on $c_X-c_{X_0}$. Thus the leading coefficient
+in $u$ is a nonzero element of $K$ independent of $T$.
+There is no factor in $u$ alone, for fixing its root would make
+$F$ vanish identically in the second variable by monicity of $L_X$
+in $T$. Hence every root over $K(T)$ is transcendental over $K$,
+and Gauss's lemma gives the monic assertion. A factor all of whose
+roots were bounded would have bounded polynomial coefficients in $T$,
+hence constant coefficients, impossible.
+
+At any root of the factor the substitution for $\Gamma$ realizes
+an embedding of the relation. The multiset identity thus gives an
+opposite maximal partner $Y$ at $T$, so the factor divides the
+nonzero difference \eqref{eq:hftdiff}. On an unbounded branch,
+Lemma~\ref{lem:directions} gives $u\sim a_0 T^p$. If $\deg_u L_j=k$
+in that difference, $u^kT^j$ is the unique highest term since $p<j$.
+This proves the degree bound, including factors with bounded conjugates.
+
+If $k=3$ only $M=8$ occurs and every unbounded branch has $p=r/8$.
+Each leading coefficient has degree two, since a coefficient in $K$ would
+give an adjacent direction of degree four. Thus any factor admits
+at most one bounded branch. If present it must have the form
+$u_0+bT^{-l}+\cdots$, with $u_0,b\in K$, $b\ne0$ and $l$ a positive
+integer. Indeed coefficient automorphisms fixing $K$ and rotations
+of the fractional-power parameter preserve boundedness, so fix this
+unique branch. A constant branch would give a pure $u$ factor.
+Divide all the $L_b(u)$ of its matching difference by their common
+power of $u-u_0$. At $u=u_0$ a positive $T$-power remains and
+cannot be cancelled if $l>j-1$. Therefore $1\le l\le j-1$.
+On this branch $\Gamma_X=-L_X(T,u)\sim-T^r$. A second root of the
+same maximal polynomial begins with $T'\sim\zeta T$.
+Re-expanding in this parameter gives a bounded branch of
+$\mathcal G_X(T',u)$ with first correction $b\zeta^l$. It too must
+have coefficient in $K$, impossible since $0<l<r/2$.
+There are no bounded roots. Conjugate leading coefficients occur
+with equal multiplicities, so degree three is impossible.
+\end{proof}
+\begin{lemma}[Two conjugacy classes]\label{lem:resultant}
+The case $2j<r$ is impossible.
+\end{lemma}
+\begin{proof}
+Fix a branch of $\Gamma(u)$ and one direction $a_0$ of degree $D_*$
+in Lemma~\ref{lem:directions}. For each $X$ take the local solution
+$u_X(T)\sim a_0T^p$ obtained by substituting $u=a_0T^p y$ in
+\eqref{eq:centerform} with
+$\Gamma_X=\Gamma+c_X-c_{X_0}$. Choose the same fractional powers
+of $a_0$ throughout. Division by $T^r$ gives leading equation
+$1+c_0 a_0^M y^M=1-y^M=0$ with simple root one.
+At the same $y$ two equations differ by $O(T^{B_*-r})$, where
+$B_*=kp+j$ bounds the degree of \eqref{eq:hftdiff} at $u=O(T^p)$.
+For $M=6$ we can take
+\[
+ B_*=\max(2p+h-1,p+j,3p)<4p
+\]
+since $h=6p-2j<2p$ and the coefficient of $u^2$ in the positive
+part is $J_X-J_Y$ of degree at most $h-1$. The nonzero derivative
+at one gives
+\begin{equation}\label{eq:rootclose}
+ u_X(T)-u_Y(T)=O(T^{p+B_*-r})
+\end{equation}
+by comparing the first differing series coefficient.
+
+Choose any two distinct maximal types $X,Y$. Let $M_X,M_Y$ be the
+monic minimal polynomials of these reverse roots over $K(T)$.
+Applying the same coefficient automorphisms taking $a_0$ to each
+of its conjugates gives $D_*$ distinct matched pairs satisfying
+\eqref{eq:rootclose}. If $M_X\ne M_Y$ their resultant in $u$ is a
+nonzero polynomial in $T$ by Lemma~\ref{lem:reverse}. It is the product
+of all cross differences of their roots. More explicitly, if the two degrees are $d_X,d_Y$, and every
+root is $O(T^p)$, \eqref{eq:rootclose} bounds that product by
+\[
+             O\!\left(T^{d_Xd_Yp+D_*(B_*-r)}\right).
+\]
+The $D_*$ factors with the improved bound are distinct because
+their leading coefficients are distinct. For $M=6$ both degrees
+are two by \eqref{eq:directions} and Lemma~\ref{lem:reverse}, and
+the exponent bound is $4p+2(B_*-6p)<0$.
+For $M=8$ both degrees are again two and $B_*<6p$ for both
+$k=2,3$, giving $4p+2(B_*-8p)<0$. For $M=24$ both degrees are
+at most five. Every unbounded root is on this same row since
+$k=4$ or $5$, so all roots are $O(T^p)$. Here $B_*<11p$ and
+$25p+4(B_*-24p)<0$. A nonzero polynomial cannot tend to zero.
+Hence the minimal polynomials coincide.
+
+The two selected roots in this common polynomial must themselves
+coincide. Indeed if their series differ, an automorphism of the
+algebraic coefficient field fixing $K$, applied to both series with
+the fractional parameter fixed, preserves the first differing
+coefficient. Taking one automorphism for each conjugate of $a_0$
+produces $2D_*$ distinct roots. This exceeds the degree in every
+row of \eqref{eq:directions}. We used the same branch of $\Gamma$ and the same choices
+of fractional powers. Subtracting the two equations at the common
+root is now legitimate, and the common minimal polynomial divides
+the specified difference $D_X-D_Y$. Use the second degree-$D_*$
+class from Lemma~\ref{lem:directions}. Its common minimal polynomial
+must be different, since otherwise the two classes would again
+give $2D_*$ roots. The difference therefore has degree in $u$ at
+least $2D_*$. The unique-highest-term argument of
+Lemma~\ref{lem:reverse} bounds this degree by $k<2D_*$ on every row,
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem HFT]
+Lemma~\ref{lem:bags} reduces a failure to \eqref{eq:bags}.
+Lemma~\ref{lem:small} handles $r\le4$. Lemmas~\ref{lem:noquad},
+\ref{lem:balanced} and \ref{lem:resultant} exclude the three
+possibilities for $2j$ relative to $r$. Thus $f$ is proportional
+to some $U_Z$. Its primitive representative is $\pm U_Z$ by
+monicity in $p_r$, and deleting every edge gives the unique
+$p_1^r$ term.
+\end{proof}
+
+\subsection{Three rooted trees cannot be collinear}
+
+\begin{cor}[Weight profiles and inverse profiles]\label{cor:noncol}
+Let $X_1,X_2,X_3$ be pairwise nonisomorphic rooted trees of order
+$b$ and let $K=\Q(p_1,\ldots,p_{b-1})$. In $K^{b-1}$ the vectors
+$([P_{X_i}]_h)_{1\le h<b}$ are not collinear. The same assertion holds
+for $([t^h]P_{X_i}(p_jt^j)^{-1})_{1\le h<b}$.
+\end{cor}
+\begin{proof}
+Both kinds of vectors have integral polynomial entries, homogeneous
+of the indicated weight. Equality modulo any prime would force equality
+of the original $P$'s there, by inversion modulo $t^b$ if necessary,
+contradicting the Eisenstein argument following \eqref{eq:DX}.
+Suppose three such points are collinear. Choose a nonconstant coordinate
+$\theta_i$. Its three values are distinct since the points are
+distinct on the line. Divide the differences $\theta_i-\theta_1$
+by their integer polynomial gcd including content and call the
+quotients $\beta_i$. In every coordinate the differences from the
+first point are $D_h\beta_i$. A reduced denominator of $D_h$ divides
+every $\beta_i$, so $D_h$ is an integer polynomial.
+Every $\beta_i-\beta_j$ is primitive, since otherwise the two vectors
+would agree modulo some prime. Evaluate $p_1=1,p_l=0$ for $l>1$
+modulo two. Two of the three labels agree there. Their primitive
+homogeneous difference cannot be constant, and it has a primitive
+irreducible factor with even pure $p_1$ coefficient (possibly zero).
+All factors are homogeneous because both extreme weights add under
+multiplication. This factor divides every coordinate difference,
+so by inversion in the truncated quotient ring if needed, it divides
+$P_{X_i}-P_{X_j}$. Theorem HFT gives a pure coefficient $\pm1$,
+a contradiction.
+\end{proof}

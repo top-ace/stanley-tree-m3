@@ -1,0 +1,1948 @@
+\section[Cross-side shared remainders]{Eliminating cross-side shared remainder shapes}\label{sec:beta}
+
+In case $\beta$ at least one rooted type $V_i=V_{i,k}$ occurs on
+both sides, and not all types are the same. Write $z=p_{a-k},x=p_a$
+and $Q_i=x+A_i+zE_i$ with $E_i=C(t)+Q_{V_i}(t)+t^k\theta_i$
+by \eqref{eq:firstmark}. Both $A_i,E_i$ have constant one.
+If $H\ne H'$, Proposition~\ref{prop:global} gives $m=3,s<a-k$,
+so both smaller products are independent of these two marks.
+Write $w=\vord F$ in these coordinates. Then $w\le e\le a-1$,
+since restoring the original cost of $z$ cannot lower the order.
+
+\subsection{From one shared type to a fixed pairing}
+
+\begin{prop}[No repeated matched type]\label{prop:betarepeat}
+The two lists of upper types match, with each type occurring once.
+Under this matching either every pair has $\theta_i=\theta'_i$
+(case $\beta_1$), or every pair has $\theta_i\ne\theta'_i$
+(case $\beta_2$).
+\end{prop}
+\begin{proof}
+At every genuine root the first layer evaluates at $x=-1-z$
+to the same nonzero polynomial by Lemma~\ref{lem:inject}.
+A cross factor between different upper types has leading form a
+nonzero multiple of $z$, since the first slope difference occurs
+below $k$ and unmarked differences begin at $k$ or later.
+Equal types with different $\theta$ give a multiple of $1+z$.
+If both agree the difference is independent of $z$ and nonzero.
+Multiplicities at $0,-1$ give the same three counts in every row
+and column. One common type therefore forces all types to occur
+on both sides with common multiplicity $c_0$, say $m=gc_0$, $g\ge2$.
+
+Suppose $c_0\ge2$, hence $m\ge4$ and $H=H'$.
+For a type $h$ write $K_h=C+Q_h(t)$,
+$\rho_{hl}=\vord(K_h-K_l)$ for $h\ne l$ and
+$s_h=\sum_{l\ne h}\rho_{hl}$. Then $1\le\rho_{hl}<k$ and
+$w\ge c_0(k+s_h)$ by evaluating a row of type $h$.
+Take mark degree $m$, set $z=1$ and $x=-K_h+t^k W$.
+The difference at order $c_0(k+s_h)$ is independent of $W$
+because all earlier coefficients vanished before the substitution.
+But it is also
+\[
+ \prod_{l\ne h}([t^{\rho_{hl}}](K_l-K_h))^{c_0}
+          \ \Delta\prod_{i:V_i=h}(W+\theta_i).
+\]
+Hence the label sums within each type match.
+
+Let $h_*$ be the largest $\rho_{hl}$ and choose a cluster of at
+least two types agreeing below $h_*$. Their coefficients $\gamma_l$
+at $h_*$ are distinct by maximality. In a real embedding choose
+the least, $\gamma_h$. Scale $z=t^{k-h_*}W$. In a row of type $h$
+the leading factors from its own group are independent of $W$.
+Outside the cluster they are multiples of $W$. For another type
+$l$ in the cluster they are
+$\theta'_j-\theta_i+W(\gamma_l-\gamma_h)$.
+The sum of the roots in $W$ of the common leading product determines
+$\theta_i$ since its multiplier is
+$c_0\sum_{l\ne h\text{ in cluster}}(\gamma_l-\gamma_h)^{-1}\ne0$.
+Thus this type has a single label on each side, equal by the matched
+sums. The three counts in the first paragraph force the same
+property for every group. Write $E_h$ for the common slope in group $h$.
+
+Put $L_h(X)=\prod_{i:V_i=h}(X+A_i)$ and
+$d=\min_h\vord\Delta L_h<\infty$. At a genuine root the opposite
+product within its group has order at least $d$, whence
+$w\ge d+c_0s_h$ for each $h$. The formal logarithm
+$R_h(X)=\log(L_h(X)/L'_h(X))$ has proper rational coefficients
+in $X$ because the common constant layer is $(1+X)^{c_0}$ and all
+higher layers have smaller degree. We have
+$\sum_h R_h(X+zE_h)=0\bmod t^w$. Taking $l$ derivatives at $z=0$
+gives $\dd_X^l\sum_h E_h^l R_h=0\bmod t^w$.
+Properness removes the derivatives in characteristic zero.
+For $0\le l<g$ combine these identities by the coefficients of
+$\prod_{j\ne h}(Z-E_j)$, obtaining
+$\vord R_h\ge w-s_h\ge d+(c_0-1)s_h>d$.
+This contradicts the choice of $d$. Hence $c_0=1$.
+The multiplicity at $-1$ now gives exactly the stated alternatives.
+\end{proof}
+
+Use this fixed pairing, also denoted by $+,-$.
+Put $\rho_{il}=\nu(P_{V_i}-P_{V_l})$ for $i\ne l$,
+$r_i=\sum_{l\ne i}\rho_{il}$ and $q_i=\nu(P_i-P'_i)$.
+
+\begin{lemma}[The first completion]\label{lem:betawindow}
+In $\beta_1$ one has $H=H'$ and
+\[
+ w=q_i+r_i\ge mk+s+2,\qquad q_i\ge k+s+m+1 .
+\]
+The leading layer of $F$ is $\delta z^N$, $\delta\ne0$.
+In $\beta_2$ one has $w=k+r_i\le Nk$ and the degree-$m$ part
+of $[t^w]\Delta\prod Q_i$ at $z=1$ is $-\delta x$ for some
+$\delta\ne0$.
+\end{lemma}
+\begin{proof}
+By the three leading forms in Proposition~\ref{prop:betarepeat},
+evaluation at $x=-1-z$ gives respectively $\delta z^N$ and
+$\delta z^N(1+z)$ and the stated row sums for $w$.
+In $\beta_1$ unequal smaller factors would give $w\le e\le s-1$,
+so only the top mark degree could occur. That degree is
+$\Delta H\prod(x+zE_i)$ and its first layer at $-1-z$ is constant,
+impossible. In $\beta_2$ we have $w<mk\le e$. Even for unequal
+smaller factors we may take the large-product difference at $w$,
+since the difference of smaller factors has not yet appeared.
+
+Only degrees $N,m$ can enter. For a fixed $z$-power at most one
+can occur by the interval (for unequal smaller factors the lower
+degree is absent). Taking increasing powers at $x=-1-z$ first
+kills every $z$-power below $N$. In $\beta_1$ the degree-$m$ row
+vanishes, so $\delta z^N$ remains and $w>Nk+s$.
+In $\beta_2$, if $w>Nk$, then $xz^N$ exceeds the upper bound,
+again forcing a nonzero degree-$N$ term $\delta z^N$ and $w>Nk+s$.
+Here $H=H'$ follows as well since otherwise $w\le s-1$.
+When $w\le Nk$, the degree-$N$ term is forbidden, and
+$-\delta xz^N$ supplies the entire evaluated form, as asserted.
+
+Suppose $Nk+s+1\le w\le mk+s$. Put $r_0=w-Nk-s-1<k$ and
+$v=p_{a-r_0}$. For $r_0=0$ use $v=x$ with no substitution.
+For $r_0>0$ freeing this additional mark translates $x$ by a common slope, since $\I(k-1)$ holds and
+the marks are mutually exclusive. In detail, with $v$ still scaled
+the term of least order is unchanged on setting the scaled occurrence
+to zero, since the translation by $t^{a-r_0}v E_{r_0}$ has positive order.
+Thus the new first layer replaces $x$ by $x+I_{r_0}v$.
+Its degree-$N$ part is still $\delta z^N$. In the completed polynomial
+take $z^N v$ and low weight $w$. The smaller product uses neither
+mark since $s<w-Nk<a-k$. A low completion would use an earlier
+layer, and completing $z$ would require $z^{N-1}v$ in degree $N$.
+Completing $v$ leaves the nonzero coefficient $\delta$ alone.
+This is impossible. Since $k+r_i<mk$, this finishes $\beta_2$.
+For $\beta_1$ also exclude $w=mk+s+1$ by taking $z^m$ at low
+weight $w$, since completing $z$ leaves $\delta$ and there is no
+degree-$m$ difference. Finally $r_i\le N(k-1)$ gives the claimed
+lower bound for $q_i$.
+\end{proof}
+
+\subsection{Different labels within every pair}
+
+We eliminate $\beta_2$ over the independent original variables.
+Let $b_0$ be the last actual position before $k$, $b=k-b_0$,
+$Y_i^\pm$ the descendant at $k$, $W_i$ the segment from $b_0$ to $k$,
+and $R_i=P_{W_i}(t)$. These segments match and are distinct by
+Lemma~\ref{lem:path}. Put
+\[
+ d_i=(\theta_i^+-\theta_i^-)/2,\quad
+ K_i=C+Q_{V_i}(t),\qquad E_i^\pm=K_i+t^k\theta_i^\pm .
+\]
+Use $h$ for the first differing weight of $K_i$ and
+$\gamma_i=[t^h]K_i$. Since the earlier contribution $C$ is common,
+\begin{equation}\label{eq:segmentK}
+ K_i-C\equiv C_{b_0} R_i\pmod{t^b},\qquad
+ 1\le h<b,\qquad [t^h]R_i=\gamma_i+\text{a common scalar}.
+\end{equation}
+In fact $C$ vanishes below $b$ because the earlier summands in
+\eqref{eq:markpath} have weights at least $k-b_0$.
+
+\begin{lemma}[Scaled mixed moments]\label{lem:betamom}
+Start with all variables other than $x$ scaled, and put
+$A_i^\pm=Q_i^\pm-x$ on that baseline, $A_*$ the common part below
+$k$, $K_*$ the common part of $K_i$ below $h$. Set
+\[
+ T_i^\pm=(A_i^\pm-A_*)/t^k,\qquad
+ \eta_i^\pm=(K_i-K_*)/t^h+t^{k-h}\theta_i^\pm .
+\]
+The power sums of $T_i^\pm+Z\eta_i^\pm$ of degree $l$, $1\le l\le N$,
+agree modulo $t^{(m-l)k}$. This remains true on adding
+$V(B_i^\pm-B_*)/t^{h'}$, where $B_i^\pm$ is the slope of another
+mutually exclusive mark with all entries common below $0\le h'<k$,
+and $B_*$ is that common prefix.
+\end{lemma}
+\begin{proof}
+Add $t^{k-h}Z$ to the baseline $z$ and $t^{k-h'}V$ to the second
+mark if used. Before these additions one can instead scale the
+independent marks to the indicated costs, use genuine-root
+injectivity, and then translate by the baseline monomials of no
+smaller cost. All cross differences have order at least $k$.
+Hence the full difference vanishes below $mk$ and the $x^m$
+coefficient does so separately. Substitute
+$x=-A_*-t^{k-h}Z K_*-t^{k-h'}V B_*+t^k X$.
+Each $X$-power costs an additional $k$ per copy.
+After dividing the products by $t^{mk}$ their $X^r$ coefficients
+therefore match modulo $t^{kr}$. Unequal smaller products do not
+affect this since their difference has order at least $mk$ and
+their common constant is one. Apply Newton's identities in increasing
+order of the powers, noting that preceding precisions are higher.
+\end{proof}
+
+\begin{lemma}[Distinct leading entries]\label{lem:betaleading}
+The $\gamma_i$ are distinct, $2h<b$, and
+$\eta_i^\pm\equiv A(t)+B(t)\gamma_i\bmod t^h$ with $B(0)=1$.
+\end{lemma}
+\begin{proof}
+The terms linear in $T$ at cost zero in Lemma~\ref{lem:betamom} give
+$\sum d_i\gamma_i^l=0$ for $0\le l\le m-2$. If a value repeats,
+Vandermonde inversion gives zero sum of $d_i$ in each equal-value
+group. Since no $d_i$ vanishes, no singleton can occur and $m\ge4$.
+In the degree-$m$ row of Lemma~\ref{lem:betawindow} put
+$x=-K_*+t^h X$, $z=1$, and divide by $t^{mh}$. The first layer
+is the nonzero constant $\delta$ at order $w-mh\ge k-h>0$.
+Group factors at cost zero by the coprime powers
+$(X+\gamma_G)^{n_G}$, with $n_G$ the group size. The differences
+of grouped products vanish below this order by taking a first
+difference modulo each power. At this order the difference in a
+group is the degree-less-than-$n_G$ representative of
+\[
+       \delta\prod_{G'\ne G}(X+\gamma_{G'})^{-n_{G'}}
+                  \pmod{(X+\gamma_G)^{n_G}} .
+\]
+Choose the least $\gamma_G$ in a real embedding. The coefficient
+of $(X+\gamma_G)^{n_G-1}$ is nonzero since all terms of that degree
+in the negative binomial expansions have the same sign.
+But the second-highest coefficient in the group difference is
+$2t^{k-h}\sum_{i\in G}d_i=0$. Thus all entries are distinct.
+
+Now $d_i=c_*/\prod_{l\ne i}(\gamma_i-\gamma_l)$ with $c_*\ne0$.
+Take pure $\eta$ powers in Lemma~\ref{lem:betamom} and divide the
+difference of order $l+1$ powers by $2(l+1)t^{k-h}$. With bars
+denoting paired means this gives
+\[
+ \sum_i d_i\bar\eta_i^l=0\bmod t^{\min(h,\,2(k-h))},
+ \qquad 0\le l\le m-2 ,
+\]
+since the next odd term costs $2(k-h)$ more. At a first nonaffine
+layer the equations for $1\le l\le m-2$ annihilate it against
+$d_i\gamma_i^{l-1}$, as earlier products are affine-factor moments.
+Their kernel is exactly the span of $1,\gamma$. Hence $E_i^\pm$
+is affine layerwise below $\min(k,2h)$. If $2h\ge b$, division in
+\eqref{eq:segmentK} gives collinear profiles for three distinct
+$W_i$, contrary to Corollary~\ref{cor:noncol}. Thus $2h<b$ and
+the assertion follows.
+\end{proof}
+\begin{lemma}[No early change below the matched cut]\label{lem:betaearly}
+In case $\beta_2$, within the first $h$ positions below $k$ every
+existing upper tree measured from the root of $Y_i^\pm$ is common.
+\end{lemma}
+\begin{proof}
+For $1\le l\le h$ let $v=p_{a-k-l}$ and $B_i^\pm=\dd_v Q_i^\pm$.
+The three marks are mutually exclusive because $2(k+h)<3k<a$.
+Apply Lemma~\ref{lem:betamom} with $h'=0$. Work modulo $t^h$
+and write $\widehat V_i=(V_i^+-V_i^-)/2$ for a half-difference of
+any column in this proof. Lemma~\ref{lem:betaleading} permits the
+replacement of $\eta$ by $\gamma$ using its invertible affine slope.
+Taking the terms $T,B,T^2,TB$ in the moments gives
+\begin{align*}
+ \sum\gamma_i^l\widehat T_i=\sum\gamma_i^l\widehat B_i&=0
+                      &&(0\le l\le m-2),\\
+ \sum\gamma_i^l\bar T_i\widehat T_i
+   =\sum\gamma_i^l(\bar B_i\widehat T_i+\bar T_i\widehat B_i)&=0
+                      &&(0\le l\le m-3).
+\end{align*}
+The exponent here is a dummy index independent of the position.
+Thus $\widehat T_i=L(t)d_i$ with $L(0)=1$,
+$\widehat B_i=M(t)d_i$, and first $\bar T_i$, then $\bar B_i$,
+is affine in $\gamma_i$, by interpolation.
+
+Suppose $l$ is the first varying position and $T_{i,\mathrm{up}}^\pm$
+its upper tree inside $Y_i^\pm$. Differentiating the prefix
+factorization through $a-b_0-1$ gives
+\[
+ B_i^\pm\equiv C_{b_0}R_i\,\dd_v Q_{Y_i^\pm}\pmod{t^{b+l}}.
+\]
+Indeed $a-b_0-(a-k-l)=b+l$, and the derivative of the completed
+whole branch has weight $k+l$. Division of the original prefix by
+$C_{b_0}R_i$ shows $P_{Y_i^\pm}$ common below $h$.
+Formula \eqref{eq:markpath} inside $Y_i^\pm$ therefore makes
+$B_i^\pm$ modulo $t^l$ a common expression plus a common unit
+times $P_{T_{i,\mathrm{up}}^\pm}$. This last polynomial has degree
+less than $l$, so in full
+\begin{equation}\label{eq:twoaxes}
+ P_{T_{i,\mathrm{up}}^\pm}(t)=A(t)+B(t)\gamma_i\ \pm D(t)d_i .
+\end{equation}
+If $D=0$, either every entry is common or three distinct profiles
+are collinear. Both are impossible.
+
+Normalize the integral homogeneous column $(2d_i)$ by its gcd including
+content, obtaining a column $\beta_i$ with total gcd one. By
+\eqref{eq:twoaxes} all within-pair differences at each weight are
+one scalar times this column. Its denominator divides all $\beta_i$,
+so the scalar is integral polynomial. Every $\beta_i$ is primitive
+by the rooted separation in prime characteristic following
+\eqref{eq:DX}, since $D\ne0$ and $d_i\ne0$. By Theorem HFT every
+primitive irreducible factor of each $\beta_i$ has pure $p_1$
+coefficient $\pm1$. Consequently each $\beta_i$ has such a
+coefficient equal to $\pm1$, including the constant case.
+
+For $m=3$ this contradicts $\sum\beta_i=0$. For $m\ge4$ the moments
+of $T^2,T^3$ at the constant layer, after division by $d_i$ in
+the interpolation kernel, make $\bar\theta_i$ affine in $\gamma_i$
+and $3\bar\theta_i^2+d_i^2$ quadratic or lower. Explicitly their
+sums against $d_i\gamma_i^l$ vanish for $l\le m-3,m-4$ respectively.
+Lemma~\ref{lem:polygon} gives $m=4,6$ and circular ordering with
+centred $\gamma_i$ proportional to the real coordinates and $d_i$
+to the imaginary coordinates. To see that these proportionalities hold in the original field,
+use an injective real embedding of the rational function field and
+express the common ratios by nonzero entries. The angular order can also be obtained directly
+from the two root polynomials in that lemma. For $m=6$ three
+successive entries satisfy $\beta_1+\beta_3=\beta_2$, impossible
+on pure coefficients. For $m=4$ the centred column after rescaling
+and the normalized difference column have forms
+$(A,B,-A,-B)$ and $(B,-A,-B,A)$, with coprime integral $A,B$
+and $A\ne\pm B$. Thus the profiles in \eqref{eq:twoaxes} have form
+\[
+ C+L(A,B,-A,-B)_i\ \pm M(B,-A,-B,A)_i,\qquad M\ne0 .
+\]
+The coefficients of $L,M$ are polynomials over $\Q$ by taking
+opposite means and paired differences and using coprimality.
+One of $A-B,A+B$ has zero pure coefficient and is nonzero of positive
+weight. For $A-B$, take the first positive row minus the second
+negative row, and the first negative minus the second positive.
+Their differences are $(L-M)(A-B),(L+M)(A-B)$. For $A+B$ use
+the fourth row instead, obtaining $(L+M)(A+B),(L-M)(A+B)$.
+At least one difference is nonzero and all its layers have a common
+irreducible factor with zero pure coefficient, contradicting HFT.
+\end{proof}
+
+\begin{prop}[Exclusion of case \texorpdfstring{$\beta_2$}{beta 2}]\label{prop:beta2}
+In the fixed pairing every pair agrees at weight $k$.
+\end{prop}
+\begin{proof}
+Continue to assume $\beta_2$. Use $v=p_{a-k-h}$,
+$B_i^\pm=\dd_vQ_i^\pm$. By Lemma~\ref{lem:betaearly} the first $h$ positions below $k$
+are common. Formula \eqref{eq:markpath} inside $Y_i^\pm$ and the
+derivative truncation in that lemma give
+\begin{equation}\label{eq:inversecut}
+ E_i^\pm\equiv C_{b_0}R_i,\qquad
+ B_i^\pm\equiv C_{b_0}R_i(G_*(t)-t^h\gamma_i)\pmod{t^b}
+\end{equation}
+for a common $G_*$. Indeed at weight $h$ in $P_{Y_i^\pm}$ the
+varying part is $-\gamma_i$ by division of the common original prefix,
+and every earlier upper term inside $Y_i^\pm$ is common.
+Within each pair the slopes $B_i^\pm$ agree below $k$, since every
+upper path through $k+h$ is paired and a differing omitted coefficient
+in \eqref{eq:markpath} requires weight at least $k$.
+Use Lemma~\ref{lem:betamom} at $h'=h$ and let
+$\zeta_i^\pm=(B_i^\pm-B_*)/t^h$.
+Modulo $t^{k-h}$ the two marks have common within-pair coefficients
+$\eta_i,\zeta_i$. The terms linear in $T$ give
+\[
+ \sum_i\widehat T_i\eta_i^l\zeta_i^s=0\bmod t^{k-h}
+                         \qquad (l+s\le m-2).
+\]
+Here $\widehat T_i=(T_i^+-T_i^-)/2$ is a unit and the $\eta_i$
+have pairwise unit differences. With $s=0$ the weights span the
+one-dimensional Vandermonde kernel over the truncated ring,
+and $s=1$ puts $\zeta$ in the span of $1,\eta$ (the minors are
+units). Thus $B_i^\pm$ is affine in $E_i^\pm$ modulo $t^k$.
+Substitute \eqref{eq:inversecut} and divide by $C_{b_0}$ to obtain
+$R_i(J_*(t)-t^h\gamma_i)\equiv L_*(t)\bmod t^b$.
+At weight $h$ row differences give $J_*(0)=1$, hence $L_*(0)=1$.
+All layers of $1/R_i$ below $b$ would be affine in $\gamma_i$,
+contradicting Corollary~\ref{cor:noncol}.
+\end{proof}
+\subsection{Interpolation for the fixed pairing in case \texorpdfstring{$\beta_1$}{beta 1}}
+
+We now assume $\beta_1$. All orders in the descent are original
+orders until geometric specialization is explicitly made. Retain
+the \emph{initial} slopes $E_i=E_{i,k}=E'_{i,k}$ and write
+\[
+ L_i=E_i-E_1,\quad X=x+zE_1,\quad
+ D_i=A_i-A'_i,\quad M_i=(A_i+A'_i)/2,\quad q=\min q_i .
+\]
+At $j_0=k$ let $W_{0,i}$ be the segment of order $d_0=k-b_0$
+with previous actual position $b_0$. By Lemma~\ref{lem:path},
+$\rho_{il}=\vord(E_i-E_l)=\nu(P_{W_{0,i}}-P_{W_{0,l}})<d_0$
+for $i\ne l$. Write $h_0=\min\rho_{il}$. Every row has a contact
+of order $h_0$ with some other row, by the different coefficients
+at that weight. Recall $w=q_i+r_i\ge mk+s+2$. Restoring the cost
+of $z$ and using Lemma~\ref{lem:terminal} gives
+\begin{equation}\label{eq:betaroom}
+ q_i+Nk\le a-1,\qquad
+ a-w\ge Nk-\min r_i+1,\qquad
+ q_i\ge2k-h_0+s+N+1.
+\end{equation}
+The last bound uses $r_i\le h_0+(N-1)(k-1)$.
+For $m=3$ the three contacts are $h_0,h_0,r_*$, with
+$h_0\le r_*<d_0$ by the valuation inequality. Then
+$a-w\ge2(k-h_0)+1$.
+
+\begin{lemma}[Integral interpolation]\label{lem:integral}
+For distinct nodes $L_i=O(t)$ with $L_1=0$, put
+\[
+ \mathcal R_D(X)=\sum_i D_i\prod_{l\ne i}(X+L_l).
+\]
+Let $\mathcal K_B(\mathcal R_D)$ be the first variation on replacing
+$L_i$ by $L_i+\varepsilon B_i$ with $D_i$ fixed.
+Interpolate $B_i=P(L_i)$, $\deg P\le N$, over the Laurent series
+field. The variation is bilinear over the power series ring in the
+coefficients of $\mathcal R_D$ and $P$. If
+$\mathcal R_D=\delta+O(t)$, $\delta$ a nonzero scalar, and $B_1$
+and the variation have no negative orders, neither does $P$.
+\end{lemma}
+\begin{proof}
+The values of $\mathcal R_D$ at $-L_i$ recover $D_i$ over the field.
+With $r(Y)=\mathcal R_D(-Y)$, $\Pi(Y)=\prod_i(Y-L_i)$, evaluation at
+each node gives
+\begin{equation}\label{eq:K}
+ \mathcal K_B(\mathcal R_D)(-Y)\equiv
+ -P(Y)r'(Y)+r(Y)\left(\sum_l\frac{P(L_l)-P(Y)}{L_l-Y}-P'(Y)\right)
+                         \pmod{\Pi(Y)} .
+\end{equation}
+Indeed in differentiating a product, the term with index $i$
+at $Y=L_i$ excludes that index, while an index other than $i$
+leaves a single vanishing factor and contributes through its
+variation. The divided differences are polynomials and the monic
+remainder requires no division by node differences. The left side
+has degree at most $N-1$, proving the first assertion.
+Modulo $t$ the operation for $P=\sum c_lY^l$ with integral coefficients
+and $\mathcal R_D=\delta+O(t)$ gives
+$\delta\sum_{l=1}^N(m-l)c_lY^{l-1}$.
+If $P$ had a negative-order coefficient multiply by the least power
+of $t$ clearing all negative orders. Its new constant coefficient
+vanishes modulo $t$ since $P(0)=B_1$ was regular. The nonconstant
+terms cannot all disappear in the displayed expression, a contradiction.
+\end{proof}
+
+For homogeneous rows one may set $z=1$ and retain the degree.
+The rows of degrees $N,N-1$ of $F$ are respectively
+$\mathcal R_D$ and $\mathcal K_M(\mathcal R_D)$ in these coordinates,
+by $A_i A_l-A'_i A'_l=D_i M_l+D_l M_i$. Thus
+\begin{equation}\label{eq:RK}
+ t^{-w}\mathcal R_D=\delta+O(t),\qquad
+ \mathcal K_M(\mathcal R_D)=O(t^{a+s+1}).
+\end{equation}
+Lemma~\ref{lem:integral} makes the interpolant of $M$ integral
+(in this context, regular in $t$), reducing to the constant one.
+
+\begin{lemma}[A second marked direction]\label{lem:direction}
+Let $B_i,B'_i$ be the derivatives in a third mark
+$v=p_{a-j}$ distinct from $x,z$, with $a-j>k$,
+with $\vord\nabla B_i\ge q_i$. Suppose
+$\vord(\bar B_i-\bar B_l)\ge\rho_{il}-g$ for all $i\ne l$,
+where $g\ge0$. Then the interpolant of $t^g\bar B_i$ on $L_i$
+is integral. If $g>0$ is the least integer satisfying all the
+contact bounds, its linear coefficient has
+nonzero constant $\lambda$, and
+\begin{equation}\label{eq:accelerate}
+ t^g(\bar B_i-\bar B_l)/(E_i-E_l)=\lambda+O(t)\quad(i\ne l).
+\end{equation}
+When $B_i=B'_i$ and $g=0$, the coefficients of degrees at least
+two in this interpolant have orders greater than $a+s-w$.
+\end{lemma}
+\begin{proof}
+The genuine-root derivative formula, with all original occurrences
+of $v$ retained after differentiation, is
+\begin{equation}\label{eq:betaG}
+ (\dd_vF)(-A_i-zE_i,z)=B_i F_x(-A_i-zE_i,z)
+ +F(-A_i-zE_i,z)\sum_l\frac{B'_l-B_i}{A'_l-A_i+z(E_l-E_i)} .
+\end{equation}
+The diagonal quotient is regular and the other orders are at least
+$-g$, so $\vord\dd_vF\ge w-g$ by injectivity for the shifted interval.
+The top two rows of $t^g\dd_vF$ at $z=1$ are
+$\mathcal R_{t^g\nabla B}$ and
+$\mathcal K_{t^g\bar B}(\mathcal R_D)+
+ \mathcal K_M(\mathcal R_{t^g\nabla B})$.
+Both have order at least $w$. Subtract the last term using
+\eqref{eq:K} and integrality of the interpolant of $M$.
+Lemma~\ref{lem:integral} proves the first assertion. A nonunit
+linear coefficient would improve every bound by one since all
+nodes are $O(t)$, proving \eqref{eq:accelerate}.
+
+In the paired case subtract the constant and linear parts of the
+interpolant by regular multiples of $F_x,F_z$ in the original
+coordinates. If the remaining coefficients first occur at $p$,
+the residual direction $b_i$ has order at least $p+2h_0$ and
+$(b_i-b_l)/(E_i-E_l)$ has order at least $p+h_0$.
+At a genuine root the derivative therefore vanishes through $w+p$
+by \eqref{eq:betaG}. Its degree-$N-1$ row is nonzero there at
+order $w+p$ by the reduction in Lemma~\ref{lem:integral}.
+Through $a+s$ this is the sole possible degree, since the top cancels
+by pairing and degree at most $N-2$ would have original weight at
+most $(N-2)a+a+s+a=Na+s$ after restoring the differentiated mark.
+A nonzero homogeneous form cannot vanish on $x=-1-z$. Thus
+$w+p>a+s$.
+\end{proof}
+
+\begin{lemma}[Exact determinants before the first change]\label{lem:det}
+For $1\le l<h_0$ suppose the new segments strictly after $k$ and
+through $k+l$ are common, $k+l<q$, and $2(k+l)<a$.
+Put $B_i=E_{i,k+l}$. Every three-row determinant
+$\det(1,E,B)$ vanishes identically in the original variables.
+\end{lemma}
+\begin{proof}
+Formula \eqref{eq:markpath} gives agreement within pairs.
+Divide the omitted prefix at $k$ to read the next descendant through
+$l<h_0$. Formula \eqref{eq:highest} then shows that below $d_0$ the
+direction is the initial $C_{b_0}P_{W_{0,i}}$ times a common polynomial.
+Thus $\vord(B_i-B_j)\ge\rho_{ij}$.
+By Lemma~\ref{lem:direction}, if a nonzero determinant occurs
+on a triple $S$, its order is at least $p+T_S$, where
+$p>a+s-w$ and $T_S=\sum_{\{i,j\}\subset S}\rho_{ij}$,
+by divisibility of each alternating power determinant by the
+Vandermonde product. For $m=3$, $T_S=2h_0+r_*$ and
+$a-w\ge2k-2h_0+1$, so this exceeds $2k+l$.
+For $m\ge4$ choose a fourth row $b$ and $i\in S$ minimizing
+$\rho_{ib}$. The other two rows in $S$ have mutual contact at least
+$\rho_{ib}$. Hence $\min r_i\le T_S+(N-3)(k-1)$.
+By \eqref{eq:betaroom} the order exceeds $3k$, while the degree is
+at most $2k+l$. Both cases force the identity.
+\end{proof}
+\subsection{Strict descent and the boundary of a paired change}
+
+Record only endpoints $j_p$ of segments that are not common across
+the full $2m$ entries, starting with $j_0=k$. Until the first
+within-pair mismatch let $d_p$ be the distance to the preceding
+\emph{actual} position, $R_{p,i}=P_{W_{p,i}}(t)$ the corresponding
+segment polynomial and $h_p$ the first original differing weight of
+these polynomials. A later segment need not be adjacent to the last
+recorded one. At each paired record we maintain
+\begin{align}
+ &2j_p<a,\quad q>j_p,\quad g_p=h_0-h_p,\quad
+ w>N(j_p+g_p)+s,\notag\\
+ &\vord(R_{p,i}-R_{p,l})=\vord(E_{i,j_p}-E_{l,j_p})
+             =\rho_{il}-g_p<d_p \quad(i\ne l).\label{eq:record}
+\end{align}
+We also maintain that slopes through $j_p$ agree within each pair,
+and $d_p\le j_p-j_{p-1}\le h_{p-1}$ for $p\ge1$.
+The starting conditions follow from Lemma~\ref{lem:betawindow} and
+\eqref{eq:segmentK}. This is a descent with the original nodes $L_i$
+kept fixed.
+
+\begin{lemma}[A next varying segment is necessary]\label{lem:nextpaired}
+Under \eqref{eq:record} a next variation occurs at a position
+\[
+                j_p<j\le\min(j_p+h_p,q).
+\]
+For $m\ge4$ this range has $2j<a$. For $m=3$ it has
+$a-j>k$ and $a-j>(a-j_p)/2$.
+\end{lemma}
+\begin{proof}
+For $m\ge4$ the first range satisfies $2(k+h_0)<4k<a$.
+Later $j_p\ge k+d_p>k+h_p>2h_p$, so
+$2(j_p+h_p)<3j_p\le Nj_p<w<a$.
+For three branches, $a>2j_p+2(k-h_p)$ by
+\eqref{eq:record} and \eqref{eq:betaroom}. At the start $a>3k$.
+Later $j_p>k+h_p$ gives $a-j_p>2h_p$ and $a-j_p-h_p>k$.
+Thus the target subtrees in either range form a chain within the
+current descendant. All side trees already passed have order less
+than $k$, so a target cannot occur there. The one-edge table supplies
+common presence. We extend $I_l=n_{i,a-l}$, $Y_{i,l}$ and $V_{i,l}$
+to this range, using actual positions for the two rooted trees.
+The highest-vertex sum \eqref{eq:markpath} remains valid even if
+the same size can occur twice among the components of a cut. A
+derivative counts a choice of one occurrence, so the highest vertex
+of the chosen component still gives a disjoint classification.
+
+Suppose first $q\le j_p+h_p$ and no variation occurs through $q$.
+Use $v=p_{a-q}$ even at a missing position. For $B_i=\dd_vQ_i$,
+\[
+ \nabla B_i=t^q d_i,\quad d_i=[P_i-P'_i]_q,\qquad
+ \vord(B_i-B_l)\ge\rho_{il}-g_p.
+\]
+Indeed the proper-position contributions in \eqref{eq:markpath}
+use layers below $q$ and agree within pairs. For the cross comparison,
+all old segment products agree below $\rho_{il}-g_p$ and new segments
+are common. Reattachment preserves that agreement, since any completion
+of weight below the threshold uses only agreeing layers. The omitted
+prefix below $k$ suffices for these comparisons. Thus
+$\vord\dd_v F\ge w-g_p$ by \eqref{eq:betaG}.
+Its degree-$N$ part is $t^q\sum d_i\prod_{l\ne i}(x+zE_l)$.
+By expanding $e_b(E_{\ne i})=\sum_{l=0}^b(-E_i)^l e_{b-l}(E)$
+in increasing $b$ we get
+\[
+ \vord\sum_i d_i E_i^b\ge w-g_p-q,\qquad 0\le b\le N-1.
+\]
+For $p=0$ the bound is at least $Nk+s+2-h_0>(N-1)k$.
+For $p>0$ it exceeds $(N-1)(j_p+g_p)-h_p\ge(N-1)k$.
+Since the degrees are at most $(N-1)k$, these sums vanish identically.
+
+The $d_i$ are independent of $t$ and not all zero. The Vandermonde
+kernel makes them all nonzero. Differentiating the identities in $t$
+gives $\sum_i d_i E_i' E_i^l=0$ for $0\le l\le m-3$, where only
+here $E_i'$ denotes the derivative. The two-dimensional kernel contains
+$(d_i)$ and $(d_iE_i)$, so $E_i'=A+B E_i$ with common rational
+functions. Ratios of any two nonzero differences are constant in
+$t$ by differentiation. Truncating below $d_0$ and dividing by
+$C_{b_0}$ gives collinear profiles for the $W_{0,i}$, impossible by
+Corollary~\ref{cor:noncol}.
+
+Suppose instead $q>j_p+h_p$ and no variation occurs through that
+endpoint. Write $B_i=E_{i,j_p}$, $U_i=E_{i,j_p+h_p}$ and
+$\gamma_i=[t^{h_p}]R_{p,i}$. Both columns agree within pairs.
+If $C_i^*$ is the off-path product before the current segment, then
+\begin{equation}\label{eq:nextinv}
+ B_i\equiv C_i^*R_{p,i},\qquad
+ U_i\equiv C_i^*R_{p,i}(J(t)-t^{h_p}\gamma_i)\pmod{t^{d_p}} .
+\end{equation}
+In fact all earlier varying segments first differ at weights at
+least $d_p$, so $C_i^*$ is common to this precision. The descendant
+after the cut has common omitted prefix below $h_p$, and the varying
+part at $h_p$ is $-\gamma_i$ by division of the original prefix
+below $k$. Its next $h_p$ upper trees are common, so
+\eqref{eq:markpath} there gives the second expression. Differentiation
+of the prefix before the segment allows weights below $d_p+h_p$,
+and the mark cannot lie in a side tree. Thus both columns have contacts
+at least $\rho_{il}-g_p$, including when the $\gamma$'s coincide.
+For $p\ge1$, Lemma~\ref{lem:direction} gives integral interpolants
+of $t^{g_p}U,t^{g_p}B$ at the original nodes. The latter has unit
+linear coefficient by the exact contacts in \eqref{eq:record}.
+Subtract its multiple and a constant to remove the affine part of
+the first. The residual before removing $t^{g_p}$ has order at least
+$2h_0$, and $2h_0-g_p=h_0+h_p\ge d_p$. Thus $U$ is affine in $B$
+modulo $t^{d_p}$. When $p=0$, $B=E$, and the last assertion of
+Lemma~\ref{lem:direction} suffices because the nonlinear terms
+have order greater than
+$a+s-w+2h_0\ge d_0$ by \eqref{eq:betaroom}.
+Substituting \eqref{eq:nextinv} gives
+$R_{p,i}(J_1-t^{h_p}\gamma_i)\equiv J_2\bmod t^{d_p}$
+with common $J_1,J_2$. Row differences at $h_p$ force
+$J_1(0)=J_2(0)=1$. The inverse profiles are collinear, contradicting
+Corollary~\ref{cor:noncol}.
+\end{proof}
+
+\begin{lemma}[The boundary \texorpdfstring{$j=q$}{j = q}]\label{lem:jq}
+Suppose the next variation of Lemma~\ref{lem:nextpaired} remains
+paired. First, $j\le q\le q_i\le a-j-1$ for every $i$, so $2j<a$.
+Then $q_i>j$ for every $i$, and the new record satisfies
+\eqref{eq:record} with $h_{p+1}<h_p$.
+\end{lemma}
+\begin{proof}
+The actual path above the new cut agrees within each pair, including
+all its attachment sites. The two subtrees of order $a-j$ in a pair
+cannot be isomorphic, by Lemma~\ref{lem:terminal} and reattachment.
+Their omitted polynomials first differ by weight $a-j-1$ at the
+latest. Each upward step multiplies by a common unit and adds a
+completion difference of strictly larger weight. It preserves the
+first order. This proves
+\begin{equation}\label{eq:weakjq}
+                   j\le q\le q_i\le a-j-1,\qquad 2j<a .
+\end{equation}
+Only now treat $v=p_{a-j}$ as a linear mark. For $B_i=\dd_vQ_i$
+the path formula gives $\vord\nabla B_i\ge q_i$, including equality
+at $q_i=j$. Let $c_0$ precede $j$ among actual positions, let
+$d'=j-c_0\le h_p$, and denote the new segment by $W'_i$ (on either
+side). Then $B_i\equiv C_{i,c_0}P_{W'_i}\bmod t^{d'}$ by
+\eqref{eq:highest}. The first factor is common to this precision.
+Some new difference occurs below $d'$, so the least nonnegative $g$
+in Lemma~\ref{lem:direction} is greater than $g_p$.
+By \eqref{eq:accelerate} the mean contacts are exactly $\rho_{il}-g$.
+If two new segments were identical, the path formula would give
+contact at least $\rho_{il}-g_p$, since all previous segments agree
+below it, the omitted prefix is common below $k$, and linear
+completion preserves each such congruence. Thus the new segments
+are distinct, so every contact is read below $d'$ and is
+$\rho_{il}-g$. Put $h'=h_0-g< h_p$.
+
+To strengthen \eqref{eq:weakjq}, add $t^g V$ to the scaled $v$.
+Write $L_i^*=t^g B_i$, $C_i^*=\nabla L_i^*$. The latter has order
+at least $q_i+g$, so diagonal leading terms are unaffected.
+Off the diagonal $z$ changes at leading order to $z+\lambda V$
+by \eqref{eq:accelerate}, $\lambda\ne0$.
+The first layer $\Psi$ remains at $w$ by injectivity, and
+$\Psi(-1-z,z,V)=\delta(z+\lambda V)^N$.
+There are only degrees $N,m$ in the three marks as $w<a$.
+For each $l\le N$ put $d_l=\delta\binom Nl\lambda^l$.
+The original interval and lowest $z$-power give exactly
+\[
+ [V^l]\Psi=d_l z^{N-l}\quad\text{or}\quad
+             -d_l(x+z)z^{N-l}.
+\]
+Indeed at the first allowed $z$-power the $x$-power can only be
+zero or one, and a linear term requires cancellation of the next
+$z$-power. For $l=1$ the degree-$m$ contribution in coordinates
+$X=x+zE_1$ thus gives $[t^w]\mathcal R_{C^*}(X)=cX$ at $z=1$,
+with $c=0$ or $-N\delta\lambda$.
+For $l=2$ the degree-$m$ contribution at $z=1$ is
+$\mathcal K_{\bar L^*}(\mathcal R_{C^*})$ by polarization.
+The interpolant of $\bar L^*$ reduces to a polynomial with zero
+constant and linear coefficient $\lambda$. In \eqref{eq:K} applied
+to $cX$ its higher terms produce powers of $X$ at least two.
+The $X$ coefficient is therefore $(N-1)c\lambda$.
+This must be zero or $-\binom N2\delta\lambda^2$.
+The nonzero choice for $c$ gives twice the latter, impossible.
+Thus both powers one and two use the first form, and the degree-two
+coefficient in $V$ gives
+\begin{equation}\label{eq:jqquad}
+                  w>(N-2)k+2(j+g)+s .
+\end{equation}
+Since $r_i\le h_0+(N-1)(k-1)$, this yields
+\[
+ q_i>k-h_0+2(j-k+g)+s+N-1
+       =j+(j-k-h')+g+s+N-1>j
+\]
+by \eqref{eq:jqquad} and $h_0-g=h'<d'\le j-k$.
+All slopes through $j$ now agree within pairs, since their paired
+differences have order at least $q_i$ by \eqref{eq:markpath}
+and degree at most $j$.
+
+Finally free $x,v$ instead of $x,z$ and restore $z$ to its original
+weight. The diagonal orders are still $q_i$ because both slopes match.
+The off-diagonal orders are $\rho_{il}-g$ and come solely from $v$.
+Since degree $m$ cancels, the new leading layer evaluated at
+$x=-1-v$ is a nonzero multiple of $v^N$. It must itself have just
+this form by injectivity and comparison of lowest powers.
+Its order $w-Ng$ gives $w>N(j+g)+s$ by the original interval.
+This proves all the assertions at the new record.
+\end{proof}
+
+\begin{cor}[Existence of a first within-pair mismatch]\label{cor:firstwrong}
+There is a first variation $j_*$ which fails to agree within at least
+one of the original pairs. If $P=j_p$ is the last paired record,
+then $P<j_*\le\min(P+h_p,q)$, $2P<a$ and $a-j_*>P$.
+For $m\ge4$ also $2j_*<a$.
+\end{cor}
+\begin{proof}
+Lemmas~\ref{lem:nextpaired} and \ref{lem:jq} give a strictly decreasing
+sequence of positive $h_p$ while matching persists. It is finite.
+The final inequality $a-j_*>P$ follows by the same reattachment
+bound at $P$, $q_i\le a-P-1$, valid also at $P=k$.
+\end{proof}
+\subsection{A first-step mismatch with three branches}
+
+We first record identities valid for any $m$ when $j_*=k+e_0$
+is the first new variation, $1\le e_0\le h_0$, and $j_*\le q$.
+Put $v=p_{a-j_*}$, $R_i=P_{W_{0,i}}$, and let $T_i,T'_i$ be the
+upper trees of order $e_0$ measured from the descendants at $k$.
+Set $J_i=Q_{T_i}-Q_{T'_i}$ and $B_i=\dd_v Q_i$.
+The mark $v$ cannot accompany $x,z$, but can occur twice when $m=3$.
+
+\begin{lemma}[Two identities at the first mismatch]\label{lem:twosums}
+In the original ring,
+\begin{equation}\label{eq:twosums}
+ \sum_i\nabla B_i=0,\qquad
+ \sum_iJ_i=\sum_i R_iJ_i=0,\qquad
+ \nabla B_i\equiv C_{b_0}R_iJ_i\bmod t^{d_0+e_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Leave only $x$ free. At a genuine root every term of $\dd_v F$ has
+$N$ undifferentiated factors, each zero or of order at least $k$.
+Injectivity in the shifted interval gives order at least $Nk$.
+The $x^N$ coefficient has degree at most $j_*<2k\le Nk$.
+This proves the first equality. More generally $l$ derivatives
+in non-$x$ variables leave order at least $(m-l)k$ by the same
+product rule, even with repetitions.
+The original branch through weight $a-b_0-1$ is
+$C_{b_0}R_i Q_{Y_{i,k}}$. Differentiating loses $a-j_*$ in weight.
+Within the descendant, the paired omissions agree through $e_0$
+by division since $e_0<k$, and all earlier upper types match.
+Hence \eqref{eq:markpath} in it gives precisely $J_i$ as slope
+difference. This proves the congruence. Divide out the common unit
+and use $\deg_t R_iJ_i\le d_0-1+e_0$ to obtain the full second
+weighted sum. As $R_i$ is common below $h_0$, $J_i(0)=0$ and
+$\deg_t J_i\le e_0\le h_0$, this also gives $\sum_iJ_i=0$.
+\end{proof}
+
+From here, when geometric specialization is specified, a derivative
+or coefficient in an original mark is always taken \emph{before}
+specialization. The unfreed variables are $p_l=\xi t^l$, with
+$\xi$ transcendental. We recompute orders after this substitution.
+The omitted polynomials of different same-order rooted types remain
+distinct by \eqref{eq:geo}. In particular $F$ with $x$ free is nonzero, since monicity would
+otherwise match the complete large factors after
+specialization. The interval stays injective since $t$ counts original
+weight for the unfreed variables. The centroid $H$ is already cancelled.
+
+At position zero use the conventions $C_{i,0}=Q_{V_{i,0}}=1$. With
+$\{P\}_l=t^l[t^l]P$, the geometric path formulas are
+\begin{align}
+ E_{i,l}&=\sum_{b=0}^l I_b Q_{V_{i,b}}\{P_i/C_{i,b}\}_{l-b},
+                                                        \label{eq:geopath}\\
+ Q_{V_{i,l}}&= C_{i,l}+
+   \sum_{b<l}I_b C_{i,b}\,\xi(1+\xi)^{l-b-1}t^{l-b}\quad(I_l=1).
+                                                        \label{eq:georeturn}
+\end{align}
+To obtain \eqref{eq:georeturn}, reattach the segments successively.
+At each completed root the geometric $U$ depends only on the order
+from that root to the cut. Its multiplier is the preceding off-path
+product.
+In \eqref{eq:geopath} one may omit unavailable summands. It applies
+whenever all possible highest vertices lie on the chain being used.
+For every $m$ in case $\beta_1$ these formulas give the initial slope
+\begin{equation}\label{eq:3geom}
+ E_i=E_*+C_{b_0}R_i+t^k\theta_i,\qquad E_*(0)=0 ,
+\end{equation}
+where $\theta_i$ is the specialized weight-$k$ coefficient without
+its $t^k$. All terms from positions before $k$ use common path
+products and common layers of weight below $k$. The only variable
+part of the upper factor at $k$ is the off-path product itself.
+
+\begin{prop}[The first new variation for three branches]\label{prop:threefirst}
+For $m=3$ the first new variation must remain paired, even if its
+proposed endpoint $j=k+e_0$ satisfies $2j\ge a$.
+\end{prop}
+\begin{proof}
+Suppose $j=j_*$. In this proof specialize geometrically with $x,z$
+free, and write $u=u_0$ and $r$ for the smallest and largest of the
+three geometric contacts of $R_i$. They are $u,u,r$ with
+$h_0\le u\le r<d_0$. Put $\rho^*_{il}=\vord(R_i-R_l)$ and
+$r_i^*=\sum_{l\ne i}\rho^*_{il}$. The $J_i$ now have degree at most
+$e_0-1$ as equal-order $U$'s cancel. By \eqref{eq:twosums},
+\[
+ (J_1,J_2,J_3)=L(R_2-R_3,R_3-R_1,R_1-R_2)
+\]
+with nonzero $L$. Thus $\sigma=\min\vord J_i\ge1$,
+$\vord L=\sigma-u$ and $\vord J_i+r_i^*=W=\sigma+u+r<k+j$.
+We have $q_i^*=\vord D_i$, $w_*=\vord F=q_i^*+r_i^*\ge3k+s+2$
+and $[t^{w_*}]F=\delta z^2$, $\delta\ne0$. Indeed specialization
+cannot lower $w$, and at $-1-z$ the nonzero evaluated form is
+proportional to $z^2$. The degree is at most two by matching.
+At each $z$-power the interval permits only one $x$-power, giving
+the asserted full form. This does not require $w_*\le a-1$.
+
+\smallskip\noindent\emph{When the new mark may repeat.}
+Write $n_0=a-j$, $f_0=2j-a$. We have $n_0>k$, $3n_0>a$,
+$2n_0>a-k$ and $f_0<e_0\le h_0$. Put $B_{2,i}=[v^2]Q_i$,
+zero if $f_0<0$. We claim
+\begin{equation}\label{eq:quadcontrol}
+ \sum_i\nabla B_{2,i}=0,\quad
+ \vord\nabla B_{2,i}\ge\vord\nabla B_i,\quad
+ \vord(\bar B_{2,i}-\bar B_{2,l})\ge\vord(\bar B_i-\bar B_l).
+\end{equation}
+The first identity follows from the $x^2$ row of $\dd_v^2F$,
+which has order at least $k$ by the product argument in
+Lemma~\ref{lem:twosums}, but degree at most $f_0$.
+For the inequalities start at the descendant at $k$, where the
+quadratic coefficient is zero. On reattaching a parent to reach order
+$L_0$ let $S_0$ be the off-path product, common through $f_0$.
+For incoming ordinary coefficients $B^0_1,B^0_2$ the next quadratic
+coefficient is
+\[
+ S_0B^0_2+R_{L_0-2n_0}(S_0B^0_2)+[S_0B^0_1]_{L_0-2n_0}.
+\]
+Here and below a completion with nonpositive budget is zero.
+This separates terms already containing two marks from those
+receiving their second mark by completion. The linear coefficient
+through $f_0$ is only multiplied by $S_0$, since
+$L_0-n_0\ge d_0+e_0>f_0$. The derivative at the top agrees there
+with the ordinary linear coefficient since $n_0>f_0$.
+Divide back by common units and propagate the quadratic coefficient
+upwards. This is a common linear operation that never lowers order,
+also after geometric specialization. This proves \eqref{eq:quadcontrol}.
+
+\smallskip\noindent\emph{Possible interference in the derivative.}
+Put $\Lambda=w_*-W>0$ and
+$g=\max(0,\max_{i\ne l}(\rho^*_{il}-\vord(\bar B_i-\bar B_l)))$.
+By \eqref{eq:twosums} we have
+$\vord\nabla B_i=\vord J_i$ and $q_i^*-\vord\nabla B_i=\Lambda$.
+If $g<\Lambda$, \eqref{eq:betaG} gives first order $W$ in
+$\dd_vF$, with first form a nonzero multiple of $z^2$.
+To check this, observe that the off-diagonal numerators include the mean difference and the
+two paired differences, the latter of orders $q_i^*-\Lambda$,
+$q_l^*-\Lambda$, both greater than $\rho^*_{il}-\Lambda$.
+Thus only the diagonal term contributes. Suppose $g\ge\Lambda$.
+Translate $v$ from its baseline by $t^g V$. Each factor changes by
+$VL_i^*+V^2N_i^*$ with $L_i^*=t^gB_i$, $N_i^*=t^{2g}B_{2,i}$.
+Let $C_i^*=\nabla L_i^*$, $K_i^*=\nabla N_i^*$.
+By \eqref{eq:quadcontrol}, $\vord K_i^*\ge q_i^*+g$ and
+$\vord(\bar N_i^*-\bar N_l^*)\ge\rho^*_{il}+g$, so the quadratic
+term has no effect on the leading cross factors.
+
+The translated difference still starts at $w_*$ by injectivity
+at each $t,V,z$ exponent. Let $\Psi$ be this layer divided by $\delta$.
+At the genuine root its value is
+\[
+ \Psi(-1-z,z,V)=(1+b_i V)\prod_{l\ne i}(z+c_{il} V),\quad
+ b_i=[t^0](C_i^*/D_i),\quad
+ c_{il}=[t^0]\frac{\bar L_i^*-\bar L_l^*}{E_i-E_l}.
+\]
+Comparing $z^2V,zV$ gives common $b_i=b$ and $c_{il}=c$,
+since the three symmetric pair sums coincide. Also $c\ne0$ by
+minimality of $g$. As $w_*-g\le W<k+j$, the interval forbids the
+term $zV$ alone. At $z=0$ the linear coefficient evaluates to zero
+and injectivity excludes every term without $z$. Hence
+\begin{equation}\label{eq:threepsi}
+ [V]\Psi=-2cxz+(b-2c)z^2,\qquad [xV^2]\Psi=-c^2 .
+\end{equation}
+For the second equality use $w_*-2g<2j$ to exclude $V^2$ alone,
+and $\sum K_i^*=0$ to exclude $x^2V^2$.
+
+We show $b\ne2c$. Use nodes $L_i=E_i-E_1$ and
+$X=x+E_1z$, which gives $x+z$ on the first layer.
+In degrees two and one in $X,z$, the respective polynomials at
+$z=1$ before taking the layer are
+\[
+ \mathcal R_D+V\mathcal R_{C^*}+V^2\mathcal R_{K^*},\qquad
+ \mathcal K_{M+V\bar L^*+V^2\bar N^*}
+       (\mathcal R_D+V\mathcal R_{C^*}+V^2\mathcal R_{K^*}).
+\]
+The first of these, after normalization and homogenization, is
+\[
+ \Psi_{[2]}=z^2+V(bz^2-2cXz)+V^2 p Xz
+\]
+for some $p$, since the $X^2$ coefficient at $V^2$ is zero and evaluation
+of $\mathcal R_{K^*}$ at $-L_i$ has order at least
+$q_i^*+g+r_i^*>w_*$. By Lemma~\ref{lem:integral} the interpolant
+of $M$ is regular and reduces to one since the unshifted leading
+layer is $\delta z^2$. The degree-one row linear in $V$ is zero
+by \eqref{eq:threepsi}. Removing $\mathcal K_M(\mathcal R_{C^*})$
+whose normalized value is $-2c$, formula \eqref{eq:K} forces the
+interpolant of $\bar L^*$ to be regular with reduction $cY$.
+In the $V^2$ row subtract the two known integral variations to
+obtain the same integrality for $\bar N^*$. It reduces to $\lambda Y^2$
+since its values have positive order and the differences have order
+strictly greater than the node differences. At coincident zero nodes
+\eqref{eq:K} makes the constant direction $\dd_X$, the linear
+direction multiplication by the node degree, and the quadratic
+direction maps $z^2$ to $-X$ and $Xz$ to zero in the degree-one
+row. Thus
+\[
+ [V^2]\Psi_{[1]}=(p+2bc)z-(2c^2+\lambda)X,\qquad
+ [V^3]\Psi_{[1]}=(cp-b\lambda)X .
+\]
+By \eqref{eq:threepsi}, $\lambda=-c^2$. Put $q_0=cp+bc^2$.
+The degree-zero coefficient at $V^3$ must be $bc^2+q_0$ by
+evaluation at $z=0$. The interval in the original $x$ permits
+only one of this and $q_0 x$, so $p=-bc$ or $-2bc$.
+If $b=2c$, both are nonzero, and $xzV^2$ prohibits $zV^2$.
+Returning to $X=x+z$ forces $p+2bc-c^2=0$, giving $-3c^2$
+instead of $-2c^2$ or $-4c^2$. This proves the claim.
+\smallskip\noindent\emph{Reading the original determinant after specialization.}
+Set $W'=W$ if $g<\Lambda$, and $W'=w_*-g$ otherwise.
+In either case $W'\le W$, and the degree-two row of $\dd_vF$ at
+$x=-E_*,z=1$ has order exactly $W'$ by \eqref{eq:threepsi} and
+$E_*(0)=0$. Divide it by the unit $\prod_i(C_{b_0}R_i+t^k\theta_i)$.
+The result is
+\[
+                   \sum_i\frac{\nabla B_i}{C_{b_0}R_i+t^k\theta_i}.
+\]
+The errors $\nabla B_i-C_{b_0}R_iJ_i$ sum to zero and have order
+at least $d_0+e_0$ by \eqref{eq:twosums}. The denominators agree below
+$u$, so these errors contribute only from $d_0+e_0+u>W$.
+Expanding through $W$ and using $\sum J_i=0$ reduces the sum to
+$-t^k\sum J_i\theta_i/(C_{b_0}R_1)$, since $k+u+\sigma>W$.
+With $\Phi(V)=\sum_iJ_i V_i$ and $\kappa=W'-k-\sigma$ we obtain
+\[
+ \vord\Phi(E)=W',\quad \vord\Phi(\theta)=\sigma+\kappa,\quad
+ 0\le\kappa,\qquad \sigma+\kappa\le e_0-1,\qquad u+\kappa\le d_0-1.
+\]
+The last inequality follows on dividing $\Phi(\theta)$ by the
+cyclic multiplier $L$, leaving a polynomial of degree at most $d_0-1$.
+Order the rows so that $L_i=E_i-E_1$ has orders $\infty,r,u$,
+respectively. This re-centring translates the interpolant of $M$
+by an element of positive order and preserves its constant reduction.
+As $\vord J_3=\sigma+r-u$, we get
+$\vord\Phi((L_i^2)_i)\ge\min(\sigma+2r,\sigma+r-u+2u)=W$.
+Since $\Phi(1)=0$ and the nonconstant coefficients of that interpolant
+have positive order, $\vord\Phi(M)>W'$.
+
+For $1\le l\le\kappa$ we have $l<e_0\le h_0$ and
+$l\le k-1-h_0$. Hence $2(k+l)<3k<a$, $k+l<j_*\le q$.
+Lemma~\ref{lem:det} gives the determinant with $B_l=E_{k+l}$
+in the original variables. Specialize that polynomial identity
+geometrically and then take $t=1$. Here the varying part of $E(1)$
+is just $\theta$ by \eqref{eq:3geom} and is nonconstant.
+Thus $B_l(1)$ is affine in $\theta$. Induction on $l$ in
+\eqref{eq:geopath} at $t=1$ gives the same for $[t^{k+l}]P_i$.
+The root term is precisely that coefficient, earlier positions
+strictly below $k$ have common upper data and require only previous
+coefficients, and positions from $k$ on have common $Q_{V}(1)$
+and use only common layers through $l<h_0$ in the quotient.
+Therefore at order $W'$ in $\Phi(M)$, the term $t^k\theta$ contributes
+nontrivially, each of the next $\kappa$ terms contributes later, and
+higher layers have order at least $k+\kappa+1+\sigma$.
+Here $k+\kappa<j_*\le q$ so these layers in $M$ are the same as in
+the paired omitted polynomials. This contradicts
+$\vord\Phi(M)>W'$ and proves the proposition.
+\end{proof}
+\subsection{Two backward steps with three branches}
+
+Assume $m=3$. By Proposition~\ref{prop:threefirst} the last paired
+record $P=j_p$ satisfies $p\ge1$. Write $K_0=j_{p-1}$,
+$j_*=P+e_0$, $e_0\le h_p<d_p$. Then $P\ge k+d_p>2d_p$,
+$2P<a$ and $a-j_*>P$ by Corollary~\ref{cor:firstwrong}.
+For the geometric profiles at record $j_b$ let
+$u_b,u_b,r_b^+$ denote the three contacts, so
+$h_b\le u_b\le r_b^+<d_b$ and $u_b$ strictly decrease.
+The contacts for $C_{j_b}$ and $E_{j_b}$ coincide with these because
+below $d_b$ both columns are the segment times a unit common to
+that precision. Write $C_J$ for the column of path products at
+position $J$. All derivatives are again taken before specialization.
+
+\begin{lemma}[A single functional for all records]\label{lem:phi}
+Let $v=p_{a-j_*}$, $D_i^*=\dd_v(Q_i-Q'_i)$, and let
+$J_i=Q_{T_i}-Q_{T'_i}$ for the two upper trees of order $e_0$ inside
+the descendants at $P$. In geometric coordinates set
+$\sigma=\min_i\vord J_i$ and
+$\Phi(A)=t^{-\sigma}\sum_iD_i^* A_i$.
+With $M_i$ the paired mean of $Q_i$ at $x=0$ and
+$v_b=\min(k,\min_{i\ne l}\vord(E_{i,b}-E_{l,b}))$, one has
+\begin{align}
+ &D_i^*=C_{i,P}J_i+O(t^{j_*}),\quad
+ 1\le\sigma\le e_0-1,\quad \sum J_i=0,\quad
+ \vord\Phi(1/C_P)\ge j_*-\sigma>P,\notag\\
+ &\vord\Phi(1)\ge2k,\quad
+ \vord\Phi(E_b)\ge k+v_b\ (0<b\le P),\quad
+ \vord\Phi(M)\ge\min(2k,q-\sigma).
+ \label{eq:phi}
+\end{align}
+There is one nonnegative integer $\Delta_0$ with
+$r_b^+-u_b=\Delta_0$ at every record. Write $S_b=2u_b+\Delta_0$.
+Then $\vord\Phi(1/C_{j_b})>S_b$ implies
+$\vord\Phi(C_{j_b})=S_b$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:geopath} the earlier summands agree within pairs,
+the root term starts at $j_*$, and reattaching the final upper
+difference multiplies by $C_P$ since the completed geometric terms
+depend only on order. Rooted separation gives the bounds on $\sigma$.
+
+For $0<b\le P$ add $t^{k-v_b}Z$ to $p_{a-b}$ with $x$ free.
+This mark is linear and exclusive with $v$ since $P+j_*<a$.
+All cross differences at a genuine root still have order at least
+$k$ and the paired ones order at least $q_i\ge j_*>k+\sigma$.
+In $\dd_v F$ write a sum of $D_i^*$ times products of two other
+factors, plus the opposite derivatives times differences of those
+products. At a genuine root the former terms have order at least
+$\sigma+2k$, the latter contain a paired difference and a factor
+of order at least $k$. Injectivity gives that bound before evaluation.
+The $x^2$ coefficient is $\sum D_i^*$ and $xZ$ gives
+$t^{k-v_b}((\sum D_i^*)\sum E_{i,b}-\sum D_i^*E_{i,b})$.
+Without shifting, the $x$ coefficient after polarization is
+$(\sum D_i^*)\sum M_i-\sum D_i^*M_i$ plus terms of order at least
+$q$ involving the paired differences of the factors. This proves
+the second line of \eqref{eq:phi}. Since $C_P$ is common below
+$e_0$, division gives $\sum J_i=0$ below $e_0$ and hence identically
+by degree. The first line follows.
+
+At any record write $U=u_b$, $R=r_b^+$ and reorder so the column
+$L=E_{j_b}-E_{1,j_b}$ has orders $\infty,R,U$,
+with $\vord(L_2-L_3)=U$. Put $\varphi_i=t^{-\sigma}D_i^*$.
+At least one is a unit. We have
+$\sum\varphi_i=O(t^{2k})$ and
+$\varphi_2L_2+\varphi_3L_3=O(t^{k+U})$.
+Thus $\varphi_2$ is a unit, and interchanging the first two indices
+shows the same for $\varphi_1$. It follows that
+$\vord\varphi_3=R-U$ and
+$\Phi(L^2)=\varphi_2 L_2(L_2-L_3)+O(t^{k+2U})$ has order $U+R$.
+Hence $R-U=\max_i\vord\varphi_i=\Delta_0$ is independent of the
+record. The same squared leading term is obtained for
+$L'=C_{j_b}-C_{1,j_b}$, since the errors start at $d_b>R$.
+Writing $c=C_{1,j_b}$,
+\[
+ 1/C_{j_b}=1/c-L'/c^2+(L')^2/(c^2 C_{j_b}).
+\]
+Replacing the last denominator by $c^3$ changes terms of orders
+at least $3R$ and $\Delta_0+3U$, both greater than $U+R$.
+The bound on $\Phi(1)$ and the nonzero squared term give the final
+assertion.
+\end{proof}
+
+\begin{lemma}[One backward step]\label{lem:backward}
+Take consecutive records $K=j_{b-1},J=j_b$, $b\ge1$.
+Write $D=d_b$, $U=u_b$, $R=r_b^+$, $S=U+R$, $V=u_{b-1}$
+and $A=J-K$, so $D\le A\le V$. Assume
+\[
+ \vord\Phi(1/C_J)>S,\qquad q-\sigma>S,\qquad \vord\Phi(M)>S.
+\]
+Then $A=V$, $S=V+\kappa$, $0<\kappa<U$,
+$S<d_{b-1}$ and $\Delta_0\in\{0,\kappa\}$. The number $\kappa$
+depends only on the functional. If the next record or mismatch is
+at distance $n_0$ from $J$, then
+\begin{equation}\label{eq:backindicator}
+ I_{J+l}=I_{K+l}-\one_{l\ge\kappa} I_{K+l-\kappa}
+             \qquad(0\le l<n_0).
+\end{equation}
+The second term is defined to be zero for $l<\kappa$.
+\end{lemma}
+\begin{proof}
+Put $\gamma=[t^V]C_K$. In \eqref{eq:geopath}--\eqref{eq:georeturn},
+through degree $S$ and up to common columns,
+\begin{equation}\label{eq:backCJ}
+ E_J=C_J-\one_{A=V} t^V Q_{V_{1,K}}\gamma .
+\end{equation}
+Indeed earlier path products differ only from $V$ on, and a variation
+in the completion sum has the extra cost at least $D$, with
+$V+D>S$. An actual position before $K$ has distance from $J$ at
+least $A+d_{b-1}>S$. From $K$ to $J$ the relevant quotient degree
+is at most $A\le V<k$, so its only possible variation comes from
+division by $C_K$ at $A=V$. The multiplier may be taken on the
+first row since $2V>S$.
+
+By Lemma~\ref{lem:phi}, $\vord\Phi(C_J)=S$ and
+$\vord\Phi(E_J)\ge k+U>S$. Thus $A=V$ and
+$\vord\Phi(\gamma)=S-V=\kappa$. The comparison with $E_K$ at its
+first varying coefficient gives $\kappa>0$ since
+$\vord\Phi(E_K)\ge k+V$, and $V>R$ gives $\kappa<U$.
+On columns independent of $t$ the constant term of $\Phi$ has
+kernel exactly $\operatorname{span}\{1,\gamma\}$.
+Consequently every nonconstant such column has image of order
+zero or $\kappa$, and this positive order is intrinsic.
+If $\Delta_0>0$ the first two entries of $\gamma$ agree in the
+ordering of Lemma~\ref{lem:phi} at $K$, with the third different,
+so $\vord\Phi(\gamma)=\Delta_0$.
+
+We prove $S<d_{b-1}$. Suppose otherwise. For a column common below
+$V$ whose image vanishes through $S$, coefficients from $V$ through
+$S-1$ lie in $\operatorname{span}\{1,\gamma\}$. Indeed at the first
+exception the earlier nonconstant terms cannot contribute before
+$V+\kappa=S$. If the column is common through $V$, this conclusion
+includes $S$. Apply this to $E_K$ and all earlier recorded slopes,
+using \eqref{eq:phi}, and to $M$ by hypothesis. Up to $S$ the
+latter agrees with the relevant omitted layers since $S<q$.
+At each record the slope below its segment order is the omitted
+segment times a common unit. Thus the segment at $K$ has its entire
+profile in this span by $d_{b-1}\le S$, and earlier segments have
+their layers through $S$ there (or their whole profiles if shorter).
+The path formulas at $K$ use only multiplication, inversion of units,
+and multiplication at a given layer by common coefficients. No two
+noncommon terms can enter through $S<2V$. Thus the coefficient of
+$E_K$ at $S$ also lies in the span. Its image cannot cancel the
+nonzero contribution of $t^V\gamma$ at $S$, contrary to
+\eqref{eq:phi}. This proves the strict inequality.
+
+We need $\vord\Phi(E_{J+l})>S$ also for $0<l<n_0$.
+Such a slope agrees within pairs, and $J+(J+l)<a$ since
+$P+j_*<a$. In particular it does not involve the mark at $J$,
+even if the later mark may repeat. Below $D$, $E_{J+l}$ is $C_J$
+times a common series with constant $I_{J+l}$, since the quotient prefix
+needed has index $l<U$ and no intervening segment varies.
+Consequently each row difference has at least the order of the
+corresponding difference of $E_J$ and its ratio to that difference
+has constant $I_{J+l}$. Free $x,p_{a-J}=z$ in geometric coordinates.
+At a genuine root the two other pairs contribute $z$ times their
+slope differences, of orders below $k$, and the diagonal difference
+is independent of $z$ and nonzero. Hence the first layer is
+$\delta z^2$ at some order $w'$ by the interval. Apply
+\eqref{eq:betaG} with this mark and direction $E_{J+l}$.
+The paired term is zero, $F_x$ is later and the two other ratios at
+order zero give $2\delta I_{J+l}z$ at $w'$. The derivative has total
+degree at most one, so its layer itself has that form.
+In \eqref{eq:K} the normalized constant input $\delta$ sends
+$c_0+c_1Y+c_2Y^2$ to $\delta(2c_1-c_2 X)$ at $z=1$.
+Thus the interpolant of $E_{J+l}$ in $E_J-E_{1,J}$ is integral and
+its quadratic coefficient vanishes modulo $t$. Its image under
+$\Phi$ has order greater than $S$ by \eqref{eq:phi} and the
+squared leading order in Lemma~\ref{lem:phi}.
+
+Finally set $\eta=[t^S]\Phi(C_J)=[t^\kappa]\Phi(\gamma)\ne0$ by
+\eqref{eq:backCJ}. Since $S<d_{b-1}$, $E_K$ agrees with $C_K$
+through $S$ up to common terms. Thus $\Phi(C_K)$ vanishes through
+$S$. The coefficient at $S$ of $C_K$ has value $-\eta$ under the
+constant part of $\Phi$, and all its coefficients from $V$ through
+$S-1$ lie in the span above. Compute $[t^S]\Phi(E_{J+l})$ by
+\eqref{eq:geopath}.
+\begin{itemize}
+\item Positions before $K$ have distance greater than $S$.
+\item For $K\le a'<J$ the product $C_{a'}$ is $C_K$ times a common
+unit. Its completed upper factor has image zero through $S$ by
+\eqref{eq:georeturn}, as earlier terms cost at least $d_{b-1}$.
+In the quotient at degree $J+l-a'$ only common omitted layers
+are needed since $S<k$. Division by $C_K$ gives contributions
+$-\eta$ at degree $V$ and $+\eta$ at degree $S$. Intermediate
+layers have zero contribution because their nonconstant coefficients
+start above $V$ in the same span. In detail the nonconstant part
+of an inverse through $S$ is the negative varying part times the
+inverse square of the common prefix, since $2V>S$.
+A positive shift of the $V$ term contributes later than $S$.
+The total from this range is $-\eta I_{K+l}+
+\eta\one_{l\ge\kappa}I_{K+l-\kappa}$.
+\item For $a'\ge J$ the path product is $C_J$ times a common unit.
+The quotient uses degrees below $U$. Only $a'=J+l$ has no positive
+extra shift, giving $\eta I_{J+l}$.
+\end{itemize}
+The sum is zero, proving \eqref{eq:backindicator}.
+\end{proof}
+\begin{prop}[Exclusion of three paired branches]\label{prop:threeback}
+Case $\beta_1$ cannot occur for $m=3$.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:backward} at $J=P,K=K_0,n_0=e_0$.
+Its three hypotheses follow from \eqref{eq:phi},
+$q-\sigma\ge j_*-\sigma>P$ and $S=S_p<2d_p<P$, with $S<2k$.
+Write $V=u_{p-1}$, $U=u_p$, so $P-K_0=V$.
+Since $C_P$ is common through $\kappa<U$, removing its common
+unit from $\Phi(\gamma)$ shows $\sum J_i\gamma_i$ has order
+$\sigma+\kappa$. The error starts at $j_*$, and the polynomial
+has degree at most $e_0-1$. Thus
+\[
+ \sigma+\kappa\le e_0-1,\qquad
+ I_{K_0+\kappa}=1,\qquad I_{P+\kappa}=0.
+\]
+The last two conclusions follow from \eqref{eq:backindicator} and
+the binary values. Inductively $I_{K_0+l\kappa}=1$ for
+$0\le l\kappa<e_0$. Therefore
+$d_p\le V-\floor{(e_0-1)/\kappa}\kappa\le V-e_0+\kappa$,
+so $d_p+e_0\le S$.
+We have $\vord\Phi(C_{K_0})>S$, hence
+$\vord\Phi(1/C_{K_0})>S$ since $2V>S$.
+But
+\[
+ \Phi(1/C_{K_0})=
+ t^{-\sigma}B(t)\sum_i R_{p,i} J_i+O(t^{j_*-\sigma}),
+\]
+where $B$ is the common unit from intermediate segments.
+The polynomial after removing the unit and $t^{-\sigma}$ has degree
+at most $d_p+e_0-2<S$. Thus the sum is identically zero and
+$\vord\Phi(1/C_{K_0})\ge j_*-\sigma$.
+
+Now $S'=S_{p-1}=2V+\Delta_0\le V+S<V+d_{p-1}\le V+k\le P$.
+In particular $S'<2k$, so \eqref{eq:phi} supplies the other two
+hypotheses at $K_0$. If $p\ge2$ apply Lemma~\ref{lem:backward}
+again, now with next distance $V>\kappa$. The same functional gives
+the same $\kappa$. Its indicator identity requires $I_{K_0+\kappa}=0$,
+contradicting the first step.
+
+If $p=1$, $K_0=k$ and Lemma~\ref{lem:phi} gives
+$\vord\Phi(C_k)=S'$. By \eqref{eq:3geom},
+$E_k=C_k+t^k\theta+$ a common column, and
+$\vord\Phi(E_k)\ge k+V>S'$. Thus $\theta$ is nonconstant and
+$\vord\Phi(\theta)=S'-k\in\{0,\kappa\}$ by the kernel argument of
+Lemma~\ref{lem:backward}. An order of zero would make the first
+varying layer of $M$ contribute at $S'=k$, which is impossible. In the other case
+$1\le l\le\kappa<V=P-k\le h_0$, $q>P$ and $2P<a$.
+Apply Lemma~\ref{lem:det} to these original positions strictly before
+$P$. After geometric specialization and $t=1$, $E_k(1)$ differs from
+$\theta$ by a common constant. Hence $E_{k+l}(1)$ is affine in
+$\theta$. In \eqref{eq:geopath} the root term gives $[t^{k+l}]P_i$,
+terms at positions below $k$ use earlier layers with common multipliers,
+and terms at or after $k$ use a common quotient below $V$ and upper
+factors at one determined only by order. Induction gives affinity of
+$[t^{k+l}]P_i$ in $\theta$. Their contributions to $\Phi(M)$ therefore
+start at $S'+l$ or later. Terms above $k+\kappa$ start later than
+$S'$ by degree. This leaves only the nonzero contribution of
+$t^k\theta$ at $S'$, whereas \eqref{eq:phi} gives $\vord\Phi(M)>S'$.
+\end{proof}
+\subsection{A quadratic interpolation criterion for four or more branches}
+
+For the rest of this section $m\ge4$. Write
+$\mathcal O=\Q(\xi)[[t]]$, with $\xi$ the geometric parameter.
+A congruence of polynomials means a congruence of all coefficients.
+We give the common algebraic argument for a mismatch at the first
+variation and a mismatch after one or more paired changes.
+
+Let $\xi_i\in\mathcal O$ be distinct with at least two distinct
+constant terms, $P(X)=\prod(X-\xi_i)$,
+$\Delta_*=\max_i\vord P'(\xi_i)$ and $\varepsilon=t^{\Delta_*}$.
+Here primes on polynomials in $X$ denote differentiation.
+Let $d_i\in\mathcal O$ with at least one unit, and let $n_0=u+1$
+for a positive integer $u$. Assume
+\begin{equation}\label{eq:resweights}
+ \sum_i d_i\prod_{l\ne i}(X-\xi_l)=\varepsilon R(X),\qquad
+ R(X)\equiv\delta(t)\pmod{t^{n_0}},\quad \delta(0)\ne0,\quad
+ R\in\mathcal O[X].
+\end{equation}
+Division by $P$ at infinity shows that
+$\Psi(f)=\varepsilon^{-1}\sum_i d_i f(\xi_i)$ is integral for all
+$f\in\mathcal O[X]$, vanishes modulo $t^{n_0}$ on $1,\ldots,X^{m-2}$,
+and takes a unit value at $X^{m-1}$. In particular, if $\deg A<m$
+and $\Psi(X^l A)=0\bmod t^n$ for $0\le l\le m-b-2$, $n\le n_0$,
+then $\deg(A\bmod t^n)\le b$ for integral $A$.
+Start at $l=0$ to remove $X^{m-1}$, then use the next test to
+remove $X^{m-2}$, and continue. This triangular elimination uses
+only unit pivots.
+
+\begin{lemma}[A quadratic from the third moment]\label{lem:quadinterp}
+In addition to \eqref{eq:resweights}, suppose
+\begin{equation}\label{eq:cubicmom}
+ \sum_i d_i^3 \xi_i^l=O(t^{\Delta_*+n_0})\qquad(0\le l\le m-4).
+\end{equation}
+Then the interpolant $W$ of $d_i^2$ at $\xi_i$ of degree below $m$
+has integral coefficients and
+$W=Q+t^{n_0}V$ with $Q,V\in\mathcal O[X]$, $\deg Q\le2$.
+\end{lemma}
+\begin{proof}
+Let $f\ge0$ be least with $\widetilde W=t^fW$ integral.
+Apply triangular elimination to $\widetilde W$ with $b=2$ using
+\eqref{eq:cubicmom}. Put $Q_0=\widetilde W\bmod t$,
+$P_0=P\bmod t$ and $A=[X^2]Q_0$. This $Q_0$ is nonzero by
+minimality or by a unit value. Evaluation of \eqref{eq:resweights}
+gives the exact polynomial divisibility
+\[
+ \widetilde W P'^2-t^f\varepsilon^2 R^2=P T_1,\qquad T_1\in\mathcal O[X].
+\]
+Differentiating, evaluating at $\xi_i$ and cancelling the nonzero
+$P'(\xi_i)$ gives
+\[
+ T_1(\xi_i)=(\widetilde W'P'+2\widetilde W P'')(\xi_i)
+                -2t^f\varepsilon d_i R'(\xi_i).
+\]
+The last values interpolate to a polynomial divisible by $t$,
+since every Lagrange denominator has order at most $\Delta_*$
+and $R'\equiv0\bmod t$. Take monic remainders before reducing.
+The reduction of $T_1$ has degree at most $m$ and leading
+$X^m$ coefficient $m^2 A$. Comparing leading coefficients in the
+congruence modulo $P_0$ thus gives
+$T_1\bmod t=Q_0'P_0'+2Q_0P_0''-m^2 A P_0$.
+Consequently
+\begin{equation}\label{eq:quadode}
+ Q_0(2P_0P_0''-P_0'^2)+Q_0'P_0P_0'-m^2 A P_0^2+
+                   [t^0](t^f\varepsilon^2 R^2)=0 .
+\end{equation}
+If $f>0$, $Q_0$ vanishes at every constant node value, so there
+are exactly two such values and they are simple roots of $Q_0$.
+One is a root of $P_0$ of multiplicity $b\ge2$. At degree $2b-1$
+in the local parameter, \eqref{eq:quadode} gives a nonzero multiple
+of $b(b-1)$, impossible. This proves $f=0$.
+\end{proof}
+
+\begin{lemma}[Lifting the quadratic and finding opposite signs]\label{lem:coniclift}
+Assume \eqref{eq:resweights} and an integral interpolant
+$W=Q+t^{n_0}V$ of $d_i^2$ as in Lemma~\ref{lem:quadinterp}.
+Then some pair $i,l$ satisfies
+\begin{equation}\label{eq:opposite}
+ d_i(0)\ne0,\qquad
+ \vord(d_i+d_l)\ge u+\vord(\xi_i-\xi_l)+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The derivation of \eqref{eq:quadode} from divisibility is valid
+with $f=0$ using just the present assumptions. Let
+$Q_0=Q\bmod t$. It is nonzero and must be a genuine quadratic, for
+a linear or constant term alone at the top would leave a nonzero
+coefficient of degree $2m-1$ or $2m-2$ in \eqref{eq:quadode}.
+It cannot have a double root $b$. Indeed the equation says the
+derivative of
+\[
+ \frac{Q_0 P_0'^2-m^2 A P_0^2-[t^0](\varepsilon^2R^2)}{P_0}
+\]
+is zero. Calling its constant value $B$, multiplying through and
+differentiating gives $2Q_0 P_0''+Q_0'P_0'=2m^2 A P_0+B$.
+For $Q_0=A(X-b)^2$ the coefficient of $(X-b)^l$ for $0<l<m$
+is forced to vanish since $l^2\ne m^2$.
+Then $P_0=(X-b)^m+$ a constant, incompatible with at least two
+distinct node values and all roots real in a real closure.
+If a node value repeats, $\Delta_*>0$. At a root of $P_0$ of
+multiplicity $h\ge2$, the first term in the local expansion of
+\eqref{eq:quadode} gives the factor $h(h-1)$ if $Q_0$ vanishes
+there, and $h(h-2)$ otherwise. Thus $h=2$ and $Q_0$ is nonzero.
+The two $d_i(0)$ at that value are opposite by
+$d_i P'(\xi_i)=\varepsilon R(\xi_i)$, since the mutual difference
+changes sign. The pairs $(\xi_i(0),d_i(0))$ are therefore distinct.
+
+Put $T_0=n_0+\Delta_*$. For $2r+l\le m-2$,
+\[
+                     \sum_i d_i^{2r+1}\xi_i^l=0\bmod t^{T_0}.
+\]
+In the expansion of $W^r$ inside $\Psi$ the main part has degree
+at most $2r+l$, and every error is $t^{n_0}$ times a common
+integral polynomial, so gains $\Delta_*$ on undoing the normalization.
+In the complete free $\mathcal O$-module $\mathcal O[X]/(P)$ find
+$L=X+O(t^{n_0})$ and $B_1=1+O(t^{n_0})$ such that
+$W B_1^2=Q(L)$. Start with $X,1$ and correct successively in each
+power of $t$. The linear equation at each step has coefficients
+$-Q_0',2Q_0$ generating the unit ideal, since $Q_0$ has simple roots.
+Take polynomial representatives of degree below $m$. The new values
+$\widehat\xi_i=L(\xi_i),\widehat d_i=d_i B_1(\xi_i)$ satisfy the
+quadratic exactly. In each weighted power sum the change is
+$t^{n_0}\sum d_i f(\xi_i)$ for one integral polynomial $f$, so
+the sums through power $m-2$ still vanish modulo $t^{T_0}$
+and that at $m-1$ still has order exactly $\Delta_*$.
+
+After extending the constant field, write $Q(X)=a(X-b)^2+c$,
+$4A_1^2=-c/a$, $B_2^2=aA_1^2$. The simple roots of the reduction
+ensure that $a,c,A_1,B_2$ are units. The equality
+of squares gives units $z_i$ with
+\[
+ \widehat\xi_i=b+A_1(z_i+z_i^{-1}),\qquad
+ \widehat d_i=B_2(z_i-z_i^{-1}).
+\]
+Indeed the sum and difference specify $z_i,z_i^{-1}$ with product
+one. Their residues are distinct. Since
+$(z^l-z^{-l})/(z-z^{-1})$ is monic of degree $l-1$ in $z+z^{-1}$,
+the power-sum differences of $z_i$ and $z_i^{-1}$ vanish modulo
+$t^{T_0}$ for $1\le l<m$ and have order $\Delta_*$ at $m$.
+Write $\prod(Z-z_i)=\sum_{l=0}^m a_l Z^{m-l}$. By Newton's identities
+\[
+ a_l\equiv a_{m-l}/a_m\bmod t^{T_0}\quad(0<l<m),\qquad
+ \vord(a_m-a_m^{-1})=\Delta_* .
+\]
+Reversing twice gives $a_l=0\bmod t^{n_0}$ in the intermediate
+positions. Thus $z_i^m\equiv-a_m\bmod t^{n_0}$, and simple lifting
+allows circular indexing with $z_i\equiv z_0\omega^i\bmod t^{n_0}$
+for a primitive $m$th root $\omega$. For $\gamma_i=\xi_i(0)$ of
+mean $\bar\gamma$, take $\gamma_i\ne\bar\gamma$. Then
+\[
+ \omega+\omega^{-1}=
+ \frac{\gamma_{i-1}+\gamma_{i+1}-2\bar\gamma}{\gamma_i-\bar\gamma}
+ \in\Q(\xi)\cap\overline\Q=\Q .
+\]
+It is an algebraic integer, so $m=4$ or $6$ as $m\ge4$.
+Opposite indices give $d_i+d_{i+m/2}=0\bmod t^{n_0}$
+and opposite centred $\gamma$'s.
+
+If a unit $d_i$ occurs away from the mean, choose its opposite.
+The nodes have different residues and \eqref{eq:opposite} follows.
+Otherwise two units occur at the mean and there can be at most
+two other rows, at simple roots of $Q_0$. Thus $m=4$ with just
+one repeated pair $i,l$ and $\vord(\xi_i-\xi_l)=\Delta_*$.
+The odd moments of degrees one and three proved above match
+the power sums for $d$ and $-d$ through degree four modulo $t^{T_0}$.
+Newton's identities and evaluation at $d_i$ give
+$\prod_j(d_i+d_j)=0\bmod t^{T_0}$. Only the $l$th factor is
+a nonunit. This proves the required extra precision.
+\end{proof}
+
+\begin{lemma}[Reattaching opposite differences]\label{lem:opprejoin}
+Suppose $Z_i$ are distinct units, $\rho_{il}=\vord(Z_i-Z_l)\ge e_0$,
+and $J_i$ are polynomials of degree below $e_0$ of order at least
+$\sigma$. If $d_i(0)\ne0$, and a pair satisfies
+$\vord(d_i+d_l)>\rho_{il}$ and
+$Z_jJ_j/t^\sigma=d_j B_j\bmod t^{\rho_{il}+1}$ for $j=i,l$
+with units $B_j$ agreeing through $\rho_{il}$, it is impossible.
+\end{lemma}
+\begin{proof}
+The sum $Z_iJ_i/t^\sigma+Z_lJ_l/t^\sigma$ vanishes through
+$\rho_{il}$. One degree lower divide by the common unit to obtain
+$(J_i+J_l)/t^\sigma=0\bmod t^{\rho_{il}}$. Its degree is less
+than $\rho_{il}$, so it is identically zero. The sum at the original
+precision is now $(Z_i-Z_l)J_i/t^\sigma$ of order exactly
+$\rho_{il}$ since $J_i/t^\sigma$ is a unit, a contradiction.
+\end{proof}
+\subsection{A mismatch after at least one further paired variation}
+
+\begin{prop}[The delayed mismatch]\label{prop:late}
+When $m\ge4$ the first within-pair mismatch cannot occur after a
+further paired variation.
+\end{prop}
+\begin{proof}
+Suppose $b=j_p>k$ is the last paired record, $d=d_p$,
+$j=j_*$, $c$ the last actual position before $j$ and $e_0=j-c$.
+Then $b\ge k+d$, $k>d$ and
+$e_0\le j-b\le h_p<d$, $2j<a$ by \eqref{eq:record} and
+Corollary~\ref{cor:firstwrong}. Use $x,z=p_{a-b},v=p_{a-j}$,
+with paired slope $E_i=\dd_zQ_i$ and slopes $B_i^\pm=\dd_vQ_i^\pm$.
+These three marks are mutually exclusive.
+
+First work in the original variables. Free $x,z$. The first layer
+of $F$ is $\delta z^N$ at order $w_0$ since all off-diagonal contacts
+of the slopes occur below $d<k$, the slopes match and the diagonal
+terms are independent of $z$. In particular $Nb+s<w_0\le a-1$.
+If $w_0\le Nb+s+k$, take $l=w_0-Nb-s-1<k$.
+Freeing the additional mark $p_{a-l}$ at $l>0$ shifts $x$ by a common
+multiple, leaving the first layer unchanged. For $l=0$ use $x$ itself.
+The smaller product uses neither mark since $s<a-b$. In completion,
+$p_{a-l}z^N$ at remaining weight $w_0$ can only come from completing
+$p_{a-l}$, since completing $z$ would require a missing $z^{N-1}p_{a-l}$
+term, and completing a low variable requires an earlier layer.
+Thus
+\begin{equation}\label{eq:lateextra}
+               w_0\ge Nb+s+k+1 .
+\end{equation}
+Every paired original difference has order at least
+$w_0-N(d-1)>j$ by $b\ge k+d$ and $j<b+d$.
+
+Now specialize geometrically. Recompute the contacts
+$\rho_{il}=\vord(E_i-E_l)$, $u=\min\rho_{il}$,
+$r_i=\sum_{l\ne i}\rho_{il}$ and $\Delta_*=\max r_i-Nu$.
+We have $e_0\le u\le\rho_{il}\le d-2$ by Lemma~\ref{lem:path} and
+$\Delta_*\le(N-1)(d-u-2)$. If $w_*$ is the new order with $x,z$
+free and $q_i^*$ are the geometric paired orders, then
+$w_*=q_i^*+r_i\ge w_0$ and $q_*=\min q_i^*=w_*-Nu-\Delta_*$.
+Put $Z_i=C_{i,c}$ and let $J_i$ be the difference of the two
+geometric omitted polynomials of the final $e_0$-segments. By
+\eqref{eq:geopath}--\eqref{eq:georeturn} and the strict paired
+bound just proved,
+\[
+ B_i^+-B_i^-=Z_iJ_i,\quad \vord(Z_i-Z_l)=\rho_{il},\qquad
+ 1\le\sigma=\min\vord J_i\le e_0-2,\quad\deg J_i\le e_0-1 .
+\]
+Earlier segments are retained in $Z_i$. Their product before the
+last paired segment is common below $d$, and intervening segments
+are common, which proves the contact identity.
+
+Put $n_0=u+1,T_0=\Delta_*+n_0$. The needed precisions are
+\begin{align}
+ q_*-u&\ge T_0+2\sigma,\qquad w_*-Nu\ge T_0+3\sigma,\notag\\
+ (N-r-l)a+s+r(b-u)+lj+1&\ge T_0+3\sigma
+                    \quad(l\ge1,\ r+l\le N). \label{eq:lateprec}
+\end{align}
+Indeed set $D=d-u\ge2$. We have $k\ge u+D$, $b-u\ge k+D$.
+Subtracting the target from the first lower bound using
+\eqref{eq:lateextra}, $\sigma\le u$ and
+$\Delta_*\le(N-1)(D-2)$ leaves at least
+$(N-3)u+3D+4(N-1)$. For the second the surplus is at least
+$N(k+D)+k-4u-(N-1)(D-2)>0$.
+In the third the left side is at least $N(b-u)+u+e_0+1$ since
+$j\ge b+e_0$. Subtracting $T_0+3\sigma$ leaves at least
+$N(k+D)+e_0-3u-(N-1)(D-2)>0$.
+
+Restore all three geometric values and put
+\[
+ X_i^\pm=E_i/Q_i^\pm,\qquad Y_i^\pm=B_i^\pm/Q_i^\pm,\qquad
+ \xi_i^\pm=(X_i^\pm-\bar X_1)/t^u,\qquad
+ \xi_i=(\xi_i^++\xi_i^-)/2 .
+\]
+The contacts of $\xi_i$ are $\rho_{il}-u$ since $Q_i^\pm$
+agree below $k>d$. Also $\xi_i^\pm-\xi_i=O(t^{q_*-u})$.
+For $1\le r+l\le N$ we have
+\begin{equation}\label{eq:logmix}
+ \sum_i\bigl((\xi_i^+)^r(Y_i^+)^l-(\xi_i^-)^r(Y_i^-)^l\bigr)
+                           =O(t^{T_0+3\sigma}).
+\end{equation}
+For $l\ge1$ differentiate the logarithm of the products $r$ times
+in $z$ and $l$ times in $v$ before specialization. Exclusivity
+gives the uncentred moments times $(-1)^{r+l-1}(r+l-1)!$.
+The original interval after subtracting the derivative weights
+and $ru$ gives \eqref{eq:lateprec}. Lower powers from centring
+give at least this precision, gaining $a-b$ per omitted $z$.
+For $l=0$ take derivatives with the marks $x,z$ free in the logarithm
+of the ratio. They preserve order at least $w_*$ since the products
+are units after restoring the geometric values. Centring loses at
+most $Nu$, covered by the second bound.
+
+Put $d_i=(Y_i^+-Y_i^-)/t^\sigma$ and $M_i=\bar Y_i$.
+They are integral and some $d_i$ is a unit. Replace the nodes in
+the first two $Y$ moments by $\xi_i$. By \eqref{eq:lateprec},
+after division by $t^\sigma$ this gives
+\[
+ \sum_i d_i\xi_i^r=O(t^{T_0+\sigma})\ (r\le m-2),\qquad
+ \sum_i d_iM_i\xi_i^r=O(t^{T_0+\sigma})\ (r\le m-3).
+\]
+For $P=\prod(X-\xi_i)$, $\max\vord P'(\xi_i)=\Delta_*$.
+In the numerator on the left of \eqref{eq:resweights} all nonconstant
+coefficients thus vanish below $T_0+\sigma$ by triangular expansion.
+At a node where $d_i$ is a unit the value $d_iP'(\xi_i)$ has order
+at most $\Delta_*$, while at a node of maximal denominator order it
+has order at least $\Delta_*$. Hence the constant term has exactly
+that order. This proves \eqref{eq:resweights} even with $n_0+\sigma$
+in place of $n_0$.
+
+Interpolate $M_i$ by $A(\xi_i)$ of degree below $m$. If it had poles,
+clear them by the least positive power of $t$. Triangular elimination
+using the second moments leaves at most a linear polynomial modulo
+$t$, vanishing at two distinct residues, impossible. The same
+elimination modulo $t^{n_0+\sigma}$ now gives
+$A(X)=a_0+b_1X+t^{n_0+\sigma}B(X)$ over $\mathcal O$.
+In \eqref{eq:logmix} replace $Y_i^\pm$ by
+$Y_i^\pm-a_0-b_1\xi_i^\pm$, preserving all precisions by expansion.
+At the cubic moment replacing both nodes by $\xi_i$ costs only
+errors of orders at least $q_*-u+3\sigma$ in the outside powers
+and $q_*-u+2\sigma$ inside the cube, enough by \eqref{eq:lateprec}.
+In the difference of cubes the mean error occurs only as
+$3t^{2n_0+3\sigma}d_i B(\xi_i)^2$. Its sum against the node powers
+gains $\Delta_*$ by \eqref{eq:resweights}. Division by $t^{3\sigma}/4$
+therefore gives \eqref{eq:cubicmom}.
+
+Lemmas~\ref{lem:quadinterp} and \ref{lem:coniclift} give a pair with
+$d_i(0)\ne0$ and $\vord(d_i+d_l)>\rho_{il}$.
+Since $q_*-\sigma>k$ by \eqref{eq:lateextra} and
+$q_*\ge Nb+s+k+1-N(d-1)$, $Z_iJ_i/t^\sigma$ equals $d_i$ times
+a common unit modulo $t^k$ by restoring the denominators $Q_i^\pm$.
+Lemma~\ref{lem:opprejoin} gives the contradiction.
+\end{proof}
+\subsection{Two leading polynomials at an immediate mismatch}
+
+Suppose now $m\ge4$, $j=j_*=k+e_0$, $e_0\le h_0$.
+Then $2j<a$, and the notation of Lemma~\ref{lem:twosums} applies.
+Use geometric specialization with $x,z=p_{a-k}$ free, and
+$v=p_{a-j}$ differentiated before substitution. In this subsection
+and the next two write $d=d_0$, $Z_i=C_{b_0}R_i$, $L_i=E_i-E_1$,
+$\rho_{il}=\vord(L_i-L_l)$, $r_i=\sum_{l\ne i}\rho_{il}$ and
+$u=\min\rho_{il}$. Thus $e_0\le u\le\rho_{il}\le d-2$,
+$L_i=Z_i-Z_1+t^k(\theta_i-\theta_1)$ by \eqref{eq:3geom}, and
+\begin{align}
+ D_i&=A_i^+-A_i^-,\quad q_i^*=\vord D_i,\quad M_i=(A_i^++A_i^-)/2,
+ \quad w_*=\vord F=q_i^*+r_i\ge mk+s+2,\notag\\
+ C_i^*&=B_i^+-B_i^-=Z_iJ_i+t^j b_i,\qquad b_i=[t^j]D_i,
+ \quad\sum J_i=\sum Z_iJ_i=\sum b_i=0 . \label{eq:net}
+\end{align}
+Indeed $q_i\ge j$ before specialization by Corollary~\ref{cor:firstwrong}.
+In the highest-vertex sum only the root can use the differing
+weight $j$ before the last upper term. The last geometric difference
+reattaches by multiplication by $Z_i$. The sums follow from
+\eqref{eq:twosums}. We have $q_i^*\ge j$ and, as each row meets at
+least one contact $u$,
+\begin{equation}\label{eq:qgeometric}
+ q_i^*\ge mk+s+2-u-(m-2)(d-2)>2k-u.
+\end{equation}
+The leading form of $F$ is again $\delta z^N$ by genuine-root
+evaluation and injectivity, independently of how far its order rose.
+
+\begin{lemma}[Separation of the derivative]\label{lem:net}
+All $J_i$ are nonzero. With $\sigma_i=\vord J_i$,
+$\sigma=\min\sigma_i$ there is a common $W=\sigma_i+r_i$.
+With the nodes $L_i$ the two normalized polynomials satisfy
+\begin{equation}\label{eq:netres}
+ t^{-w_*}\mathcal R_D(X)=\delta+O(t),\qquad
+ t^{-W}\mathcal R_{C^*}(X)=\beta+O(t),\qquad \delta\beta\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first expression is the degree-$N$ row in $X=x+zE_1,z$
+at $z=1$, as in \eqref{eq:RK}.
+Temporarily put $\sigma'_i=\vord C_i^*$, allowing infinity.
+Let $\Lambda=\max(q_i^*-\sigma'_i)$,
+$g=\max(0,\max_{i\ne l}(\rho_{il}-\vord(\bar B_i-\bar B_l)))$
+and $W=w_*-\Lambda=\min(\sigma'_i+r_i)$.
+Some $J_i$ is nonzero, of order less than $e_0$, so $\Lambda>0$
+and $W<Nk+e_0$.
+
+Suppose $g\ge\Lambda$. Add $t^g V$ to $v$, writing
+$L_i^*=t^g B_i$, $C_i^{**}=t^g C_i^*$. Each $C_i^{**}$ has order
+at least $q_i^*$. At a genuine root all off-diagonal orders stay
+$\rho_{il}$ and diagonal orders stay $q_i^*$, as the original leading
+terms persist when $V=0$. Thus the first layer remains at $w_*$,
+say $T$, by the shifted interval at fixed $V$-power.
+The mean interpolant for $M$ is integral and reduces to one
+by the two unshifted rows and \eqref{eq:K}.
+The top two rows of the linear $V$ term are
+$\mathcal R_{C^{**}}$ and
+$\mathcal K_{\bar L^*}(\mathcal R_D)+\mathcal K_M(\mathcal R_{C^{**}})$.
+Both start at least at $w_*$. Removing the latter known variation
+proves integrality of the interpolant of $\bar L^*$, with zero
+constant modulo $t$ and nonzero linear coefficient $\lambda$ there
+by minimality of $g$. Thus all off-diagonal leading factors replace
+$z$ by $z+\lambda V$. With the common diagonal leading ratio $b$
+we obtain
+\[
+ T(-1-z,z,V)=\delta(1+bV)(z+\lambda V)^N .
+\]
+For $l=1,2$ the smallest $z$-power in $[V^l]T$ is $N-l$
+by injectivity at fixed powers. It cannot be accompanied by $x^0$,
+which would require $w_*-lg>(N-l)k+lj+s$ although
+$w_*-lg\le W<Nk+e_0$. Since total degree is at most $m$ this forces
+\[
+ [V]T=\delta(-N\lambda xz^{N-1}+(b-N\lambda)z^N),\qquad
+ [xz^{N-2}V^2]T=-\binom N2\delta\lambda^2.
+\]
+The first polynomial has only degree $N$. In coordinates $X,z=1$
+its value is $\delta(b-N\lambda X)$ at the first layer.
+In the following degree the $M$ variation therefore gives
+$-N\delta\lambda$, since it reduces to $\dd_X$.
+By \eqref{eq:K} all higher coefficients of the interpolant of
+$\bar L^*$ vanish modulo $t$, leaving exactly $\lambda Y$.
+The degree-$N-1$ part of $[V^2]F$ is
+$\mathcal K_{\bar L^*}(\mathcal R_{C^{**}})$ since $v$ is linear
+in each factor. The linear direction multiplies the $Xz^{N-1}$
+coefficient by $(N-1)\lambda$, giving $-N(N-1)\delta\lambda^2$
+instead of the displayed coefficient. This is impossible.
+
+Thus $g<\Lambda$. In \eqref{eq:betaG}, at order $W$ only the
+diagonal term contributes because the mean differences have loss at most
+$g$, and the paired parts of off-diagonal numerators have orders
+at least $q_i^*-\Lambda$ or $q_l^*-\Lambda$, strictly greater than
+$\rho_{il}-\Lambda$. At least one row contributes nontrivially,
+so all do, with the same value. A row with $J_i=0$ could only
+have $C_i^*=t^j b_i$, with $\sigma'_i\ge q_i^*$, so none occurs.
+Thus $\sigma'_i=\sigma_i<e_0$ and $\sigma_i+r_i=W$ throughout.
+The derivative has mark degree at most $N$, and its first layer
+evaluates to a multiple of $z^N$. Injectivity by lowest $z$-power
+gives that full form, proving the second identity.
+\end{proof}
+
+\begin{lemma}[Scaled root comparison]\label{lem:scaled}
+Use a positive integer $c$ and put $L=u+c$.
+Assume $D_i=O(t^L)$ and
+$\vord(A_i^+-A_l^-)\ge\rho_{il}+c$ for $i\ne l$, and
+$M_i-M_1=O(t^L)$. Set
+\[
+ z=t^c Z,\quad x=-M_1-zE_1+t^L X,\qquad
+ \eta_i=L_i/t^u,\qquad \tau_i=(M_i-M_1)/t^L .
+\]
+Then $t^{-w_*-Nc} F$ after substitution is integral and is independent
+of $X$ modulo $t^L$. The interpolating polynomial of $\tau_i$ at
+$\eta_i$ is integral and has the form
+\begin{equation}\label{eq:scaledaff}
+             p_1^*(t)Y+t^{u+1}P_*(Y),\qquad P_*\in\mathcal O[Y].
+\end{equation}
+\end{lemma}
+\begin{proof}
+After $z=t^c Z$ alone, each fixed $t,Z$ coefficient permits at
+most one $x$-power. Substitution of $x=-M_1-zE_1+t^L X$ preserves
+the least order since its constant term is $-1$. Each positive
+$X$-power costs at least $L$ more than that order.
+At $X=-(A_i^+-M_1)/t^L-Z\eta_i$, an integral substitution,
+the order is therefore unchanged. The opposite root product gives
+order $q_i^*+r_i+Nc=w_*+Nc$ by the assumptions.
+
+At $Z=1$ the normalized top row is
+$R_0=\sum_i t^{Nu-w_*}D_i\prod_{l\ne i}(X+\eta_l)$.
+By \eqref{eq:netres} it is constant and nonzero modulo $t$, with
+the coefficient of $X^l$ of order at least $lu+1$ for $l>0$.
+The next row is $\mathcal K_\tau(R_0)$ on nodes $\eta_i$.
+Their residues may coincide and $\eta_1=0$. Formula \eqref{eq:K}
+still gives an integral operation. On $Y^l$, $1\le l\le N$, modulo
+$t$ it gives
+\[
+ \delta\left(\sum_i\frac{\eta_i^l-(-X)^l}{\eta_i+X}
+                     -l(-X)^{l-1}\right)\bmod t ,
+\]
+a polynomial of degree $l-1$ with leading coefficient
+$\delta(m-l)(-1)^{l-1}$. Thus the matrix is invertible over
+$\mathcal O$. As $\tau_1=\eta_1=0$ the constant interpolation term
+is zero. The same triangular argument on powers $2,\ldots,N$
+using only positive $X$-powers is invertible. The linear direction
+gives $NR_0-XR_0'$ with positive powers zero modulo $t^{u+1}$.
+The entire next row has this property since $L\ge u+1$.
+This proves \eqref{eq:scaledaff}.
+\end{proof}
+\subsection{The specialized coefficient at the initial cut}
+
+\begin{lemma}[Rigidity at the initial cut]\label{lem:rigid}
+In the first-mismatch setting of \eqref{eq:net}, the geometric
+$\theta_i$ are constant, $(b_i)$ is nonzero, $\min q_i^*=j$, and
+all $A_i^\pm$ agree below $j$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal L_*(P)=\sum_i C_i^* P(L_i)$.
+By Lemma~\ref{lem:net} and \eqref{eq:netres}, expansion of the
+top polynomial or division
+by $\prod(X+L_i)$ at infinity gives, for all integral polynomials $P$,
+\begin{equation}\label{eq:leadfunctional}
+ \mathcal L_*(P)=t^W\left((-1)^N\beta [Y^N](P(Y)\bmod t)+O(t)\right).
+\end{equation}
+Indeed the lower powers have zero coefficient at $W$, the $N$th
+has $(-1)^N\beta$, and higher powers reduce by the monic node polynomial
+whose reduction is $Y^m$. The same statement holds for units inverted
+in that quotient ring. For series in the node, convergence follows
+since $Y^m$ is divisible by $t$ in the quotient.
+
+First exclude the case that $Z_i$ and $\theta_i$ are both affine in
+a single column $\gamma_i$ independent of $t$. Then the $\gamma_i$
+are distinct by distinctness of $Z_i$. All contacts equal $u$,
+$W=Nu+\sigma$, and $Z_i$ is affine in $L_i$ with slope one modulo
+$t$ and constant one modulo $t$. Formula \eqref{eq:leadfunctional}
+shows that $\sum C_i^*/Z_i$ has order exactly $W$. But it is
+$t^j\sum b_i/Z_i$ by \eqref{eq:net}. If any $b_i\ne0$ then all
+$q_i^*=j$ and $b_i$ is a common multiple of
+$\prod_{l\ne i}(\gamma_i-\gamma_l)^{-1}$ by the diagonal leading
+products. Expanding $1/Z_i$ about $Z_1$ kills powers below $N$,
+giving order at least $j+Nu>W$. If all $b_i=0$ it vanishes outright.
+
+Assume now that the $\theta_i$ vary. For every $0<l<e_0$ we may
+use Lemma~\ref{lem:det} in the original variables because $k+l<j\le q$,
+$l<h_0$ and $2j<a$. After specialization and $t=1$, $E_i(1)$
+varies exactly as $\theta_i$. In \eqref{eq:geopath} the terms from
+positions at least $k$ have common value there because the quotient only
+uses layers through $l<h_0$ and completed factors at one depend on
+order alone. Positions strictly between zero and $k$ use earlier
+layers with common multipliers. Reading the root term by increasing
+$l$ proves
+\begin{equation}\label{eq:thetaM}
+ (M_i-M_1)/t^k=(\theta_i-\theta_1)B(t)+O(t^{e_0}),\qquad B(0)=1 .
+\end{equation}
+
+Choose $c=\min(k-u,\min_{i\ne l}(\vord(M_i-M_l)-\rho_{il}))$.
+This is positive since the mean interpolant on $L_i$ reduces to one.
+By \eqref{eq:qgeometric}, $q_i^*>\rho_{il}+c$, so
+Lemma~\ref{lem:scaled} applies. If $c<k-u$, all $\tau_i$ vanish
+modulo $t$, while some $\eta_i$ is a unit. Hence $p_1^*(0)=0$
+in \eqref{eq:scaledaff}. Divided differences of that integral
+polynomial then force $\vord(M_i-M_l)\ge c+1+\rho_{il}$ for every
+pair, contradicting minimality. Thus $c=k-u$. With
+$\gamma_i=\eta_i(0)$, \eqref{eq:thetaM} and \eqref{eq:scaledaff} give
+\begin{equation}\label{eq:etas}
+ \theta_i-\theta_1=p_1^*(0)\gamma_i,\quad p_1^*(0)\ne0,\qquad
+ \eta_i=B_*(t)\gamma_i+O(t^{e_0}),\quad B_*(0)=1 .
+\end{equation}
+If some $b_i\ne0$, then $q_i^*=j$ there and
+\eqref{eq:qgeometric} gives $u+e_0>k$. From
+$L_i=C_{b_0}(R_i-R_1)+t^k(\theta_i-\theta_1)$, division by the unit
+therefore gives the entire $R_i$ affine in $\gamma_i$ since its
+degree is below $d\le k$. This was excluded above. Hence
+$C_i^*=Z_iJ_i$.
+
+Put $\lambda=W-Nu=\sigma_i+\sum_{l\ne i}(\rho_{il}-u)$.
+If some $\gamma_i$ repeats, \eqref{eq:etas} gives
+$\lambda\ge\sigma_i+e_0$ in a repeated group. Group the $\eta_i$
+by their residues $\gamma_i=g$. Within a group,
+$Z_i=Z_1+t^k\theta_1+t^u\eta_i-t^k\theta_g$ with common $\theta_g$.
+The corresponding linear polynomial in the normalized node is a
+unit modulo $\prod_{\gamma_i=g}(Y-\eta_i)$, reducing to one.
+These monic group moduli are pairwise coprime over $\mathcal O$
+by their coprime reductions (their resultants are units).
+The Chinese remainder theorem gives an integral polynomial $B_2$
+of degree below $m$ with $B_2(\eta_i)=1/Z_i$ and $B_2\equiv1\bmod t$.
+Scale $X$ by $t^u$ in the second identity of \eqref{eq:netres}
+and multiply by $B_2(-X)$ modulo $\prod_i(X+\eta_i)$. This yields
+\[
+ \sum_i J_i\prod_{l\ne i}(X+\eta_l)=t^\lambda(\beta+O(t)).
+\]
+Reducing modulo a group factor and dividing by the other factors,
+the leading coefficient at degree one less than the group size
+is its sum of $J_i$. For the least residue in a real embedding the
+coefficient at order $\lambda$ is nonzero, since the expansion of the
+inverse product of all outside powers about the negative of that
+residue has a single sign in each degree. The sum would have order
+$\lambda\ge e_0$ but degree at most $e_0-1$, impossible.
+
+If the residues are distinct, $\lambda=\sigma$ and all $\sigma_i=\sigma$.
+For $0\le l<N$, \eqref{eq:leadfunctional} gives
+$\sum C_i^*\eta_i^l=O(t^{\sigma+(N-l)u})$.
+Since $Z_i\equiv Z_1\bmod t^{e_0}$ and \eqref{eq:etas} holds,
+$\sum J_i\gamma_i^l$ vanishes modulo $t^{\sigma+e_0}$ and hence
+identically by degree. Thus $J_i=\alpha_i J$ with constant weights
+$\alpha_i=1/\prod_{l\ne i}(\gamma_i-\gamma_l)$ and
+$\vord J=\sigma$. Put $M_l^*=\sum\alpha_i\eta_i^l$.
+The same moments without approximation give
+\begin{equation}\label{eq:restoreeta}
+ Z_1 M_l^*+t^u M_{l+1}^*
+ -t^k p_1^*(0)\sum_i\alpha_i\gamma_i\eta_i^l
+                 =O(t^{(N-l)u})\quad(l<N).
+\end{equation}
+At each $t^n$ the column $\eta$ is a polynomial of degree at most
+$1+\floor{n/u}$ in $\gamma$. At $n=0$ this is the definition.
+For $n>0$ and $1\le l<N-\floor{n/u}$, terms of
+\eqref{eq:restoreeta} using only preceding layers have degree at most
+$l+\floor{n/u}<N$ in $\gamma$ before weighted summation, since the
+last two terms pay at least $u$ for the extra factor. They vanish
+by interpolation. What remains is
+$\sum\alpha_i\gamma_i^{l-1}[t^n]\eta_i=0$, which gives exactly
+the claimed degree bound by the interpolation kernel.
+
+As $\gamma_1=\eta_1=0$, the interpolant has zero constant.
+Divide its coefficient of degree $r$ by $t^{(r-1)u}$ for $r\ge1$
+to get an integral polynomial $G_*$ with $G_*(t^u\gamma_i)=L_i$
+and unit linear coefficient. Its formal compositional inverse
+exists by recursive coefficient comparison. Thus
+\[
+ Z_i=Z_1+L_i-t^{k-u}p_1^*(0)G_*^{-1}(L_i)
+\]
+has an integral representative in the node quotient, reducing to
+$1+Y$. Its inverse has $Y^N$ coefficient $(-1)^N$ modulo $t$.
+Equation \eqref{eq:leadfunctional} would give a nonzero leading term
+for $\sum C_i^*/Z_i=\sum J_i=0$. This eliminates varying $\theta$.
+
+With $\theta$ constant, $Z_i=Z_1+L_i$. If $b$ were identically zero
+the same inverse evaluation would immediately contradict $\sum J_i=0$.
+Thus $\min q_i^*=j$. If the first subsequent varying omitted layer
+were $k+l<j$, the original determinant of Lemma~\ref{lem:det}
+would still apply. In \eqref{eq:geopath} the contribution at $k+l$
+has the form
+\[
+ E_{i,k+l}=A(t)+Z_i B(t)+t^{k+l}\theta_{i,l},\qquad
+ \theta_{i,l}=[t^{k+l}]P_i .
+\]
+Indeed at earlier positions below $k$ every required layer is common,
+and from $k$ on, reattaching common segments gives a common term plus
+$Z_i$ times a common term because $l<h_0$. The determinant implies
+$\det(1,Z,\theta_l)=0$ on every triple. Since $\theta_l$ varies,
+$Z$ is affine on that constant column, and the constant $\theta$
+also is. This contradicts the first paragraph and proves the lemma.
+\end{proof}
+\subsection{The cubic coefficient at the first mismatch}
+
+\begin{prop}[The immediate mismatch]\label{prop:immediate}
+For $m\ge4$ a within-pair mismatch at the first new variation is
+impossible.
+\end{prop}
+\begin{proof}
+Use Lemma~\ref{lem:rigid}. Let $\xi_i=-L_i/t^u$,
+$\Delta_*=\max r_i-Nu=w_*-j-Nu$, and
+\[
+ c=\min\left(j-u,\min_{i\ne l}
+      (\vord(A_i^+-A_l^-)-\rho_{il})\right),\quad
+ L=u+c,\quad d_i=D_i/t^L,\quad \tau_i=(M_i-M_1)/t^L .
+\]
+Then $c>0$, and the two orders of an off-diagonal pair give by
+addition and subtraction
+\begin{equation}\label{eq:pairedscale}
+ \vord(d_i+d_l),\ \vord(\tau_i-\tau_l)\ \ge
+                  \rho_{il}-u=\vord(\xi_i-\xi_l).
+\end{equation}
+The assumptions of Lemma~\ref{lem:scaled} hold. Put
+$\varepsilon=t^{\Delta_*+j-L}$ and $n_0=u+1\le L$.
+After scaling, the normalized polynomial is
+\[
+ \mathcal F=\varepsilon^{-1}
+ \Delta_{\pm}\prod_i(X-Z\xi_i+\tau_i\pm d_i/2)
+ \in\mathcal O[X,Z],\qquad
+ \mathcal F(X,Z)\equiv\mathcal F(0,Z)\bmod t^L ,
+\]
+where $\Delta_{\pm}$ takes the positive product minus the negative
+one. At $Z=1$ the top row is
+$R=\varepsilon^{-1}\sum_i d_i\prod_{l\ne i}(X-\xi_l)$.
+It reduces to a scalar $\delta(t)$ modulo $t^{n_0}$ with
+$\delta(0)\ne0$ by the proof of Lemma~\ref{lem:scaled}.
+Thus $\varepsilon^{-1}\sum d_i f(\xi_i)$ is integral for all
+$f\in\mathcal O[X]$ by expansion at infinity, even if the individual
+$d_i/\varepsilon$ have poles. The means have the form
+$\tau_i=p\xi_i+t^{n_0}V(\xi_i)$, $V$ integral, by
+\eqref{eq:scaledaff} with the sign absorbed into $p$.
+
+Define
+\[
+ C_3(X)=\varepsilon^{-1}\sum_{i<l<h}d_i d_l d_h
+                                  \prod_{b\notin\{i,l,h\}}(X-\xi_b).
+\]
+The degree-$N-2$ row of $\mathcal F$ at $Z=1$ is $C_3/4$ plus
+the quadratic variation of $R$ in the mean direction.
+This variation is integral, and modulo $t^{n_0}$ only $p\xi$
+is needed. To see the precision, fix the omitted index $i$ in
+the sum defining $R$. Divide
+$\prod_l(X-\xi_l+v\tau_l)$ by the monic factor
+$X-\xi_i+v\tau_i$ and take the $v^2$ coefficient.
+Synthetic division expresses each coefficient as one integral
+polynomial of $\xi_i,\tau_i$, with the other coefficients common
+to all $i$. Replacing the direction by $p\xi$ in the full product
+and in this division changes each common coefficient by a multiple
+of $t^{n_0}$. The normalized weighted sums preserve that accuracy.
+The direction $p\xi$ just replaces $Z$ by $Z-pv$, so this variation
+is constant in $X$ modulo $t^{n_0}$. Hence $C_3$ is integral
+and constant modulo $t^{n_0}$ as well.
+
+Write $P=\prod(X-\xi_i)$,
+$T_2=\sum d_i^2/(X-\xi_i)$ and
+$T_3=\varepsilon^{-1}\sum d_i^3/(X-\xi_i)$.
+Newton's cubic identity, with primes denoting $X$ derivatives, is
+\begin{equation}\label{eq:cubicNewton}
+       6 C_3/P=\varepsilon^2(R/P)^3+3(R/P)T_2'+T_3'' .
+\end{equation}
+At infinity all coefficients of $T_3''$ are integral, so the same
+holds for $T_3$ by termwise integration in characteristic zero and
+properness. Thus $T_3=B/P$ with $B\in\mathcal O[X]$, $\deg B<m$.
+Modulo $t^{n_0}$ the expression for $T_3''$ begins at $X^{-m}$
+or later, giving $\deg(B\bmod t^{n_0})\le2$. In the monic quotient
+by $P$, $R$ is a unit. The degree-less-than-$m$ representative
+$W_2$ of $B/R$ is integral, reduces modulo $t^{n_0}$ to degree at
+most two, and $W_2(\xi_i)=d_i^2$ by evaluation.
+
+We claim $L=j$. If $L<j$, all $d_i,\tau_i$ vanish modulo $t$,
+so $p(0)=0$ and $Q_0=W_2\bmod t$ vanishes at every node residue.
+At any repeated value \eqref{eq:pairedscale} makes
+$(d_i^2-d_l^2)/(\xi_i-\xi_l)$ vanish modulo $t$ and hence also
+$Q_0'$ there. As there are at least two residues, either this gives
+three zeros counted with multiplicity, or all $m\ge4$ are distinct.
+Thus $Q_0=0$. Then $T_2,T_3$ reduce to zero (for $T_3$ use
+$B\equiv RW_2\bmod P$), and $\varepsilon(0)=0$, so \eqref{eq:cubicNewton}
+gives $C_3\equiv0\bmod t$. Both the degree-$N-1$ and degree-$N-2$
+rows of $\mathcal F$ are now zero modulo $t$, since the residual
+mean corrections also vanish. At a genuine root the normalized
+leading product is a nonzero scalar times
+\[
+ \prod_{l\ne i}(Z+h_{il}),\qquad
+ h_{il}=[t^0]\frac{A_i^+-A_l^-}{t^c(E_i-E_l)} .
+\]
+Independence of $X$ modulo $t$ gives zero first and second elementary
+sums of the $h_{il}$ in every row. Their sum of squares is zero,
+so all vanish in the formally real field. But $c<j-u$ was attained
+by a cross pair. This proves $L=j$.
+
+We now have \eqref{eq:resweights}, with $\varepsilon=t^{\Delta_*}$
+and some $d_i$ a unit, and the required integral quadratic interpolant
+$W_2$. Lemma~\ref{lem:coniclift} yields
+$\vord(d_i+d_l)>\rho_{il}$ for a row with $d_i(0)\ne0$.
+At the nodes $-L_i$ take the ratio of the two polynomials in
+\eqref{eq:netres}, second over first, denoting it by $\Omega$.
+Since $W-w_*=\sigma-j$ by the equal row orders,
+\[
+                    C_i^*/t^\sigma=d_i\Omega(-L_i).
+\]
+The values are units whose differences have orders at least
+$\rho_{il}+1$ because both normalized polynomials reduce to nonzero
+constants. In \eqref{eq:net}, $j-\sigma>k>\rho_{il}$ and
+$\vord(Z_i-Z_l)=\rho_{il}$. Thus Lemma~\ref{lem:opprejoin} applies,
+giving the contradiction.
+\end{proof}
+
+\begin{theorem}[Exclusion of case \texorpdfstring{$\beta$}{beta}]\label{thm:beta}
+If a first failure has a varying upper tree, the lists have disjoint
+supports.
+\end{theorem}
+\begin{proof}
+A common type gives the fixed pairing of
+Proposition~\ref{prop:betarepeat}. Proposition~\ref{prop:beta2}
+forces agreement at $k$ in each pair. Corollary~\ref{cor:firstwrong}
+requires a first within-pair mismatch. Propositions~\ref{prop:threefirst}
+and \ref{prop:threeback} exclude it for $m=3$.
+For $m\ge4$ Propositions~\ref{prop:late} and \ref{prop:immediate}
+exclude both possible times of occurrence.
+\end{proof}

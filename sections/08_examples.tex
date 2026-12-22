@@ -1,0 +1,57 @@
+\section[Three worked examples]{Three worked examples}\label{sec:examples}
+
+Write $\mathcal T(Z_1,\ldots,Z_l)$ for a new root with the given
+children. Let $L_j$ be a path of order $j$ rooted at an endpoint,
+and $A_j$ a star of order $j$ rooted at its centre. Write
+$J=L_1$. These examples can all be computed from \eqref{eq:attach}.
+
+\begin{example}[Equal single-edge data and a homogeneous factor]\label{ex:six}
+Set $X=\mathcal T(J,J,L_3)$ and $Y=\mathcal T(L_2,A_3)$.
+Both have order six and their proper descendant orders are
+$1,1,1,2,3$. The underlying unrooted trees of $L_3,A_3$ coincide.
+Write $U_3=p_3+2p_1p_2+p_1^3$. Then
+\[
+ P_X-P_Y=(1+p_1)^2(Q_{L_2}+U_3)
+               -Q_{L_2}((1+p_1)^2+U_3)=(p_1-p_2)U_3 .
+\]
+This exhibits an irreducible homogeneous factor from Theorem HFT.
+The other factor is inhomogeneous.
+
+Now attach three copies of $X$, or three copies of $Y$, to a new
+centroid. The trees have order 19. Both have three maximizing edges
+of split size six and identical multisets of all edge split sizes.
+Yet the coefficient of $p_{15}p_3p_1$ in the difference of their
+cut polynomials is three. Indeed only the centroid component can
+supply $p_{15}$, and the remaining weight four in
+$Q_X^3-Q_Y^3$ is $3p_1 U_3$. The same coefficient in the chromatic
+symmetric functions is three, since $19-3$ is even.
+\end{example}
+
+\begin{example}[A later geometric first difference]\label{ex:seven}
+Let $Z=\mathcal T(J,L_2)$, $X=\mathcal T(J,J,Z)$ and
+$Y=\mathcal T(L_2,A_4)$. At order seven the common omitted terms
+again cancel, giving
+\[
+           P_X-P_Y=(1+p_1)^2 U_Z-Q_{L_2}U_{A_4}.
+\]
+The underlying tree of $Z$ is a path of order four. Compared with
+the star it has one additional split into two pairs and one fewer
+split into a singleton and a triple. The cuts leaving three or four
+components have identical counts. Hence the first original part
+is $p_2^2-p_1p_3$ at weight four. The geometric images of the two
+$U$'s coincide. Since $(1+p_1)^2-Q_{L_2}=p_1-p_2$, the specialized
+difference is $\xi^2(1+\xi)^3(t^5-t^6)$. Thus $h=4<u=5$ in the
+notation of \eqref{eq:hu}.
+\end{example}
+
+\begin{example}[The off-path product]\label{ex:path}
+Start with a root having children $J,A_5$ and place two successive
+unary ancestors above it. This gives a rooted tree of order nine
+with consecutive actual positions $b=2,j=4$. There is no off-path
+child before $b$, so $C_b=1$. The last segment has omitted polynomial
+$1+p_1$. The upper tree of order four is a path rooted at one end,
+with $[p_1]P_{V_4}=1$ as predicted by \eqref{eq:correctpath}.
+The upper tree at $b$ alone is $L_2$ and already has a cut producing
+a singleton. Including that cut would give coefficient two.
+It cuts the path that has to be retained to read below weight $j-b$.
+\end{example}

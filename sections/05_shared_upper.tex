@@ -1,0 +1,600 @@
+\section[Shared upper remainders]{Eliminating shared upper remainders}\label{sec:gamma}
+
+Assume case $\gamma$ of the first failure. Use the matching of
+Theorem~\ref{thm:pair}, so $H=H'$, $q>k$ and $w=e=q+Nk\le a-1$.
+Free $x=p_a,z=p_{a-k}$ and scale the remaining variables. We have
+\[
+ Q_i=x+A_i(t)+z(C(t)+t^k\theta_i),\qquad
+ C(0)=I_k,\qquad \deg_t C\le k .
+\]
+The coefficient of $z$ in $P_i$ is common by \eqref{eq:deriv}.
+Set $\nabla A_i=A_i-A'_i$ and $\bar A_i=(A_i+A'_i)/2$.
+Thus $\vord\nabla A_i=q$. We use $\nabla$ for within-pair differences
+and reserve $\Delta$ for differences of aggregate expressions.
+
+\subsection{Primitivity before selection by parity}
+
+\begin{lemma}[Primitivity in every prime characteristic]\label{lem:primitive}
+Form in $\Z[\pp]$ the gcd
+$G_0=\gcd_i(\theta_i-\theta_1)$, including integer content, and
+$\beta_i=(\theta_i-\theta_1)/G_0$.
+Every $\beta_i-\beta_j$ for $i\ne j$ is primitive.
+\end{lemma}
+\begin{proof}
+We specify the order of operations. In characteristic zero set
+$C_*=C+t^k\theta_1$, $X=x+zC_*$, $Z=zG_0$ with unscaled $G_0$.
+The resulting difference is the integer polynomial
+\[
+ \mathcal F=\Delta\prod_i(X+A_i+t^k\beta_i Z).
+\]
+For $0\le l\le N$ we have in $\Z[\pp]$
+\begin{equation}\label{eq:primwin}
+ [X^h Z^{l-h}t^v]\mathcal F=0
+ \quad(0\le h\le l,\ 0\le v\le (N-l)a+s).
+\end{equation}
+Indeed the original marks of total degree $l$ use weight at most
+$la$, and the substitution preserves that degree without negative
+$t$-powers. Cancellation of powers of $G_0$ is done over characteristic
+zero. The resulting coefficients are integral and the degree-$m$
+part vanishes identically by matching.
+
+Only now reduce these identities modulo an arbitrary prime $p$.
+There is no division by $G_0$ in $\F_p$, even if $p$ divides its
+content. Moreover
+\[
+                     \Delta\sum_i P_i\not\equiv0\pmod p .
+\]
+Otherwise completion and \eqref{eq:sets}--\eqref{eq:geo} give equality
+of the sums of both connected polynomials over $\F_p$. The smaller
+forest agrees, hence so do the two centroid polynomials $S_{(T,o)}$.
+Eisenstein at $z$ and recursive factorization of $z+S$ work in
+this characteristic, as their leading coefficients are one and the
+constant in $y$ is $z$. They would identify the actual trees.
+Since the $z$ term in $P_i$ is common, the $X^N$ coefficient of
+$\mathcal F$ agrees below $a$ with $\Delta\sum_i P_i$ after scaling.
+Indeed the completed terms have weight $a$ before extraction,
+the $x$ term is removed, and the $z$-slopes match. The coefficient
+therefore has a nonzero layer before $a$.
+Define $w_p$ to be the first nonzero order of the entire reduced
+$\mathcal F$, which need not be attained by the $X^N$ coefficient.
+We have $w_p\le a-1$ and its layer is homogeneous of total mark
+degree $N$ by \eqref{eq:primwin}. Evaluation at $X=-1$ is injective
+on this homogeneous space, since the exponent of $Z$ determines
+the exponent of $X$.
+
+Group the $\beta_i$ by their images in $\F_p(\pp)$.
+There are $g\ge2$ groups since $\beta_1=0$ and the total gcd is one.
+At a genuine root, a cross-group difference begins at $k$ with
+a nonconstant linear polynomial in $Z$. A same-group difference
+is independent of $Z$ and cannot vanish. Thus $w_p\ge mk$ and
+the degree in $Z$ of the evaluated leading form counts exactly
+the opposite entries outside the group. All groups have a common
+size $c_0$. Suppose $c_0\ge2$. Write their values as $\gamma_h$,
+$L_h(V)=\prod_{\beta_i=\gamma_h}(V+A_i)$ in the reduced field,
+$d=m-c_0$ and $M=(c_0-1)a+s-dk\ge0$.
+Fix a group $j$. Insert $Z=t^{-k}W$, $X=-\gamma_jW$.
+All higher degrees than $d$ vanish in this substitution, since the
+$j$th group has no $W$. For degree $l\le d$, the loss of $lk$
+in \eqref{eq:primwin} leaves at least $M$, whence
+\[
+ \Delta\left(L_j(0)\prod_{h\ne j}L_h((\gamma_h-\gamma_j)W)\right)
+                       \equiv0\pmod{t^{M+1}} .
+\]
+Its leading $W^d$ coefficient identifies $L_j(0)$ through $M$.
+Divide by this unit. The remaining factors have fixed leading
+coefficients, and at $t=0$ they are
+$(1+(\gamma_h-\gamma_j)W)^{c_0}$, pairwise coprime for distinct
+$h\ne j$ because their linear roots are distinct, even when
+$p\mid c_0$. At a first difference reduce the product-difference
+coefficient modulo one of these powers. All other factors are units
+there and that factor's difference has degree less than $c_0$.
+It must vanish. Varying $j$ matches every $L_h$ through $M$.
+
+Let $B$ be the common prefix of $A_i$ below $k$. At $X=-B,Z=0$
+each group has order at least $c_0 k$. Telescoping the product
+gives order at least $M+1+(g-1)c_0 k=(c_0-1)a+s+1>w_p$.
+At $Z=0$, the only power that can contribute below $a$ is $X^N$
+by \eqref{eq:primwin}. Its coefficient has a nonzero term there,
+and $-B$ is a unit, so the order is at most $a-1$.
+This contradicts the displayed lower bound. Thus every group is
+a singleton for every prime, as claimed.
+\end{proof}
+
+\begin{lemma}[A parity factor]\label{lem:parity}
+Some primitive irreducible homogeneous $f$ divides a label difference
+$\beta_i-\beta_j$ and has even coefficient of its pure $p_1$ power.
+It cannot divide a difference of omitted polynomials of distinct
+rooted trees of the same order. It divides $G_0$.
+\end{lemma}
+\begin{proof}
+At $p_1=1$ and the other variables zero, two labels agree modulo
+two. Their difference is primitive by Lemma~\ref{lem:primitive},
+so it is not constant and has a primitive irreducible factor $f$
+with even pure coefficient. It is homogeneous by the extreme weights,
+and uses indices below $k$ since the single-edge counts are common.
+The noncollision assertion is Theorem HFT.
+
+If $f\nmid G_0$, in the characteristic-zero fraction field modulo
+$f$ the original $\theta$ have a collision but are not all equal
+since $\gcd\beta_i=1$ and $\beta_1=0$. The original $F$ cannot
+vanish there. If it did, monic factorization in $x$ and homogeneous
+truncation would identify two omitted polynomials modulo $f$ across
+the lists. By the preceding assertion this would be a common
+largest branch, contrary to Lemma~\ref{lem:terminal}.
+Injectivity of genuine-root evaluation survives the homogeneous
+quotient because for each $t$-degree and $z$-power the interval permits only
+one $x$-power. Within a group of equal $\theta$ the $z$-slopes
+coincide. Each cross-group leading factor has order $k$ and degree
+one in $z$. The $z$-degree of the common evaluated product is
+therefore the number of opposite entries outside the group.
+Thus the groups have the same size $c_0\ge2$ and there are
+$g\ge2$ groups with values
+$\gamma_h$. Write $L_h$ for their monic products in $X=x+zC$,
+$d=m-c_0\ge g$, $v=\min_h\vord\Delta L_h$ and
+$R_h=[t^v]\Delta L_h$. Here $v$ is finite by nonvanishing.
+At a genuine root the opposite same-group product has order at
+least $v$ and the other $d$ factors have order $k$. Thus $F$
+vanishes below $v+dk$. Replacing $t^k z$ by $W$ in the shifted
+product and taking layer $v$ gives
+\[
+ \sum_h R_h(X+\gamma_h W)\prod_{l\ne h}(1+X+\gamma_l W)^{c_0}
+                   \equiv0\pmod{W^d}.
+\]
+Divide by the product of all the powers. Taylor expansion yields
+$\dd_X^l\sum_h\gamma_h^l R_h(X)/(1+X)^{c_0}=0$ for $0\le l<d$.
+A proper rational function with such a vanishing derivative is zero
+in characteristic zero. Using the first $g$ rows of the Vandermonde
+matrix forces all $R_h=0$, impossible.
+\end{proof}
+
+\begin{lemma}[Two changes of marks]\label{lem:twowindows}
+Let $b$ be the last actual position strictly before $k$, possibly
+zero. Set $L=0$ if $I_k=0$ and $L=k-b$ otherwise.
+For the integer polynomial $\mathcal B=\Delta\prod_i(X+A_i+\beta_i W)$,
+\begin{equation}\label{eq:twowin}
+ [X^hW^l t^v]\mathcal B\ne0\quad\Longrightarrow\quad
+ Na+s-lL<v+(h+l)a\le ma .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the upper bound use $x=X-zC_*$, giving
+$\mathcal B(X,t^kG_0z)$. The weight cannot increase since
+$\deg_t C_*\le k$. For the lower bound when $b>0$, set $x=X$
+and replace the scaled occurrence of $p_{a-b}$ by
+$t^{a-b}p_{a-b}-z C_*/E_b(t)$. Its slope is a common unit.
+The three marks are mutually exclusive and this gives the same
+polynomial. If $I_k=0$, each term of $C_*$ starts at weight at
+least $k-b$ by \eqref{eq:markpath}, so no weight is lost. If
+$I_k=1$, each new $z$ costs at most $k-b$ in weight.
+For $b=0$ the first change gives both bounds since $C_*$ starts
+at $k$ if the position is absent. Extract the $z^l$ coefficient
+and cancel $G_0^l$ in the original domain before reduction.
+This proves all the coefficient vanishings over the integers.
+\end{proof}
+\subsection{A collision after reduction}
+
+\begin{prop}[One pair and a forbidden endpoint]\label{prop:onepair}
+Case $\gamma$ requires $m\ge4$, $I_k=1$. Modulo any $f$ selected
+in Lemma~\ref{lem:parity} exactly one pair of normalized labels
+coalesces. Put $J=(m-2)k$. The position $J$ cannot be present with
+$2J<a$ and a common upper path through $J$.
+\end{prop}
+\begin{proof}
+Work in the characteristic-zero fraction field modulo $f$.
+Group the $\beta_i$ by their values $\gamma_h$, with sizes
+$c_1\ge\cdots\ge c_g$, $2\le g\le m-1$.
+Set $L_h(X)=\prod_{i\text{ in }h}(X+A_i)$,
+$v=\min_h\vord\Delta L_h$, $R_h=[t^v]\Delta L_h$.
+If every product agreed, factorization in $X$ would give a cross
+collision in $A$. The $z$-slopes agree within the group, so this
+would give a collision in $P$ modulo $f$, impossible. Thus $v$
+is finite. At this layer of $\mathcal B$ we have
+\[
+ T=\sum_h R_h(X+\gamma_hW)\prod_{j\ne h}(1+X+\gamma_j W)^{c_j},
+ \qquad \frac{R_h(X)}{(1+X)^{c_h}}
+       =\sum_{p=1}^{c_h}\frac{\lambda_{h,p}}{(1+X)^p}.
+\]
+Dividing by the full product of powers and expanding in $W$ gives
+at exponent $l$ the coefficient
+\[
+ (-1)^l\sum_{p\ge1}\binom{p+l-1}{l}
+ (1+X)^{-p-l}\sum_h\lambda_{h,p}\gamma_h^l .
+\]
+Separating pole orders and using the Vandermonde matrix shows
+$T\ne0$ and that its least $W$-exponent $l$ is at most $g-1$.
+Every occurring pole order has support on at least $l+1$ groups,
+by the preceding zero moments. Thus $p\le c_{l+1}$ and
+\[
+          (1+X)^{m-l-c_{l+1}}\mid [W^l]T .
+\]
+The exponent is positive since the other groups have at least $g-1$
+entries in total and a repeated group exists. More explicitly,
+if $c_{l+1}=1$ it is $m-l-1\ge1$, and otherwise it is at least
+$l(c_{l+1}-1)+g-l-1$.
+For $l=0$ or $L=0$, \eqref{eq:twowin} permits only one $X$-power.
+Otherwise $lL<a$, so at most two adjacent powers are allowed and
+the root $-1$ must be simple. Thus $I_k=1$ and the exponent is one.
+If $c_{l+1}=1$ this means $l=m-2,g=m-1$.
+If $c_{l+1}\ge2$ the only option is $m=4,l=1,c_1=c_2=2$.
+
+For use here, if a common actual position $a_0$ with common upper
+path is available and $k\le a_0<a/2$, congruence of two $A$'s modulo $f$
+through $a-a_0-1$ gives congruence of the entire omitted polynomials
+of the corresponding descendants. In this range neither removed
+mark can occur. Divide by the common unit $C_{a_0}$ using
+\eqref{eq:highest}. Theorem HFT and the choice of $f$ identify the
+descendants, hence the full trees, impossible. In particular
+$\vord(A_i-A'_j\bmod f)\le a-k-1$. For sums over equal numbers of
+entries, congruence through $a-k-1$ implies congruence of the complete
+sums by division followed by linear completion and multiplication
+along the common segments. Homogeneity of the ideal preserves
+the completion of each layer. The same reasoning works over the
+original ring for exact equalities of sums.
+
+In the two groups of size two, $[W]T$ has degree at most two in $X$
+and two adjacent terms. The smaller exponent is at most one, giving
+$v>a+s-L\ge a-k$. The coefficient of $X$ in each group difference
+is its sum difference, so the sums agree identically by the preceding
+argument. Then $R_h$ is constant and $[W]T$ uses only $X^0,X^1$.
+Now $v>2a+s-L$. But for two pairs with the same sum,
+$AB-A'B'=-(A-A')(A-B')$, with order at most $2(a-k-1)$, impossible.
+
+In the single-pair case only simple poles occur and the kernel of
+the first $g-1$ Vandermonde rows has no zero entry in a nonzero vector.
+Thus $[W^{m-2}]T$ is a nonzero multiple of $1+X$ and each singleton
+has difference order $v$. The constant term and a singleton give
+\begin{equation}\label{eq:single}
+ a+s-(m-2)(k-b)<v\le a-k-1.
+\end{equation}
+This excludes $m=3$. If the stated path to $J$ existed, the stronger
+upper bound $v\le a-J-1$ would contradict \eqref{eq:single}.
+\end{proof}
+
+\subsection{A derivative inside a matched pair}
+
+We next obtain enough room to reach the forbidden endpoint. Here
+$m\ge4$, $I_k=1$. In coordinates $X=x+C(t)z$ put
+\[
+ \mathcal P=\Delta\prod_i(X+A_i+t^kz\theta_i),\quad
+ L(t)=[A_i]_{t^{<k}},\quad R_i=A_i-L-t^k\theta_i,\quad
+ \alpha_i=\prod_{l\ne i}(\theta_i-\theta_l)^{-1}.
+\]
+Write $[A_i]_{t^{<k}}$ for the sum of its terms of degree below $k$.
+At a genuine root the off-diagonal factors start with
+$t^k(1+z)(\theta_l-\theta_i)$, and the diagonal at $q$.
+The first layer has degree $N$ since the slopes match and lower
+degrees vanish through $a+s$. Homogenizing its value at $X=-1$ gives
+\begin{equation}\label{eq:gammalead}
+ \mathcal P=t^w\delta(z-X)^N+O(t^{w+1}),\quad\delta\ne0,\qquad
+ w=q+Nk\le a-k-1 .
+\end{equation}
+For the last bound, if the sum of omitted polynomials agreed through
+$a-k-1$, division by $C_k$ followed by linear reattachment, as in
+Proposition~\ref{prop:onepair}, would give exact agreement.
+In fact this proves $w\le a-c_0-1$ for any actual position $c_0$
+with common upper path, as long as the full original omitted sums
+are being compared.
+
+\begin{lemma}[Three moment comparisons]\label{lem:gamom}
+With $D_0$ of order $q$, one has
+\begin{align}
+ \nabla A_i&=\alpha_i D_0(t)\pmod{t^{q+k}},&
+ [t^l]\bar R_i&\text{ is affine in }\theta_i\quad(l\le2k).
+ \label{eq:gamom}
+\end{align}
+If $2q\le3k$, then $\alpha_i^2$ is quadratic or lower in $\theta_i$.
+\end{lemma}
+\begin{proof}
+Translate $X$ to $X-L$ and $z$ to $y-1$.
+The factors become $X+R_i+t^ky\theta_i$ and the first layer of the
+difference is $\delta(y-X)^N$. Thus the $h$th elementary difference
+vanishes below $w$ and at $w$ can contain only $y^{h-1}$.
+The same holds for powers by Newton's identities, since all positive
+elementary functions of $R_i+t^ky\theta_i$ have positive order.
+Take $h=l+1$ and $y^l$. Then
+$\sum_i\theta_i^l\nabla A_i$ vanishes below $w-lk$.
+For $0\le l\le N-1$ this gives the first assertion by interpolation.
+For $h=l+2$, $0\le l\le N-2$, the $y^l$ comparison gives
+$\sum_i\theta_i^l\bar R_i\nabla R_i=0$ through $q+2k$.
+Since $\bar R_i=O(t^{k+1})$, substituting the first assertion is
+valid to that precision, giving the affine assertion.
+For $h=l+3$, $0\le l\le N-3$, the $y^l$ comparison through $3q$
+is valid when $2q\le3k$, including equality since $l\ne h-1$.
+In $\nabla(R_i^3)=3\bar R_i^2\nabla R_i+(\nabla R_i)^3/4$
+the mean layers needed are at most $2q-k-1<2k$ and the linear
+difference layers at most $3q-2(k+1)<q+k$. Thus the first term
+sums to zero by interpolation, and
+$\sum\theta_i^l\alpha_i^3=0$ for the indicated $l$.
+The quadratic conclusion follows by the same interpolation kernel.
+\end{proof}
+
+Fix $k<j\le q$ and differentiate in $v=p_{a-j}$, leaving its
+original scaled occurrences in place after differentiation.
+Even when $2j\ge a$, $a-j\ge a-q>k$ and
+$B_i=\dd_v Q_i$ is independent of $x,z$ and has weight at most $j$.
+The formula \eqref{eq:deriv} holds for repeated occurrences as well.
+If some pair differs in $B_i$, put
+\[
+ \mu=\min_i\vord\nabla B_i,\quad \lambda=q-\mu,\quad
+ W=w-\lambda=Nk+\mu,\qquad 1\le \mu\le j .
+\]
+Here $\mu$ is the first original weight of a within-pair difference
+of marked coefficients. The common single-edge count gives the
+positive lower bound. At $j=q$ some pair must differ, for otherwise
+\eqref{eq:deriv} first identifies the derivatives of $P_i$ within
+pairs below $q$, then $[P_i]_q$, impossible.
+
+\begin{lemma}[Derivative at the genuine roots]\label{lem:gamder}
+Subtract a common affine column $c(t)+d(t)\theta_i$ from $B_i,B'_i$
+to make the residual means vanish in the first two pairs. Call
+the residuals $b_i,b'_i$. For the derivative $\mathcal U$ of
+$\mathcal P$ taken in the original $v$ before scaling, put
+\[
+ \mathcal U_*=\mathcal U-c(t)\mathcal P_X-d(t)t^{-k}\mathcal P_z
+ \quad\text{at fixed }X.
+\]
+Then $\vord\mathcal U_*=W$ and, for $T=[t^W]\mathcal U_*$,
+\begin{align}
+ T(-1,z)&=\epsilon(1+z)^N,\quad\epsilon\ne0,\qquad
+ \nabla b_i=\alpha_i J_0(t)\pmod{t^{\mu+k}},\quad\vord J_0=\mu,\notag\\
+ \bar b_i&=0\pmod{t^{2k-\lambda}}\quad\text{if }2k-\lambda>0.
+ \label{eq:gamder}
+\end{align}
+In particular all pairs first differ at $\mu$.
+\end{lemma}
+\begin{proof}
+At $X_i=-A_i-t^k z\theta_i$ differentiation of the root product gives
+\begin{equation}\label{eq:rootder}
+ \mathcal U_*(X_i,z)=b_i\mathcal P_X(X_i,z)+\mathcal P(X_i,z)
+ \left(\frac{\nabla B_i}{\nabla A_i}
+       +\sum_{l\ne i}\frac{b'_l-b_i}
+        {A'_l-A_i+t^k z(\theta_l-\theta_i)}\right).
+\end{equation}
+This follows by moving the root by $-b_i$ under the direction
+and using the product rule. Before subtraction the same identity
+with $B$ in place of $b$ gives order at least $\min(W,w-k+1)$
+by the common constant terms and injectivity in original coordinates.
+The interval for $\mathcal U$ is shifted down by $a-j$.
+Through $W$ only mark degrees $N,N-1$ are possible. In degree $N$
+the original coefficient of $x^{N-l}z^l$ has degree at most $j+lk$
+in $t$. The subtracted terms have only degree $N-1$ through $w$
+by \eqref{eq:gammalead} and the lower-degree bound $a+s+1$.
+If $W>w-k+1$, a degree-$N$ contribution before $W$ could only be
+$z^N$ since $j+(N-1)k\le w-k$. But the degree-$N$ row in the new
+coordinates is
+\begin{equation}\label{eq:dertop}
+ \sum_i\nabla B_i\prod_{l\ne i}(X+t^k z\theta_l),
+\end{equation}
+whose $z^N$ starts at $W$ or later. Thus before $W$ only degree
+$N-1$ remains, with evaluation at $X=-1$ injective.
+
+Let $\sigma$ be the earliest nonzero residual mean order.
+It is at least one. If $\sigma\le k-\lambda<\mu$, at that layer
+directions agree within pairs. Formula \eqref{eq:rootder} gives
+vanishing below $w-k+\sigma$, hence also before evaluation by the
+preceding degree argument. At that order the coefficient of
+$(1+z)^{N-1}$ in powers of $1+z$ is proportional to
+$\mathcal D_i([t^\sigma]\bar b)$ with nodes $\theta_i$.
+At equality $w-k+\sigma=W$ the diagonal term adds only a multiple
+of $(1+z)^N$. Thus the divided difference sums are constant.
+Lemma~\ref{lem:ratios} forces an affine column vanishing on two
+distinct labels, impossible. Hence $\sigma>k-\lambda$.
+All off-diagonal terms now enter later than $W$. At least one
+diagonal term enters at $W$. Evaluating all rows gives the asserted
+form and shows $[t^{\mu}]\nabla B_i/[t^q]\nabla A_i$ is common and
+nonzero, with the quotient understood as a ratio of coefficients.
+
+Translate again by $X-L,y-1$. Apply Newton's identities to
+$R_i+t^ky\theta_i+\eta b_i$ through first order in $\eta$.
+The product and its direction agree below $W$. Coefficients of
+$y^l$ in the differentiated powers of degrees $l+1,l+2$ give
+\[
+ \sum_i\theta_i^l\nabla b_i=0\bmod t^{W-lk}\quad(0\le l\le N-1),
+ \quad
+ \sum_i\theta_i^l\nabla(b_iR_i)=0\bmod t^{W-lk}\quad(0\le l\le N-2).
+\]
+The first gives $J_0$ by interpolation. The second holds below
+$\mu+2k$. In $\bar R_i\nabla b_i+\bar b_i\nabla R_i$ the first sum
+vanishes there by \eqref{eq:gamom}, since $\bar R_i$ starts at $k+1$.
+For the second, $\sigma>k-\lambda$ ensures only differences below
+$q+k$ are needed. Dividing the resulting equations by $D_0$
+gives affine means below $2k-\lambda$. Their first two entries
+are zero, giving \eqref{eq:gamder}.
+\end{proof}
+\begin{prop}[Room for the extension]\label{prop:room}
+If the derivative at $j$ varies within pairs, then
+$j-\mu\ge Nk+k+1$. In particular
+\begin{equation}\label{eq:room}
+ q\ge mk+2,\qquad a\ge2mk+3,\qquad
+ E_{i,j}=E'_{i,j}\quad(1\le j\le mk+1).
+\end{equation}
+\end{prop}
+\begin{proof}
+We first show
+\begin{equation}\label{eq:multiple}
+                      y^{N-2}\mid T_X(-1,y-1).
+\end{equation}
+By Lemma~\ref{lem:gamder} the corrected direction starts at $W$.
+Translate $X$ to $X-L$ and $z$ to $y-1$ and take the coefficient of
+$X t^W$. Since $L(0)=1$, this is exactly $T_X(-1,y-1)$. Each summand uses one $b$
+and $N-1$ entries $R+t^k y\theta$ on distinct rows.
+Expand into means and half-differences. Only terms with an odd
+number of half-differences survive. At $y^l$ with $l<N-2$, a mean
+$b$ requires at least one other difference of order $q$ and the
+remaining $N-2$ factors have order at least $k$ with at least one
+strictly larger. By \eqref{eq:gamder} this exceeds $W$.
+For a difference in $b$ at least two of the other factors use $R$.
+Thus the $b$ order used is at most $\mu+k-2$ and each $R$ order at
+most $2k$. Means are affine and differences proportional to
+$\alpha_i$ by \eqref{eq:gamom} and \eqref{eq:gamder}. If three or
+more differences enter, $\mu+2q+(N-3)k\le W$, so $2q\le3k$.
+Then $\alpha_i^2$ is quadratic or lower by Lemma~\ref{lem:gamom}.
+In the sum over distinct indices apply inclusion--exclusion to
+equalities of indices. Every partition has a block with an odd
+number of differences. Its unrestricted sum is a multiple of
+$\sum_i\alpha_i f(\theta_i)$ with $\deg f\le N-1$, after pairing
+all but one difference in that block. This is zero. This proves
+\eqref{eq:multiple}.
+
+Let $T_N$ denote the degree-$N$ part. Euler's identity gives
+\[
+ T_X(-1,z)=\epsilon(1+z)^{N-1}(z-(N-1))-T_N(-1,z).
+\]
+Thus $T_N(-1,z)$ is divisible by $(1+z)^{N-2}$.
+Put $D_1=j-\mu$. If $D_1\ge Nk$ then the degree-$N-1$ row at $W$
+is forbidden by the original lower bound, and the correction to
+$\mathcal U$ cannot enter since $\lambda\ge D_1$ and $d(0)=0$.
+Hence $T_N=\epsilon(z-X)^N$. If $D_1<Nk$ put
+$l_*=N-\floor{D_1/k}$. At $W$, in the original coordinates the
+degree-$N$ part uses only $z$-powers at least $l_*$, the degree-$N-1$
+part only powers below $l_*$. Indeed a term of degree $d_0$ and
+$z$-power $l$ has original weight $d_0a-lk+W$ after differentiation,
+in $((N-1)a+s+j,Na+j]$. For $\lambda\ge k$ there is no correction
+through $W$ and no preceding layer, so use $x=-1-z$, divide by
+$(1+z)^N$ and set $\tau=z/(1+z)$. The identity from the root reads
+$\epsilon=P(\tau)+(1-\tau)Q(\tau)$, with $P$ supported from $l_*$
+and $\deg Q<l_*$. Thus $P=\epsilon\tau^{l_*}$ by the geometric
+series at zero. For $\lambda<k$ one has $D_1<k$, $l_*=N$.
+The degree-$N$ part, unaffected by the correction, has no earlier
+layer and is just a multiple of $z^N$. Its coefficient is $\epsilon$
+by \eqref{eq:dertop}, since the first differences of the directions are
+in the same ratio to the diagonal first differences as $\epsilon$
+to $\delta$ by \eqref{eq:rootder}. In both cases
+\[
+ T_N(-1,z)=\epsilon z^{l_*}(1+z)^{N-l_*}.
+\]
+Since $N\ge3$, \eqref{eq:multiple} excludes $D_1<k$. The largest
+$X$-power $l_0$ in $T_N$ is therefore positive, equal to $N$ if
+$D_1\ge Nk$ and $\floor{D_1/k}$ otherwise.
+
+Here we use the actual common path through $k$. At its bottom the
+subtrees $Y_{i,k}$ match within pairs through weight $q-1$ in their
+omitted polynomials by division by $C_k$, since $q<a-k$.
+For any fixed linear functional $\mathcal D$ on the paired rows
+applied separately at each weight, the first nonzero
+$\mathcal D([t^l]\nabla B)$ must satisfy
+\begin{equation}\label{eq:junction}
+ l\le j-k-1\quad\text{or}\quad l=j=q,\quad
+              \mathcal D([t^q]\nabla P)\ne0 .
+\end{equation}
+Indeed at the bottom $\dd_v P_{Y_{i,k}}$ has weight at most $j-k-1$.
+One step up with path child $Y$ and fixed off-path product $C_Z$
+gives $\dd_v P_Z=C_Z\dd_v Q_Y$. By \eqref{eq:deriv}, completion
+uses earlier weights and the new omitted coefficient at weight
+$|Z|-(a-j)$. This last weight is strictly below $j$ until the top,
+so its paired difference vanishes. The off-path factors are units
+and cannot introduce an earlier difference. This proves
+\eqref{eq:junction} by induction, multiplying each layer by the
+same completion variable before summing. No rational coefficient
+is moved through the completion operator.
+
+Apply this to
+$\mathcal D(v)=\sum_i v_i e_{N-l_0}(\theta_l:l\ne i)$.
+Formula \eqref{eq:dertop} at $X^{l_0}z^{N-l_0}$ gives first
+nonzero weight $\mu+l_0k$. The alternative $l=j=q$ in
+\eqref{eq:junction} is impossible since the multiplier is a
+polynomial in $\theta_i$ of degree $N-l_0<N$ and the first
+difference is proportional to $\alpha_i$. Hence
+$D_1\ge l_0k+k+1$. For $D_1<Nk$ this contradicts
+$D_1<(l_0+1)k$. Otherwise it gives the claimed bound.
+Taking $j=q$, where variation is necessary, yields $q\ge mk+2$
+since $\mu\ge1$. Combine with $q+Nk\le a-k-1$ to get the order bound.
+All earlier marked differences through $mk+1$ are excluded by the
+same inequality.
+\end{proof}
+
+\subsection{Extending the common upper path one interval at a time}
+
+\begin{lemma}[Affinity on the next interval]\label{lem:extend}
+Suppose an actual position $c_0\ge k$ has common upper path through
+$c_0$, and $c_0+k\le J=(m-2)k$. Then for $c_0<j\le c_0+k$ every
+layer of $E_{i,j}$ is affine in $\theta_i$.
+\end{lemma}
+\begin{proof}
+Put $B_i=E_{i,j}=E'_{i,j}$ by Proposition~\ref{prop:room}.
+Subtract its affine interpolation on the first two rows,
+$B_i^*=B_i-R_0(t)-R_1(t)\theta_i$.
+If the residual has first order $\sigma\le j$ let
+$b_i=[t^\sigma]B_i^*$. This is a nonaffine column. Its direction
+on $\mathcal P$ is
+\[
+ \mathcal U_*=\dd_{p_{a-j}}\mathcal P-R_0\mathcal P_X
+                                  -t^{-k}R_1\mathcal P_z ,
+\]
+with the original derivative before scaling. Through $a+s-k$ only
+total degree $N-1$ is possible, since the differentiated degree $N$ cancels
+by pairing and lower degrees than $N-1$ require order above $a+s+j$.
+The other derivatives lose at most $k$. At a genuine root,
+\eqref{eq:rootder} has no diagonal term, and gives order at least
+$w-k+\sigma$. Since $w\le a-c_0-1$ by the common path,
+\[
+ w-2k+\sigma\le a-c_0-1-2k+(c_0+k)<a+s-k.
+\]
+Homogeneity and evaluation at $X=-1$ give vanishing of the direction
+itself through $w-2k+\sigma$.
+
+For a second calculation write $Z=t^k z$, $Y_i=X+\theta_i Z$,
+$d_i=[t^q]\nabla A_i$. From the top degree of \eqref{eq:gammalead},
+\[
+ \sum_i d_i\prod_{l\ne i}Y_l=\delta Z^N,\qquad
+ \sum_i d_i\theta_i^l=0\quad(0\le l<N).
+\]
+Indeed lower $Z$-powers at order $q$ would contribute before $w$.
+The mark-degree $N-1$ part of the direction at cost $q+\sigma$,
+treating $Z$ as independent and setting $X=1$, is
+\[
+ \delta Z^N\sum_i\frac{b_i}{Y_i}
+      -\prod_l Y_l\sum_i\frac{d_i b_i}{Y_i^2}.
+\]
+This follows by differentiating
+$\sum_i\nabla A_i\prod_{l\ne i}Y_l$ along $B^*$.
+For the first $l$ with $\sum d_i b_i\theta_i^l\ne0$ one has
+$l\le N-2$ by the interpolation kernel and nonaffinity.
+The coefficient of $Z^l$ is $-(-1)^l(l+1)\sum d_i b_i\theta_i^l$.
+Returning to $z$, its cost $q+\sigma+lk\le w-2k+\sigma$
+contradicts the first calculation.
+\end{proof}
+
+\begin{theorem}[Exclusion of case \texorpdfstring{$\gamma$}{gamma}]\label{thm:gamma}
+The first failure cannot have a common upper remainder or a missing
+descendant.
+\end{theorem}
+\begin{proof}
+Start at the actual position $c_0=k$ of Proposition~\ref{prop:onepair}.
+All omitted layers through $k$ are affine in $\theta_i$.
+Inductively assume this through $c_0$ with a common upper path.
+By Lemma~\ref{lem:extend}, in \eqref{eq:markpath} at $j=c_0+1$
+through $c_0+k$ the left side and all earlier-position contributions
+are affine layer by layer, processing $j$ in increasing order.
+If $I_j=1$, the part below $j$ gives an affine profile of
+$P_{V_{i,j}}$. Two equal profiles force all equal by distinctness of
+the labels. Three distinct profiles contradict Corollary~\ref{cor:noncol}.
+Hence the upper tree is common. At weight $j$ the same equation gives
+affinity of $b_{i,j}$ whether or not $I_j=1$.
+
+At $j=c_0+k$ write
+$E_{i,j}=B(t)+t^k e_0(t)\theta_i$. Here $B(0)=I_j$. The first varying contribution at $k$ comes
+exactly from $d=j-k=c_0$ in \eqref{eq:markpath}, so $e_0(0)=1$. Suppose $I_j=0$.
+Absorb $\theta_1$ into the constant parts of this slope and of
+$E_{i,k}$, writing $B_*=B+t^k e_0\theta_1$ and $C_*=C+t^k\theta_1$.
+Solve
+\[
+ C_*\kappa+B_*\eta=0,\qquad \kappa+e_0\eta=1 .
+\]
+The determinant $C_*e_0-B_*$ has constant one, so
+$\kappa=-B_* /(C_*e_0-B_*)$ and $\eta=C_* /(C_*e_0-B_*)$ are regular. In characteristic
+zero replace $x$ by $X$, $z$ by $\kappa Y$, and the scaled $p_{a-j}$
+by $t^{a-j}p_{a-j}+\eta Y$. The three marks are mutually exclusive
+by \eqref{eq:room}. The result is $\mathcal B(X,t^kG_0Y)$ with the
+original scaled variable still in $A_i$. Giving $Y$ weight $a-k$
+cannot decrease the original weight, since the substituted marks
+have weights $a-k,a-j$ and both series are regular. Extract $Y^l$
+and cancel $G_0^l$ before reduction. Together with the upper bound
+of Lemma~\ref{lem:twowindows} this improves \eqref{eq:twowin} to
+$Na+s<v+(h+l)a\le ma$. The coefficient vanishings persist modulo
+$f$. But Proposition~\ref{prop:onepair} gave a $t^v W^{m-2}$
+coefficient proportional to $1+X$ there. The improved interval
+permits at most one $X$-power. Hence $I_{c_0+k}=1$.
+Proceeding from $k$ to $2k$ and successively to $(m-2)k$ reaches
+the forbidden endpoint of Proposition~\ref{prop:onepair}.
+\end{proof}

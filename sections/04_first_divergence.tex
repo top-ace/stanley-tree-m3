@@ -1,0 +1,584 @@
+\section[Induction and first-divergence pairing]{Induction setup, path decomposition, and first-divergence pairing}\label{sec:induct}
+
+Return to the centroid notation and the nonisomorphic comparison.
+From now on a column lists values on the $2m$ largest branches,
+products of columns are coordinatewise, and
+$\langle V\rangle=\sum_i V_i-\sum_i V'_i$. We work over rational
+function fields in the independent coefficients. Let
+$b_{i,h}=[P_i]_h$, $I_0=1$, $Y_{i,0}=X_i$ and $E_{i,0}=1$.
+For $0<2j<a$ use the common positions of Corollary~\ref{cor:positions}.
+
+\begin{definition}[Induction assertion]\label{def:induction}
+For $0\le d\le\floor{(a-1)/m}$, let $\I(d)$ mean that for every
+$0\le j\le d$ the part $b_{i,j}$ is common, the rooted type $V_{i,j}$
+is common when $j>0$ and $I_j=1$, and the entire polynomial $E_{i,j}$
+is common.
+\end{definition}
+
+The assertion $\I(0)$ holds. By Lemma~\ref{lem:terminal} there must
+be a first failure $k$, with $mk\le a-1$. We keep $\I(k-1)$ and
+write $\theta_i=b_{i,k}$. A new upper tree can differ even when
+$\theta_i$ does not. We call the case of no upper tree or one common
+upper type $\gamma$. Otherwise the two lists either share at least
+one type (case $\beta$) or are disjoint (case $\alpha$).
+
+\subsection{The path product and its inverse}
+
+If $b$ is an existing position, let $C_{i,b}$ be the product of all
+$Q$'s leaving the path strictly before $Y_{i,b}$, with the path
+children excluded. Set $C_{i,0}=1$. For consecutive actual positions
+$b<j$ define $W_i$ to be $Y_{i,b}$ with the child $Y_{i,j}$ removed,
+retaining the root of $Y_{i,b}$. Its order is $d=j-b$.
+
+\begin{lemma}[Path truncation and return]\label{lem:path}
+Given the ordered upper trees through $b$, the rooted segments and
+all the attachment sites through $b$ are determined up to rooted
+isomorphism, and $C_{i,b}=C_b$ is common if these upper trees are
+common. Then
+\begin{equation}\label{eq:correctpath}
+ P_{V_{i,j}}\equiv C_b P_{W_i}\pmod{\wt\ge j-b},\qquad C_b(0)=1 .
+\end{equation}
+Consequently a variation in the upper tree at $j$ has the same first
+original weight as the variation of $P_{W_i}$, at most $j-b-1$.
+With geometric specialization its first weight is at most $j-b-2$.
+The full upper tree can be rebuilt from the segment and the ordered
+earlier segments by linear operations on the weight layers.
+\end{lemma}
+\begin{proof}
+Write $0=j_0<j_1<\cdots<j_l=b$ for the actual positions.
+The first upper tree is the first segment. At the root of a later
+upper tree subtract the multiset of children of that first segment.
+One child remains, determined as a rooted type even if some children
+are identical. Continue at its root, subtracting the next known
+multiset. This recovers each segment successively. The product
+through $b$ is the product of their omitted polynomials.
+Inside $V_{i,j}$ a cut of any edge of the path leading to $W_i$
+records at least $d$ vertices outside the root component. With the
+entire path retained only its off-path factors occur, and the
+component through the root of $W_i$ is omitted. This gives
+\eqref{eq:correctpath}. In particular, using the full omitted
+polynomial of the unmarked upper tree in place of $C_b$ would also
+allow cuts \emph{on} the path.
+
+As $C_b$ has constant one, its inverse determines the segment one
+layer at a time below $d$, which is the whole of $P_{W_i}$.
+Conversely, at each step upwards form $P+R_{\text{current order}}P$
+and multiply by the common off-path product. These operations are
+linear on layers with coefficients independent of $i$. They recover
+the full upper polynomial, hence the upper tree.
+After $p_l=\xi t^l$ different segments still differ by
+\eqref{eq:geo} and Lemma~\ref{lem:connected}, but agree at $t=1$.
+The nonzero difference has degree at most $d-1$ and at least two
+terms, giving the last bound.
+\end{proof}
+
+\begin{lemma}[Convolution of marked coefficients]\label{lem:convolution}
+For $2j<a$, omitting absent positions,
+\begin{equation}\label{eq:markpath}
+ E_{i,j}=b_{i,j}+\sum_{0<d\le j} I_d Q_{V_{i,d}}\,[P_i/C_{i,d}]_{j-d}.
+\end{equation}
+In particular at the first failure
+\begin{equation}\label{eq:firstmark}
+ E_{i,k}=C+\theta_i+I_k Q_{V_{i,k}}
+\end{equation}
+with $C$ common. If the upper trees are common through $L$, $2L<a$,
+then $E_{i,j}=\sum_{h=0}^j K_{j-h} b_{i,h}$ for $j\le L$, where
+$K_0=1$ and $K_l=\sum_{d=1}^l I_d Q_{V_d}[1/C_d]_{l-d}$ for $l>0$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:highest} the required weight $j-d$ is less than $a-d$.
+For a term $P_{V_{i,d}}[P_{Y_{i,d}}]_{j-d}$ in that formula,
+$R_j$ completes just the first factor to weight $d$.
+Use \eqref{eq:deriv} to obtain \eqref{eq:markpath}. In the earlier
+positions at $k$ the weights read are strictly below $k$, giving
+\eqref{eq:firstmark}. Expanding the inverse products gives the
+convolution. Each $K_l$ has weight at most $l$ and constant $I_l$.
+\end{proof}
+
+If $E_{i,k}$ is common below $k$, \eqref{eq:firstmark} recovers
+$P_{V_{i,k}}$ and hence $V_{i,k}$ when present. Conversely the
+upper type and $\theta_i$ together determine $E_{i,k}$.
+In case $\gamma$ a failure thus requires varying $\theta_i$, and
+we claim $H=H'$. If the smaller products differ,
+Proposition~\ref{prop:global} gives $a-k>s$.
+At this prepared level (if $a-k>c$ use Lemma~\ref{lem:startH})
+the marked difference is precisely the weight-$k$ difference in
+\eqref{eq:firstmark}. Its quotient by the unmarked difference in
+Lemma~\ref{lem:pass} is regular since a nonzero numerator and
+its denominator both have order $k$. That lemma would pass the
+level, contrary to variation at $k$.
+
+\subsection{Free marks and triangular coordinates}
+
+Write $z_j=p_{a-j}$, $z_0=x$. For any set of free marks with
+$0\le j\le L$, $2L<a$, a factor uses at most one. Unless specified,
+remaining variables acquire $t$ to their original weights.
+If all marks through $L$ are free and upper types are common there,
+use the change
+\begin{equation}\label{eq:triangular}
+ Z_h=\sum_{j=h}^L K_{j-h}(t)z_j,\quad X=Z_0,\qquad
+ Q_i=X+A_i(t)+\sum_{h=1}^L t^h Z_h b_{i,h}.
+\end{equation}
+Here $A_i$ is the value with all the marks zero, and $K_l(t)$
+uses scaled low variables. This follows from Lemma~\ref{lem:convolution}.
+Both directions have nonnegative orders and preserve total mark degree.
+We have $[t^h]A_i=b_{i,h}$ for $h\le L$. All first-layer injectivity
+arguments are applied in the original coordinates before the change,
+by Lemma~\ref{lem:inject}. In particular with $H=H'$, total mark
+degree below $N$ gives zero in $F$ through $t^{a+s}$, even after
+the change, since it uses original mark weight at most $(N-1)a$.
+
+\begin{lemma}[A first-layer comparison]\label{lem:firstlayer}
+In case $\gamma$, the first $N$ power sums of the $\theta_i$ agree
+between the lists. If they do not match, the two sets are disjoint,
+$e=mk$, and the upper trees cannot be common through
+$L=\floor{mk/N}$.
+\end{lemma}
+\begin{proof}
+Use free marks through $k$. Every cross difference is of order at
+least $k$ by \eqref{eq:markpath}. Evaluation at a genuine root and
+injectivity give $F=O(t^{mk})$. In \eqref{eq:triangular} take total
+degree $m$ in the marks, retaining $X,Z_k$ alone. This is the
+difference of $\prod(X+t^k Z_k\theta_i)$, proving the power-sum
+assertion by Newton's identities. The two monic label polynomials
+differ at most by a constant. In the unmatched case they have no
+common root, and every cross order is $k$.
+
+Suppose now that upper trees are common to $L$. This is a valid range
+since $2L\le mk<a$. Free all these marks. The same first-order
+argument, using the distinct cross values, gives for $T=[t^{mk}]F$
+\[
+ S=T(-1,Z)=\delta(1+Z_k)^m,\qquad
+ \delta=\Delta\prod_i\theta_i\ne0 .
+\]
+Only degrees $N,m$ can occur in $T$. In degree $m$ a monomial
+$X^{m-b}Z^\lambda$ has $\sum h\lambda_h=mk$, $|\lambda|=b$.
+For this index weight its degree-$N$ companion, when $b\le N$,
+has coefficient $m-b$ times as large, since the one unmarked factor
+must contribute constant one. At $X=-1$ the two contributions cancel
+only if $b=N$. The index-weight $mk$ part of $S$ is just $\delta Z_k^m$.
+Thus
+\begin{equation}\label{eq:highT}
+ T_m=\delta Z_k^m+X K_*(Z),\quad
+ \deg K_*=N,\quad \sum h\lambda_h=mk\ \text{on its support}.
+\end{equation}
+Terms with $h<k$ can also be translated into $X$ by a shift of
+positive $t$-order, which does not change the first layer.
+Euler's identity gives
+$T_X(-1,Z)=\sum Z_h\dd_{Z_h}S-NS-T_m(-1,Z)$.
+If $NL<mk$ then $K_*=0$. Taking every $Z_h=-1$ gives the nonzero
+derivative $-\delta(-1)^m$, yet each differentiated product has
+$N$ remaining factors of order at least $L+1$ and $N(L+1)>mk$.
+If $NL=mk$ then $K_*=c_*Z_L^N$ and $L>k$. Set $Z_h=-1$ for $h<L$.
+The derivative now equals $-\delta(-1)^m+c_*Z_L^N$.
+Direct expansion forces it to be a multiple of $(1+Z_L)^N$ since
+all $N$ factors must supply exactly degree $L$. Comparing the linear
+and constant coefficients gives the contradiction.
+\end{proof}
+
+\begin{lemma}[A forced earlier position]\label{lem:earlier}
+If the labels in case $\gamma$ do not match, then $s<k$,
+$r_0=k-s-1\ge0$ and $I_{r_0}=1$. Moreover $I_k=1$ unless $m=3$.
+\end{lemma}
+\begin{proof}
+With marks only through $k$, \eqref{eq:highT} has $K_*=0$. Write
+$B=\sum_{0\le d<k}I_d z_d$ and $z=z_k$. Since at cost zero
+$X=B+I_k z$, $Z_k=z$, the degree-$N$ part of the first layer in
+original coordinates is
+\begin{equation}\label{eq:pairfirst}
+ \delta\sum_{h=0}^N(-1)^{N-h}\binom mh(B+I_kz)^{N-h}z^h .
+\end{equation}
+Indeed its value at $X=-1$ must be $\delta((1+z)^m-z^m)$.
+Homogeneity determines each coefficient, with the sign from
+$(-1)^{N-h}$ because $\delta=\Delta\prod_i\theta_i$
+has already been fixed. At $B=0$ the $z^N$ coefficient is
+$m\delta$ for $I_k=0$ and $\delta$ for $I_k=1$, so
+the interval gives $mk-Nk>s$. In $R_n(HF)$ take $z^N z_{r_0}$
+with low weight $mk$ (its total weight is $n$).
+Here $H$ uses only low variables. Completion by a low variable
+would require a layer before $mk$. Completion by a high variable
+uses only the constant of $H$ and \eqref{eq:pairfirst}.
+A repeated size is completed just once. For $I_k=0$ the two
+contributions require $m=\binom m2 I_{r_0}$, hence $m=3$ and
+$I_{r_0}=1$. For $I_k=1$ the sum, after division by $(-1)^N\delta$, is
+$(B^m-(-z)^m)/(B+z)=\sum_{h=0}^N(-1)^h B^{N-h}z^h$,
+giving $I_{r_0}=1$.
+\end{proof}
+\subsection{Pairing when the position is present}
+
+Suppose for a contradiction in case $\gamma$ that the labels do not
+match. Let $k<j\le L=\floor{mk/N}$ be the first new position with
+varying upper tree, given by Lemma~\ref{lem:firstlayer}, and let
+$b<j$ be the last actual position. Put $B_i=P_{V_{i,j}}$.
+For this comparison write $h_0$ for the first \emph{original}
+weight where these $B_i$ vary. Lemma~\ref{lem:path} gives
+\begin{equation}\label{eq:segfirst}
+ 1\le h_0\le j-b-1,\qquad [B_i]_{h_0}-[B_l]_{h_0}
+              =[P_{W_i}-P_{W_l}]_{h_0}
+\end{equation}
+on any two rows, including across lists. The equality uses the
+constant term of $C_b$ and common earlier layers.
+
+\begin{lemma}[Interpolation of a short list of points]\label{lem:plane}
+For $m=3,4$ let two lists of $m$ points $(\theta,\gamma)$ in a plane
+have disjoint first-coordinate sets, and suppose every polynomial of
+degree at most $m-1$ has equal sums on the lists. If the points are
+not collinear, all $2m$ points are distinct. The columns $V$ such that
+$\langle f(\theta,\gamma)V\rangle=0$ for every $\deg f\le m-2$
+form precisely $\operatorname{span}\{1,\theta,\gamma\}$.
+\end{lemma}
+\begin{proof}
+Merge coincidences. Every signed multiplicity is nonzero.
+No line contains more than $m$ distinct points, for otherwise one
+could isolate an off-line point by that line and at most $m-2$
+additional lines. If at most $2m-1$ points remain, fix a target.
+Group the others by direction from it, each group of size at most
+$m-1$. Place each group consecutively, pad at the end to $2(m-1)$
+places, and pair places at distance $m-1$. Each pair or singleton
+is covered by a line avoiding the target. Their product isolates it,
+again impossible. For $m=3$ the linear evaluation rank is three.
+For $m=4$ the quadratic rank is at least five. Choose three on a
+four-point line and two outside it if such a line exists, otherwise
+any five. No four chosen points are collinear, so the pairing argument
+with two lines isolates each of the five. The signed orthogonal space
+has dimension at most three and contains the three independent
+columns claimed.
+\end{proof}
+
+\begin{prop}[Pairing at a present position]\label{prop:pairpresent}
+In case $\gamma$, if $I_k=1$ the two label lists match for every $m\ge3$.
+\end{prop}
+\begin{proof}
+Assume the unmatched situation above. Since $b\ge k$, put
+\[
+ h=h_0,\qquad \lambda=k-h>0,\qquad
+ \rho=j-k-h>0,\qquad j+\lambda=2k+\rho,\qquad \rho<k/N .
+\]
+Free the marks through $j-1$ and set $z_j=t^\lambda W$.
+Use \eqref{eq:triangular} with the convolution terms through $j$,
+except that in $K_j$ keep the new summand $Q_{V_{i,j}}$ outside the
+change. Move its common prefix below $h$ into $X$.
+Setting all new marks except $X,Z=Z_k,W$ to zero gives
+\begin{equation}\label{eq:pairJ}
+ Q_i=X+A_i(t)+t^k Z\theta_i+t^\lambda W J_i(t),\qquad
+ J_i=Q_{V_{i,j}}(t)+t^j b_{i,j}-[B_i]_{<h}(t).
+\end{equation}
+The notation $(t)$ on a polynomial means $p_l\mapsto t^l p_l$.
+Indeed the $b_{i,j}$ term is separated and each earlier $b_{i,l}$
+has the common coefficient $K_{j-l}$. Thus $[t^h]J_i=\gamma_i=[B_i]_h$.
+All original cross differences have order at least $k$, including
+the new mark. By injectivity before changing coordinates the product
+difference vanishes below $mk$. At order $mk$ write $T$ for the
+resulting layer. It has only total mark degrees $N,m$, and
+\begin{equation}\label{eq:deltas}
+ T(-1,Z,W)=\sum_{q=0}^m\delta_q(1+Z)^{m-q}W^q,\quad
+ \frac{\delta_q}{\delta_0}=
+ e_q\left(\frac{\gamma_i-\gamma'_l}{\theta_i-\theta'_l}:1\le l\le m\right),
+ \qquad \delta_0\ne0 .
+\end{equation}
+This follows by evaluation in any row at its genuine root. In original
+coordinates with just $x,z=z_k,z_{r_0}$ and $W$, the first layer
+is obtained by $X=B+z,Z=z$, where $B=x+z_{r_0}$ for $r_0>0$ and
+$B=x$ otherwise. Indeed $\lambda>0$ and all coordinate corrections
+other than the constant triangular ones have positive order.
+The $Z_h$ for $h<k$ multiply common coefficients of positive
+order, while the $Z_h$ for $k<h<j$ have zero constant term on this
+restriction. Here $I_{r_0}=1$ by Lemma~\ref{lem:earlier}.
+
+Take $q=1,2$ with $2q<m$, and $p=m-q$. The evaluated value and the
+two allowed degrees give in original coordinates
+\[
+ [W^q]T=(-1)^p\delta_q B^p+(1+B+z)R_q(B,z),
+\]
+where $R_q$ is homogeneous of degree $p-1$. This follows by division
+by the linear form and comparison of lowest and highest degrees.
+In total degree $m$ the term $B^{p-l}z^lW^q$ using only $x$ from
+$B$ exceeds weight $ma$ by $(p-q-l)k-q\rho$.
+This is positive for $0\le l<p-q$. With these coefficients zero,
+successive comparison makes $[B^qz^{p-q-1}]R_q$ equal to
+$\pm\delta_q$. But taking only $z_{r_0}$ from $B$ (or $x$ if
+$r_0=0$), the same term in degree $N$ exceeds $Na$ by just
+$k-q\rho-qr_0\le k-1-r_0=s$. Hence $\delta_q=0$.
+For $m\ge5$ both vanish, giving zero sum of squares of the ratios
+in \eqref{eq:deltas} in every row, impossible since $\gamma$ varies.
+
+Now $m=3,4$ and $\delta_1=0$. Take the top mark degree in
+\eqref{eq:pairJ}, set $X=1$ and take the formal logarithm in $Z,W$.
+The coefficients give
+\begin{equation}\label{eq:mixedpair}
+ \langle\theta^d J(t)^l\rangle=0
+       \pmod{t^{mk-dk-l\lambda}}\qquad(d+l\ge1)
+\end{equation}
+for positive precisions. In particular all plane moments through
+degree $m-1$ agree. If $\gamma$ were affine in $\theta$, the first
+ratio sum would force its slope to be zero. Thus
+Lemma~\ref{lem:plane} applies with $\mathcal V=\operatorname{span}
+\{1,\theta,\gamma\}$. We claim $[t^v]J\in\mathcal V$ for
+$h\le v<k+h$. The initial case is $\gamma$.
+For $d+l\le m-2$ take $l+1$ in place of $l$ in \eqref{eq:mixedpair}
+and extract $t^{lh+v}$. The total cost is
+$(d+l+1)k+v-h<mk$. Other than
+$(l+1)\langle\theta^d\gamma^l[t^v]J\rangle$,
+the terms are moments of degree at most $d+l+1$ in earlier affine
+columns. They vanish, proving the claim by the plane lemma.
+
+We also need the endpoint $v=k+h$. Put $d_0=j-b\le k/N$.
+Below $d_0$ the layers of $B_i$ belong to $\mathcal V$. Divide
+\eqref{eq:correctpath} by the common unit $C_b$ layer by layer.
+This gives every layer of $P_{W_i}$ in $\mathcal V$ since its weight
+is below $d_0$. Reattaching the successive segments as in
+Lemma~\ref{lem:path} gives every layer of $Q_{V_{i,j}}$ in that space.
+As $k+h<j$, \eqref{eq:pairJ} gives the endpoint as well.
+
+In $[W^2]T$ the degree-$N$ part vanishes because even taking
+$x$ throughout the other factors would give excess $mk-2(j+\lambda)<0$ over $Na$.
+The constant change of coordinates does not mix $W$ into earlier
+marks. In degree $m$ take $XZ^{m-3}W^2$. The two $J$-layers must sum
+to $k+2h$, hence each is at most $k+h$. All are in $\mathcal V$.
+The chosen $m-1$ nonconstant entries use distinct indices.
+Inclusion--exclusion on equalities of indices expresses the sum
+as products of sums of at most $m-1$ affine factors per block.
+All agree by the plane moments. Thus the coefficient is zero.
+At $X=-1$ this gives $(m-2)\delta_2=0$ by \eqref{eq:deltas}.
+The first two elementary functions again force every ratio to vanish.
+\end{proof}
+\subsection{Three branches and a missing position}
+
+Suppose $m=3$, $I_k=0$ and the labels fail to match in case
+$\gamma$. Keep $j,b,h_0,r_0$ as in \eqref{eq:segfirst} and
+Lemma~\ref{lem:earlier}. Here $b\ge r_0$ and $k<j\le3k/2$.
+Write $\delta=\Delta\prod\theta_i=\langle\theta^3\rangle/3\ne0$,
+and in the original variables put
+$Y_i(t)=1/Q_i(t)$, with \emph{every} variable scaled.
+For an identity through degree $P$ we include the endpoint $P$.
+The logarithm of the large product agrees through $2a+s$, hence
+\[
+ \langle E_l Y\rangle=0\quad\text{through }a+s+l .
+\]
+Here and in differentiated comparisons $E_l$ is differentiated
+before scaling. Since $E_{r_0}$ is a common unit and
+$E_k=C(t)+t^k\theta$, we get
+\begin{equation}\label{eq:pairorth}
+ \langle Y\rangle=0\ \text{through }a+k-1,\qquad
+ \langle\theta Y\rangle=0\ \text{through }a-1.
+\end{equation}
+
+\begin{lemma}[The orthogonal column]\label{lem:orth}
+Under these assumptions,
+\begin{align}
+ &\langle b_v\rangle=0\ (v<3k),\quad
+ \langle b_{3k}\rangle=\delta,\qquad
+ \langle\theta b_v\rangle=0\ (v<2k),\quad
+ \langle\theta b_{2k}\rangle=3\delta,\notag\\
+ &\sum_{v=k+1}^{2k-1}\langle b_v b_{3k-v}\rangle=-2\delta .
+ \label{eq:orthsum}
+\end{align}
+Put $\mathcal L_0=\operatorname{span}\{1,\theta\}$.
+Let a column $R(t)=\sum_{v\ge h}R_vt^v$ satisfy
+$\langle R_v\rangle=0$ for all $v$. Put $\gamma=R_h$.
+If $\langle\theta\gamma\rangle=\langle\gamma^2\rangle=0$,
+$R_v\in\operatorname{span}\{1,\theta,\gamma\}$ for $h\le v<h+k$,
+and $\langle RY\rangle=0$ through $2k+h-1$, then
+$\gamma\in\mathcal L_0$.
+\end{lemma}
+\begin{proof}
+With only $x$ free the first layer at $3k<a$ is the $x^2$ row.
+At a genuine root its value is the constant difference of the
+monic label products evaluated at a label root, namely $\delta$.
+This gives the first two assertions. Expand $Y$ about the common
+prefix below $k$ in \eqref{eq:pairorth}. Before $2k$ only linear
+differences contribute and at $2k$ the only quadratic correction is
+$\langle\theta^3\rangle$. This proves the next two. The $x$ row
+gives matching second elementary functions of the omitted polynomials
+through $3k$. Hence $[t^{3k}]\langle P(t)^2\rangle=6\delta$
+by the first two assertions. Indices $0,3k$ contribute $2\delta$,
+indices $k,2k$ contribute $6\delta$, and indices between $1$ and
+$k-1$ and their complements contribute zero. This gives \eqref{eq:orthsum}.
+
+If $\gamma$ were independent of $\mathcal L_0$, the three-dimensional
+space $\mathcal V=\operatorname{span}\{1,\theta,\gamma\}$ would be
+its own orthogonal complement for the nondegenerate signed pairing
+$\langle UV\rangle$ on six entries. Induct on $l<2k$ to show
+$Y_l=[t^l]Y\in\mathcal V$. Before $k$ this is common.
+In $[t^{h+l}]\langle RY\rangle$, terms with $h<v<h+k$ vanish by
+induction and orthogonality, and those with $v\ge h+k$ multiply
+a common coefficient of $Y$ and vanish by their signed sums.
+Thus $\langle\gamma Y_l\rangle=0$, and \eqref{eq:pairorth} supplies
+the other two equations. Inverting back below $2k$ uses at most
+one varying layer per term. Hence every $b_l$ for $l<2k$ lies
+in $\mathcal V$, contradicting the last sum of \eqref{eq:orthsum}.
+\end{proof}
+
+\begin{prop}[Pairing at a missing position]\label{prop:pairmissing}
+In case $\gamma$ the labels also match when $I_k=0$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:earlier} only the three-branch assumptions above
+need to be contradicted. Put $h=\min(k,h_0)$, $\lambda=k-h$.
+Subtract the common part below $h$ from $E_j(t)$ to obtain $R(t)$,
+and put $\gamma=[t^h]R$. Earlier terms of \eqref{eq:markpath} vary
+only from $k$ on, so for $h_0<k$ this column varies by
+\eqref{eq:segfirst}. Retain $x,z=z_k,z_{r_0}$ (only one $x$ when
+$r_0=0$), and $z_j=t^\lambda W$.
+Absorb the common slopes in a variable $X$. Then
+\[
+ Q_i=X+A_i(t)+t^k z\theta_i+t^\lambda W R_i(t).
+\]
+Here $A_i$ has the specified marks zero and $[t^k]A_i=\theta_i$.
+At cost zero $X=B$ for $\lambda>0$ and $X=B+W$ for $\lambda=0$,
+where $B=x+z_{r_0}$ for $r_0>0$ and $B=x$ for $r_0=0$.
+Before translation all cross orders are at least $k$, and injectivity
+gives vanishing below $3k$. Taking the degree-three row at $X=1$
+and its logarithm gives
+\begin{equation}\label{eq:orthR}
+ \langle R_v\rangle=0\ \text{for all }v,\quad
+ \langle\theta R_v\rangle=0\ (v<k+h),\quad
+ [t^l]\langle R^2\rangle=0\ (l<k+2h).
+\end{equation}
+Indeed $3k-\lambda-1\ge j\ge\deg_t E_j$ for the first
+precision, and the other two come from $zW,W^2$.
+Also $\langle RY\rangle=0$ through $a+k-1$ by
+\eqref{eq:pairorth} and the $E_jY$ comparison.
+If $\gamma\notin\mathcal L_0$, its span with $1,\theta$ is
+self-orthogonal of dimension three. At $l=h+v$ for
+$h<v<h+k$ in the square identity, all terms other than
+$2\langle\gamma R_v\rangle$ use earlier columns, so induction places
+$R_v$ in that span. Lemma~\ref{lem:orth} gives a contradiction.
+Thus $\gamma=A+D_1\theta$. For $T=[t^{3k}]F$ the genuine-root product
+in these coordinates gives
+\begin{equation}\label{eq:3pairS}
+ S=T(-1,z,W)=\delta(1+z+D_1 W)^3,\qquad
+ \delta_1=3D_1\delta,\quad\delta_2=3D_1^2\delta .
+\end{equation}
+
+If $h_0<k$, then $D_1\ne0$. If $j>k+h$, the coefficient of $BW$
+in degree two vanishes, since using $z_{r_0}$ its weight exceeds
+$2a$ by $3k-j-\lambda-r_0\le s$. In degree three the term $X^2W$
+would need $R_{2k+h}$ beyond degree $j$. Hence $[W]S(0,W)=0$.
+If $j\le k+h$, the $zW$ coefficient in degree two is forbidden by
+$k+h-j\le s$, using $h\le j-r_0-1$.
+The degree-three coefficient of $XzW$ is
+$-\langle\theta R_{k+h}\rangle$. It vanishes when $j<k+h$ by degree.
+At equality \eqref{eq:deriv} gives
+\[
+ [E_j]_j=b_j+R_j^{\rm comp}([E_j]_{<j}),
+\]
+where $R_j^{\rm comp}$ denotes the completion operator $R_j$, distinct
+from the column coefficient. The first term is orthogonal to $\theta$
+by \eqref{eq:orthsum}, and each completed layer by \eqref{eq:orthR}.
+Thus $[zW]S=0$. In either range \eqref{eq:3pairS} is contradicted.
+
+It remains that $h_0\ge k$, so $h=k$, $\lambda=0$, $X=B+W$ at
+cost zero. The inequality $k\le j-r_0-1$ gives $2k-j\le s$ and
+$3k-2j\le s$. Consequently the degree-two terms $zW,W^2$ vanish
+in original coordinates. The part of degree three involving $X$
+in the translated coordinates is at most $c_* XW^2$, with
+\[
+ c_*=0\quad(2j<3k),\qquad
+ c_*=-\langle R_j^2\rangle/2\quad(2j=3k).
+\]
+Indeed $X^2$ terms cannot reach $3k$, and $Xz^2,XzW$ have orders
+bounded above by $2k,k+j$. In $XW^2$ at equality both factors
+supply degree $j$, and $\langle R_j\rangle=0$.
+By \eqref{eq:3pairS} the degree-two part is
+\[
+ \delta(X^2-3Xz+3z^2)+\delta_1(-X+2z)W+(\delta_2+c_*)W^2 .
+\]
+Substitution $X=B+W$ gives $-3\delta+2\delta_1=0$ and
+$\delta-\delta_1+\delta_2+c_*=0$. Hence $D_1=1/2$,
+$c_*=-\delta/4$ and $2j=3k$.
+
+At this boundary we show $R_v,b_v\in\mathcal L_0$ for $v<j$.
+If $R_l$ is the first exception, $k<l<j$, remove the earlier layers.
+By \eqref{eq:orthR} all layers through $j$ are orthogonal to
+$1,\theta$. Removing those earlier affine terms preserves the signed
+square sum below $3k$ and the pairing with $Y$ through $a+k-1$,
+using \eqref{eq:pairorth} and the fact that the removed $\theta$
+terms start at $k$. The square comparison through $l+j<3k$
+puts every remaining layer in $\operatorname{span}\{1,\theta,R_l\}$
+by the same inductive identity
+$2\langle R_l R_v\rangle=-\sum_{l<i<v}\langle R_iR_{l+v-i}\rangle$.
+Lemma~\ref{lem:orth} applies since $2k+l-1\le a+k-1$.
+For a first exception $b_v$, $k<v<j$, use \eqref{eq:triangular}
+through $j-1$. In the cubic row $XZ_v^2$ the order $2v<3k$
+gives matching second elementary functions, hence
+$\langle b_v^2\rangle=0$ by the matching sums. The convolution gives
+$E_v=C_0(t)+t^k C_1(t)\theta+t^v b_v$, with common regular $C_0,C_1$.
+Thus $\langle b_vY\rangle=0$ through $a+k-1-v\ge2k-1$.
+Apply Lemma~\ref{lem:orth} to the constant series $b_v$ at $h=0$,
+using \eqref{eq:orthsum}. This proves both assertions.
+
+Completion now gives $R_j-b_j\in\mathcal L_0$ and $b_j$ is orthogonal
+to that space, so $\langle R_j^2\rangle=\langle b_j^2\rangle$.
+All terms in the last sum of \eqref{eq:orthsum} except $v=j$ pair
+an affine column below $j$ with an orthogonal column below $2k$.
+Thus $\langle b_j^2\rangle=-2\delta$ and $c_*=\delta$,
+contradicting $c_*=-\delta/4$.
+\end{proof}
+\subsection{An independent repeated-label lemma}
+
+\begin{lemma}[Repeated matched labels]\label{lem:repeated}
+Let $m\ge3$, $2k<a$, and assume $H=H'$, a common prefix $[P_i]_{<k}$,
+and $E_{i,k}(t)=C(t)+t^k\theta_i$ with $C$ common and
+$\theta_i=[P_i]_k$. If the labels match and have $g$ distinct values
+with $2\le g\le m-1$, the candidates are isomorphic.
+There is no assumption on the coefficient of $p_k$ in the labels.
+\end{lemma}
+\begin{proof}
+Set $M=a+s$, $P=M-(g-1)k$, $Y_i=1/Q_i(t)$, and
+$B(t)=\sum_{h<k}t^h b_h$ for the common prefix.
+Suppose the candidates are distinct, so $mk\le a-1$.
+For $1\le l\le m-2$, use $l-q$ derivatives in $p_a$ and $q$
+in $p_{a-k}$ on $\log G-\log H$, before assigning original weights.
+Every factor is affine in these two marks, so after division by
+$(-1)^{l-1}(l-1)!$ we have
+\[
+ \left\langle E_k(t)^qY(t)^l\right\rangle=0
+  \quad\text{through }(N-l)a+s+qk\ge M,\qquad 0\le q\le l .
+\]
+The total logarithm $\langle\log Y\rangle$ also vanishes through $M$.
+For a label $b$ the indicator polynomial on the scaled slopes is
+\[
+ \prod_{\substack{c\text{ a label}\\c\ne b}}
+       \frac{X-C(t)-t^k c}{t^k(b-c)} .
+\]
+Its degree is $g-1$, its numerator regular, and the lost precision
+is at most $(g-1)k$. Thus for each group we have the powers
+$l=g-1,\ldots,m-2$ through $P$. A group of size $r_0\le m-g$
+is determined symmetrically through $P$ by Lemma~\ref{lem:powers}.
+If a group has size $m-g+1$, all other groups are singletons.
+Subtract their logarithms from the total, supplying the extra row for
+the large group. This argument also applies when $m=3,g=2$.
+
+Put $Z_i=B(t)/Q_i(t)-1=O(t^k)$. In each group of size $r_0$ its
+first $r_0$ power sums agree through $P$. For $j\ge m$ Newton's
+identities express the $j$th sum as a polynomial in these sums
+homogeneous of weight $j$ when sum $l$ has weight $l$. In each
+term of a difference one factor of weight $l\le r_0$ contributes
+order at least $P+1$, and all remaining factors contribute at least
+$(j-l)k$. Thus the difference has order at least
+\[
+ P+1+(j-r_0)k\ \ge\ a+s+1 .
+\]
+Summing groups recovers all these higher sums through $M$.
+The ungrouped rows with $q=0$ recover the sums for $1\le j\le m-2$
+by binomial expansion. The total logarithm of $1+Z_i$ then recovers
+the sole missing $j=m-1$ sum, since its coefficient is
+$(-1)^m/(m-1)\ne0$. Now $Q_i=B/(1+Z_i)$ recovers $\sum_iP_i$
+through $a-1$, contradicting Lemma~\ref{lem:terminal}.
+\end{proof}
+
+\begin{theorem}[First-divergence pairing]\label{thm:pair}
+In case $\gamma$ we have $H=H'$ and the labels match, each exactly
+once. After indexing by them, every off-diagonal original cross
+order is $k$ and every diagonal order is
+$q=e-Nk>k$.
+\end{theorem}
+\begin{proof}
+The equality of smaller products was proved following
+Lemma~\ref{lem:convolution}. Propositions~\ref{prop:pairpresent}
+and \ref{prop:pairmissing} give matching. A single label would
+give $\I(k)$, and Lemma~\ref{lem:repeated} rules out every other
+repetition. The orders follow by summing a row in
+Lemma~\ref{lem:terminal}.
+\end{proof}

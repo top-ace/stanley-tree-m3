@@ -1,0 +1,1233 @@
+\section[Preliminaries and global reductions]{Preliminaries, notation, and global reductions}\label{sec:pre}
+All trees are finite, nonempty and unlabelled. Isomorphisms of rooted
+trees preserve the root. In a rooted tree a descendant subtree consists
+of a vertex and all its descendants. It is proper if the vertex is
+different from the root. A child denotes the entire subtree at a child
+of the root. Products over children include multiplicities.
+
+\begin{table}[ht]
+\centering\small
+\caption{Notation. The two lists in a comparison have the same length $m$.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.246\linewidth}p{.71\linewidth}@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+$T,T',n$ & Candidate trees and their common order. A prime denotes
+the second list, and $\Delta$ denotes the first value minus the second.\\
+$\langle A\rangle$, $\nabla A_i$, $\bar A_i$ &
+Signed sum $\sum_i A_i-\sum_i A'_i$. On paired lists,
+$\nabla A_i=A_i-A'_i$ and $\bar A_i=(A_i+A'_i)/2$.
+The signs $+,-$ distinguish the two lists.\\
+$a,m,N,c$ & Largest smaller side, its multiplicity, $N=m-1$, and the
+largest strictly smaller value (zero if absent).\\
+$X_i,X'_i$, $s,D$ & Branches of order $a$ at the centroid,
+$s=n-ma-1$, and $D=Na+s$.\\
+$\pp,\wt,[F]_j,\nu F$ & Variables $p_j$ of weight $j$, original
+weight, weight-$j$ part, and least original weight. Write $F\eqwt{b}L$
+for $\nu(F-L)\ge b$.\\
+$[M]F,\dd_{p_j}$ & Ordinary coefficient of the monomial $M$ and
+formal derivative. Variables left free in coefficient extraction
+are specified in the text.\\
+$P_X,U_X,Q_X,R_b$ & Root omitted, all components recorded, attachment
+factor $P_X+U_X$, and completion to order $b$. Subscripts $i$ abbreviate $X_i$.\\
+$H,G$ & Product of attachment factors of the smaller centroid branches,
+and $G=H\prod_i Q_i$. The letter $H$ denotes only this product.\\
+$F,e$ & Difference of centroid products, cancelling $H$ only if
+$H=H'$. To obtain $e$, give $x=p_a$ cost zero and every other
+variable its original weight, then take the least cost in $F$.\\
+$S_X,C_X$ & Connected vertex sets containing the root, and all nonempty
+connected vertex sets, marked by size and boundary.\\
+$t,\xi,\vord$ & Weight parameter, geometric parameter in
+$p_j=\xi t^j$, and least $t$-exponent. All orders of zero are $+\infty$.\\
+$F(t)$, $\{F\}_j$ & In the original variables $p_l$ is replaced by
+$p_l t^l$. A geometric substitution is indicated explicitly.
+Write $\{F\}_j=t^j[t^j]F$ for a layer with its power restored.\\
+$n_{i,j},I_j,E_{i,j}$ & Number of proper descendants of order $j$,
+common presence indicator for order $a-j$ when $2j<a$,
+and $\dd_{p_{a-j}}Q_i$.\\
+$Y_{i,b},V_{i,b},C_b$ & Descendant of order $a-b$, remaining rooted
+tree, and product of the off-path factors at its strict ancestors
+(with a row index if needed).\\
+$W,\theta_i,\rho_{ij}$ & A rooted segment between consecutive cuts,
+$[P_i]_k$ at a proposed first failure, and a pairwise order of
+difference, with the compared polynomials specified locally.\\
+$h_i,u_i$ & First differing weights of segment polynomials in original
+variables and after geometric specialization, respectively.
+Always $h_i\le u_i$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cut polynomials and the weight interval}
+
+For any tree $X$ and $A\subseteq E(X)$ let $\pi_X(A)$ be the set of
+components of $(V(X),A)$. Put
+\[
+ U_X=\sum_{A\subseteq E(X)}\prod_{B\in\pi_X(A)}p_{|B|}.
+\]
+If $X$ is rooted, omit the factor for the component containing the root
+to form $P_X$. For $\deg_{\wt}F<b$ define
+$R_b F=\sum_{j=0}^{b-1}p_{b-j}[F]_j$.
+Negative weight parts are always zero. Thus
+\begin{subequations}
+\begin{equation}\label{eq:attach}
+ U_X=R_{|X|}P_X,\qquad Q_X=P_X+U_X,\qquad
+ P_X=\prod_{Y\text{ child of }X}Q_Y .
+\end{equation}
+The two summands of $Q_Y$ distinguish retaining and cutting the edge
+to the parent. We work in $\Q[\pp]$ or its completion by weight.
+All factorizations use finitely many variables. By a common column
+we mean equality on both entire lists. A paired column requires
+equality only between the two entries with the same row index.
+Symbols for intermediate polynomials and indices are local to
+their comparisons. The mean convention applies to paired entries
+only.
+
+\begin{lemma}[Cut data and rooted reconstruction]\label{lem:rooted}
+Equality of ordinary chromatic symmetric functions of trees is equivalent
+to equality of their $U$-polynomials. The polynomial $P_X$ determines
+the rooted tree $X$, and a product of $Q$'s determines its multiset of
+rooted factors.
+\end{lemma}
+\begin{proof}
+Apply inclusion--exclusion to the events that the two ends of an edge
+have equal colour. A set $A$ of such constraints contributes the
+power-sum product for $\pi_X(A)$ with sign $(-1)^{|A|}$.
+Since $|A|=|X|-|\pi_X(A)|$, the sign is fixed by the partition.
+The power sums indexed by partitions are a basis over $\Q$ (expansion
+in monomial symmetric functions is triangular under merging parts,
+with nonzero diagonal). The degree recovers $|X|$.
+
+For a rooted tree of order $b$, $Q_X=p_b+$ a polynomial in lower
+variables. This monic linear polynomial is irreducible, and its part
+of weight less than $b$ is $P_X$. Factorization in \eqref{eq:attach}
+therefore recovers the children by induction, starting with the empty
+product at a leaf. Normalization is fixed by constant term one.
+\end{proof}
+
+\begin{lemma}[Centroid interval]\label{lem:window}
+If $m\ge3$ there is a unique centroid $o$. The $m$ maximizing edges
+are incident with $o$ and lead to its $m$ branches of order $a$.
+The parameters in Table~\ref{tab:notation} and $[G]_{\le D}$ are
+determined by $U_T$. In a comparison of distinct candidates with
+equal $U$,
+\[
+ F=\begin{cases}
+ \Delta\prod_i Q_i,&H=H',\\
+ \Delta G,&H\ne H'
+ \end{cases}
+ \quad\text{is nonzero, with}\quad
+ D<\wt\le ma+s_0,\qquad
+ s_0=\begin{cases}0,&H=H',\\s,&H\ne H'.\end{cases}
+\]
+Here and below an interval for a polynomial applies to each monomial.
+\end{lemma}
+\begin{proof}
+The terms with two factors count single deletions. Walking towards a
+component of order greater than $n/2$ strictly decreases the size of
+the possible next such component, and ends at a centroid. Two centroids
+would give a bisecting edge on the path between them. A bisecting edge
+is unique since any other edge lies inside one half and cuts off a
+strictly smaller part. This would give $m=1$. Away from the unique
+centroid, the smaller side is the descendant subtree and its order
+strictly decreases down each path. This proves the first assertions.
+
+Every component larger than $a$ contains $o$. Marking such a component
+in $U_T$ and removing its variable gives $[G]_w$ at $w=n-|B|\le D$.
+Since $G=P_{(T,o)}$, equality of the full polynomials would give
+isomorphism by Lemma~\ref{lem:rooted}. If the smaller factors agree,
+division by a unit preserves the lowest weight, and the product left
+has weight at most $ma$.
+\end{proof}
+
+\subsection{Connected sets and geometric specialization}
+
+For a connected set $A$ write $\partial_X A$ for the edges with exactly
+one end in $A$. Let $C_X(y,z)$ be the sum of $y^{|A|}z^{|\partial_X A|}$
+over nonempty connected sets, and $S_X$ the sum over those containing
+the root. Then
+\begin{align}
+ S_X &= y\prod_{Y\text{ child of }X}(z+S_Y),&
+ C_X &=\left.\sum_{j\ge1}y^j\dd_{p_j}U_X\right|_{p_l=z(1-z)^{l-1}} .
+ \label{eq:sets}
+\end{align}
+Indeed, for a fixed marked component all boundary edges must be
+deleted, and every other edge outside it contributes total weight
+$z+(1-z)=1$. In each outside component the power of $1-z$ counts
+retained edges, and one factor $z$ accounts for its edge towards
+the marked component. For a prescribed root component $A$, multiplication by $y^{|X|}$
+and substitution $p_l=z(1-z)^{l-1}/y^l$ in $P_X$ leave
+$y^{|A|}$ times the outside contribution $z^{|\partial_X A|}$.
+Summing over $A$ and then adding the completed part gives
+\begin{equation}\label{eq:geo}
+ S_X=y^{|X|}P_X(\xi t^j),\qquad z+S_X=y^{|X|}Q_X(\xi t^j),
+ \qquad \xi=\frac z{1-z},\quad t=\frac{1-z}{y}.
+\end{equation}
+In the second identity use $U_X(\xi t^j)=\xi(1+\xi)^{|X|-1}t^{|X|}$.
+The parameters are algebraically independent since
+$z=\xi/(1+\xi)$ and $y=1/(t(1+\xi))$.
+
+\begin{lemma}[Connected-set test]\label{lem:connected}
+The polynomial $S_X$ determines $X$ as a rooted tree. If $H=H'$ and
+$\Delta\sum_i P_i=0$, the two candidates are isomorphic.
+In general write
+\[
+ h_*=\prod_{Y\text{ smaller}}(z+S_Y),\qquad
+ K=\Delta\left(h_*\prod_i(z+S_{X_i})\right).
+\]
+For distinct candidates $K\ne0$ and $\deg_y K<c$. If all smaller
+branches have order at most $r$ and $[P_i]_j$ and $E_{i,j}$ are common
+for $0\le j<a-r$, then $\deg_y K<r$.
+\end{lemma}
+\begin{proof}
+The polynomial $z+S_X$ is monic in $y$, reduces to $y^{|X|}$ modulo
+$z$ and has constant term $z$. Eisenstein's criterion gives
+irreducibility. Factor the first identity of \eqref{eq:sets} recursively.
+This proves reconstruction and nonvanishing. A branch $Y$ contributes
+$C_Y+(z-1)S_Y$ to connected sets avoiding $o$. If $\sum P_i$ is
+known, completion and \eqref{eq:sets}--\eqref{eq:geo} give both sums
+$\sum C_{X_i},\sum S_{X_i}$. The smaller branches are known from $H$.
+Subtracting these contributions from $C_T$ gives $S_{(T,o)}$.
+
+Every child of a largest branch has order at most $c$. In weight $a$ of
+$\log G=\log H+\sum_i(\log P_i+\log(1+U_{X_i}/P_i))$ the only terms
+involving indices greater than $c$ come from $\sum U_{X_i}$. Thus
+$\deg_y\Delta\sum C_{X_i}\le c$ by \eqref{eq:sets}. Within a branch,
+sets avoiding its root have order at most $c$, so the same bound holds
+for $\Delta\sum S_{X_i}$. Subtract the contributions avoiding $o$ to get
+$\deg_y(yK)\le c$. Under the last hypotheses the coefficients at
+$y^v$, $v>r$, of $S_{X_i}$ are common by \eqref{eq:geo}, and those of
+$C_{X_i}$ by \eqref{eq:sets} since $\dd_{p_v}U_{X_i}=[E_{i,a-v}]_{a-v}$.
+This gives the stronger bound.
+\end{proof}
+
+\subsection{Power sums and genuine roots}
+
+\begin{lemma}[Shifted powers]\label{lem:powers}
+For $l$ series $Y_i=1+O(t)$ over a field of characteristic zero,
+$l$ distinct positive exponents $b$ and the sums $\sum_iY_i^b$
+through degree $L$ determine every symmetric polynomial in the $Y_i$
+through that degree. One row can be replaced by $\sum_i\log Y_i$.
+If $Y_i-1=O(t^d)$ and $ld>L$, then $l-1$ rows suffice.
+\end{lemma}
+\begin{proof}
+Put $T_j=\sum_i(Y_i-1)^j$. For $j>l$ Newton's identities express $T_j$
+as a polynomial in $T_1,\ldots,T_l$ with no linear or constant term,
+by homogeneity for weights $1,\ldots,l$. Divide each power row after
+subtracting $l$ by $b$. Its linear part has coefficients
+$\binom bj/b$ for $1\le j\le l$, polynomials of degrees $j-1$ with
+nonzero leading coefficients. Their values at $b=0$ give the logarithm
+row. The evaluation matrix is invertible. At a first discrepancy the
+nonlinear terms have zero difference since every $T_j$ has positive
+order. This proves uniqueness, also for inverse powers by expansion.
+If $ld>L$, drop all $T_j$ for $j\ge l$.
+\end{proof}
+
+\begin{lemma}[Evaluation in a weight interval]\label{lem:inject}
+Keep $x=p_a$ free and, optionally, other variables $z_j=p_{a-j}$
+free. Assign positive integral costs to the remaining variables by
+multiplying them by powers of $t$. Suppose a nonzero polynomial is
+supported in an interval $(B,B+a]$ of original weights. Its first
+$t$-coefficient stays nonzero under
+$x=-1-\sum_j e_j z_j+O(t)$, for constants $e_j$.
+The assertion remains true after a substitution preserving original
+weight if the polynomial is still nonzero and the remaining variables
+are independent.
+\end{lemma}
+\begin{proof}
+For fixed powers of all variables except $x$ there is at most one
+possible exponent of $x$. In the first coefficient choose the least
+total degree in the free $z_j$. Only $-1$ contributes at that degree
+and no two terms cancel. In fact this is an injective linear map on each layer.
+It works with $-1$ replaced by any nonzero constant and with any
+polynomial in the other free variables of positive minimum degree
+added to it. We also use the following specialization of the rule.
+When the nonfree variables have their original costs, identifying
+$p_l$ with $\xi t^l$ can cancel a layer, but after collecting like
+terms the $t$-degree and the marked exponents still determine the
+unique admissible power of $x$. The first surviving layer therefore
+remains nonzero upon evaluation.
+\end{proof}
+
+Throughout, a \emph{genuine root} of a factor $Q_i=x+A_i$ means the
+exact substitution $x=-A_i$. Its usefulness is that one whole product
+then vanishes. In a comparison with signs fixed as in the table, a
+row gives the negative of the opposite product, a column the positive
+of the first product.
+
+\begin{lemma}[First weight and termination]\label{lem:terminal}
+For distinct candidates define $\rho_{ij}=\nu(P_i-P'_j)$.
+Every entry is finite. Each row and each column has the same sum $e$,
+where
+\[
+\begin{array}{ll}
+ H=H':& e=\nu\Delta\sum_iP_i\le a-1,\\
+ H\ne H':& e=\nu\Delta H\le\min(s-1,a-1).
+\end{array}
+\]
+If $[P_i]_j$ is common through $d_*=\floor{(a-1)/m}$, the candidates
+are isomorphic.
+\end{lemma}
+\begin{proof}
+With only $x$ free use original weights for the costs. In the equal
+case $\Delta\sum P_i\ne0$ by Lemma~\ref{lem:connected}.
+The coefficient of $x^N$ in $F$ agrees below weight $a$ with that
+difference. All lower $x$-degrees start above $a+s$.
+In the unequal case the coefficient of $x^m$ is $\Delta H$ and all
+others start above $s$. If $\nu\Delta H\ge a$, then $s\ge a$.
+The $x^N$ coefficient of $\Delta G$ vanishes through weight $s$ and
+gives $\Delta\sum P_i=0$ below $a$, hence $\Delta\sum Q_i=0$ by
+completion. Division by the common sum $\sum(Q_i-x)$ with constant
+term $m$ then gives $\Delta H=0$. Further, if $H,H'$ agree below $s$,
+the specialization $p_j=\xi t^j$ at $t=1$ gives $(1+\xi)^s$ on
+both sides. This supplies the last coefficient and \eqref{eq:geo}
+and irreducibility recover the smaller forest.
+
+At a genuine root Lemma~\ref{lem:inject} preserves this first weight.
+The opposite multiplier is a unit. Each cross difference agrees with
+$P'_j-P_i$ below $a$, so all orders and their sum are as stated.
+Finally a common prefix through $d_*$ would give
+$e\ge m(d_*+1)>a-1$.
+\end{proof}
+\subsection{The smaller branches}
+
+We now work under the standing assumption of two nonisomorphic
+candidates with the same $U$. If $H=H'$, then $h_*$ divides $K$, so
+$s<c$ by Lemma~\ref{lem:connected}. When $H\ne H'$ the following
+descent explains why the smaller factors may be left undetermined
+only in a very specific situation. A star is already determined, so
+we take $c\ge1$.
+
+Call the data at $r=a-d$ \emph{prepared} if all smaller branches have
+order at most $r$ and both $[P_i]_j,E_{i,j}$ are common for $0\le j<d$.
+Here $E_{i,0}=1$. The derivative identity
+\begin{equation}\label{eq:deriv}
+ E_{i,j}=[P_i]_j+(1+R_j)\dd_{p_{a-j}}P_i\qquad (j>0)
+\end{equation}
+follows by differentiating the completed component and the omitted
+polynomial separately. In particular the part below weight $j$ of
+$E_{i,j}$ is exactly $\dd_{p_{a-j}}P_i$.
+
+\begin{lemma}[Starting the descent]\label{lem:startH}
+If $H\ne H'$, the data are prepared at $c$, with $m(a-c)\le e$.
+More generally at any prepared $r$ one has $md\le e$ and $2d<a$.
+\end{lemma}
+\begin{proof}
+For $j<a-c$ no proper descendant of a largest branch has order $a-j$.
+Consequently $E_{i,j}=[P_i]_j$. Proceed by increasing $j$ starting
+at $1$, assuming the smaller indices common. By Lemma~\ref{lem:terminal}
+$mj\le e$, so $2j<a$. Keep $x$ and $z=p_{a-j}$ free, and give all
+other variables original cost. Then $Q_i=x+A_i+zt^j[P_i]_j$.
+Here $[P_i]_j$ is unscaled. The sum of these coefficients is common
+to both lists by the least-weight term of $\dd_z\log G$ at $x=z=0$
+(the weight needed in $\log G$ is $a$).
+Through $t^s$, terms of total $(x,z)$-degree less than $m$ in
+$\Delta G$ vanish. Of degree $m$, the constant and linear terms in
+$z$ are $\Delta H$ times the same coefficients of the product
+of the linear parts. At $x=-A_i-zt^j[P_i]_j$ the leading layer
+$t^e$ therefore has zero linear coefficient in $z$.
+On the opposite side, at $z=0$ the cross orders sum to $e$,
+by this same evaluation through $s$. For each order exactly $j$
+its leading factor acquires the multiplier $1+z$, and for each
+larger order the marked difference is zero. Thus none has order $j$.
+This proves the induction. The final assertion follows by summing
+the cross orders at any prepared level.
+\end{proof}
+
+\begin{lemma}[Completion recurrence]\label{lem:rec}
+Suppose $r=a-d$ is prepared and $2d<a$. Put
+$B=x+\sum_{1\le l<d}p_{a-l}E_l$ with the common coefficients.
+Write $\Delta G=\sum_{j=0}^m V_j B^j$ with $V_j$ in variables of
+index at most $r$, and $V_{m+1}=0$. Then
+$D-ja<\wt V_j\le ma+s-ja$ in the sense of support.
+For $1\le j\le m+1$, put $M=n-ja$. For $1\le l<d$ set
+$L_\alpha=[E_l]_\alpha$. One has
+\begin{align}
+ [V_{j-1}]_M&=-\sum_{b=1}^r p_b[V_j]_{M-b},\label{eq:comp0}\\
+ (1+(j-1)L_0)[V_{j-1}]_{M+l}
+ & =-(j-1)\sum_{\alpha=1}^l L_\alpha[V_{j-1}]_{M+l-\alpha}\notag\\
+ &\quad -j\sum_{\alpha=0}^l L_\alpha
+        \sum_{b=1}^r p_b[V_j]_{M+l-\alpha-b}.\label{eq:comp1}
+\end{align}
+In particular $\Delta H$ vanishes through weight $s-r$.
+\end{lemma}
+\begin{proof}
+Two components of orders greater than $r$ cannot fit in one branch.
+The representation follows by collecting the common linear part,
+and setting the intermediate marks to zero proves the support bound.
+In $R_n\Delta G=0$ take just $x^j$ in the high variables. Completion
+either supplies $x$ or a low variable, giving \eqref{eq:comp0}.
+For $x^{j-1}p_{a-l}$ completion supplies the exceptional mark once,
+or $x$ with $j-1$ choices for the exceptional factor, or a low variable
+with $j$ choices. Moving the term with $L_0$ gives \eqref{eq:comp1}.
+No derivative multiplicities enter the completion. Since $L_0\ge0$,
+take $j=m+1$ and proceed from $s-a+1$ through $s-r$.
+\end{proof}
+
+\begin{lemma}[A direct branch at a prepared level]\label{lem:direct}
+If $H\ne H'$, no branch of order $r$ can be attached directly to the
+centroid at a prepared $r$.
+\end{lemma}
+\begin{proof}
+Assume there are $b>0$ such branches, so $s\ge r$.
+The number of proper descendants of order $r$ within the largest
+branches is $-(\dd_x\dd_{p_r}\log G)(0)$ by linearity in the marks.
+As $a+r\le D$, subtracting it from the one-edge count shows $b$ is
+the same on both sides. We have $2d<a$ by Lemma~\ref{lem:startH}.
+
+\smallskip\noindent\emph{Two formal roots.}
+Make the geometric substitution $p_j=\xi t^j$ with the two changes
+\[
+ p_a=x+\xi(1-(1+\xi)^{a-1})t^a,\qquad p_r=\xi t^r+\xi^\lambda Z
+\]
+for an integer $\lambda\ge0$. Denote the resulting $\Delta G$ by
+$\mathcal T(x,Z)$. Then
+$Q_i=x+A_i+\xi^\lambda Z E_i$, where
+$A_i=P_i(\xi t^j)$, $E_i=E_{i,d}(\xi t^j)$ and $\deg_t E_i\le d$.
+For fixed $Z^q$ the $x^j$ coefficients have disjoint $t$-intervals
+\begin{equation}\label{eq:directwin}
+ D-ja-qr<w\le ma+s-ja-qr .
+\end{equation}
+The polynomial $\mathcal T(x,0)$ is nonzero since substituting
+$x=\xi(1+\xi)^{a-1}t^a$ recovers the geometric difference and $K\ne0$.
+Let $\kappa=\ord_\xi\mathcal T(x,0)$. Fix a row $i$ and put
+\[
+ l_\nu=\ord_\xi(A'_\nu-A_i),\quad f_\nu=[\xi^{l_\nu}](A'_\nu-A_i),
+ \quad w_\nu=\deg_t f_\nu,\quad W=\sum_\nu w_\nu .
+\]
+At $x=-A_i$ disjointness gives $\sum l_\nu=\kappa$.
+Each $f_\nu$ is divisible by $t^d(t-1)$ by preparedness and
+$P_i(\xi,\ldots,\xi)=(1+\xi)^{a-1}$. Thus $w_\nu\ge d+1$.
+
+Write $v=\ord_z K$ and $b_0=\ord_y[z^v]K<r$.
+For a rooted tree $Y$ of order $j$, $z+S_Y(y,z)=0$ has a unique
+solution $\zeta_Y=-y^j+O(y^{j+1})$ in $y\Q[[y]]$, since the terms
+involving $z$ in $S_Y$ are divisible by $y z$. For $j\ge r$ substitution
+in $K$ has order exactly $jv+b_0$. As $[x^m]\mathcal T(x,0)$ starts
+at $\xi^\kappa$ or later, $\Delta h_*$ has $z$-order at least $\kappa$
+by \eqref{eq:geo}. At a direct $r$-branch root, $h_*$ vanishes,
+$h_*'$ has order at least $r\kappa$, and each opposite large factor
+has order $r$. Hence $rv+b_0\ge r(\kappa+m)$, so $v\ge\kappa+m$.
+At the root of $X_i$, $h_*'$ has order $s$ and each opposite difference
+has order $al_\nu+a-w_\nu$. Indeed its first $z$-coefficient has
+least $y$-exponent $a-w_\nu$ strictly between $0$ and $a$.
+Consequently
+\[
+ av+b_0=s+a\kappa+ma-W,\qquad W\le s .
+\]
+By \eqref{eq:directwin} at $Z=0$ and disjointness,
+$[\xi^\kappa]\mathcal T(x,0)=\delta(t)x^m$,
+$(-1)^m\delta=-\prod f_\nu$. Moreover $\deg_t\delta=W>s-r$ by
+Lemma~\ref{lem:rec}.
+
+\smallskip\noindent\emph{The relative order of the mark.}
+Choose the least $\lambda\ge0$ making
+$\ord_\xi(\xi^\lambda(E'_\nu-E_i))\ge l_\nu$ for every $\nu$,
+and write $g_\nu=[\xi^{l_\nu}]\xi^\lambda(E'_\nu-E_i)$.
+At the genuine root $x=-A_i-\xi^\lambda ZE_i$ the order is $\kappa$.
+It is also $\kappa$ before substitution by taking the least $Z$-degree
+at any earlier layer and using \eqref{eq:directwin}.
+Put $L_{j,q}=[\xi^\kappa x^j Z^q]\mathcal T$.
+
+If $\lambda>0$, the lower bound in \eqref{eq:directwin} increases by
+$d$ at this layer for $j<m$. Indeed $B=x+O(\xi)$, so the substituted
+$V_j$ all start at least at $\xi^\kappa$ by triangularity, and their
+first possible coefficients are the $x^j$ rows. For fixed $Z^q$,
+$t^{w-qr}$ singles out the part originally of weight $w$ in $V_j$.
+In \eqref{eq:comp0}--\eqref{eq:comp1} each low variable costs at least
+one $\xi$, and the other terms involve earlier weights of the same row.
+This kills its first $d$ weights. Evaluation now gives
+\[
+ \sum_{j,q}(-1)^j L_{j,q}Z^q=-\prod_\nu(f_\nu+Zg_\nu).
+\]
+The degree in $t$ on the right is at most $W$. Thus $L_{j,q}=0$ for
+$j<m-q$. Write $\theta=L_{m,1}$ and $\beta=L_{m,2}$.
+For the product of the large factors and for the smaller product
+separately, the two lists agree below $\xi^\kappa$, by taking $x^m$
+and dividing by a unit. Expansion at that order gives
+\begin{align*}
+ L_{m-1,1}&=m\theta+[\xi^{\kappa-\lambda}]\Delta\sum_i E_i,\\
+ L_{m-1,2}&=m\beta,\qquad
+ L_{m-2,2}=\binom m2\beta+
+ [\xi^{\kappa-2\lambda}]\Delta\sum_{i<j}E_iE_j .
+\end{align*}
+The first right side has degree at most $\max(s-r,d)$, whereas the
+left uses degrees greater than $s-r+d$. Hence it vanishes and
+$\deg_t\theta\le d$. The linear term of the evaluated product is
+divisible by $t^{(m-1)d}(t-1)^{m-1}$, so it and $\theta$ vanish.
+Since $\deg_t\beta\le s-2r$ but the middle left side uses degrees
+greater than $s-2r+d$, $\beta=0$. The last left side uses degrees
+greater than $s-r+2d\ge2d$, and the right has degree at most $2d$.
+Thus the first two elementary symmetric functions of $g_\nu/f_\nu$
+vanish. Their sum of squares is zero in the formally real field
+$\Q(t)$, contradicting minimality of a positive $\lambda$.
+
+\smallskip\noindent\emph{The top degree.}
+We have $\lambda=0$ for every row, so $E_i(0,t)$ and $E'_\nu(0,t)$
+have a common value $\epsilon$. At the first layer,
+\[
+ \sum_{j,q}(-1-\epsilon Z)^j L_{j,q}Z^q
+   =-(1+Z)^b\prod_\nu(f_\nu+Zg_\nu).
+\]
+The linear term and disjointness give $L_{j,1}=0$ for $j\le m-2$.
+Here the smaller product at $\xi=0$ is $(1+Z)^b$, and the unmarked
+$x^{m-1}$ coefficient of the difference of the two large products
+at order $\kappa$ is $-m\delta$. Therefore
+\[
+ L_{m-1,1}=m\theta+m\epsilon\delta-mb\delta+
+                   [\xi^\kappa]\Delta\sum_i E_i .
+\]
+In the linear term of the preceding evaluation, compare $t^W$.
+As $\deg_t\theta\le s-r<W$, $d<W$ and $\deg_t g_\nu<w_\nu$,
+the two coefficients are $(-1)^m[t^W]\delta$ times $mb$ and $b$.
+This is impossible.
+\end{proof}
+\begin{lemma}[Passing a level without a direct branch]\label{lem:pass}
+Assume $H\ne H'$ and preparedness at $r=a-d$. If $r\le s$ or
+$m\ge4$, the data are prepared at $r-1$. For $m=3$, $r>s$, the same
+conclusion holds whenever every cross pair has
+$\vord(E'_{\nu,d}-E_{i,d})\ge\vord(A'_\nu-A_i)$ in the notation below.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:startH} and \ref{lem:direct}, $2d<a$ and neither
+smaller product uses $z=p_r$. Set the marks between $r$ and $a$ to
+zero, leave $x,z$ free and give the lower variables original cost.
+Write $Q_i=x+A_i(t)+zE_i(t)$, with $E_i=E_{i,d}$ scaled,
+$\deg_t E_i\le d$, and $A_i=B_0+D_i$ for the common prefix $B_0$
+of length $d$, $D_i=O(t^d)$. At $x=-A_i,z=0$ the comparison through
+$s$ gives $\sum_\nu \rho_\nu=e$ with
+$\rho_\nu=\vord(A'_\nu-A_i)\ge d$. We first recover the elementary
+symmetric functions of degrees one and two of the $E_i$.
+
+For $r\le s$ put $W_q=\Delta(H e_q(E))=[x^{m-q}z^q]\Delta G$.
+The original interval kills weights through $s-a+qd$ in $W_q$.
+We claim that $W_q$ vanishes below $md$ for $q=0,1,2$. For $q=0$
+this follows from $e\ge md$. Given the result for $q-1$, use
+\eqref{eq:comp0}--\eqref{eq:comp1} with $j=m-q+1$ and extract $z^q$.
+The degree of $V_j$ in $z$ is at most $q-1$, so only completion by
+$z$ can supply that power on the right in the low-variable sum.
+At $w=M+l-qr$ the recursion for $l>0$ reads
+\[
+ (1+(j-1)L_0)[W_q]_w=-(j-1)\sum_{\alpha=1}^l L_\alpha[W_q]_{w-\alpha}
+ -j\sum_{\alpha=0}^l L_\alpha[W_{q-1}]_{w-\alpha}.
+\]
+At $l=0$ it is $[W_q]_w=-[W_{q-1}]_w$.
+This reaches $s-r+qd\ge qd$ unless $md$ is reached first.
+Since $qd<md$, division by the common unit through $qd$ proves
+$e_q(E)=e_q(E')$ in full, whence the claim for $W_q$.
+
+For $r>s$ and $m\ge4$, take $k-q$ derivatives in $x$ and $q$
+in $z$ of $\log G$ and then set the marks to zero. Apart from the
+factor $(-1)^{k-1}(k-1)!$ this gives $\sum E_i^q A_i^{-k}$ through
+$(N-k)a+s+qd$. For $q=1$, take $k=1,2,3$, and for $q=2$, take
+$k=2,3$. All precisions reach $2d$ since $s\ge md$.
+After multiplication by $B_0^k$ the expression through $2d$ is
+\[
+ \sum_i E_i^q-k B_0^{-1}\sum_i E_i^qD_i+
+       \binom{k+1}{2}B_0^{-2}\sum_i E_i^qD_i^2 .
+\]
+The first three rows separate the three sums for $q=1$. In the
+last sum $E_i^2$ can replace $E_i$ through $2d$, as $E_i(0)$ is
+zero or one. The two remaining rows now separate the other sums for
+$q=2$. This gives both required elementary functions.
+
+Through $t^s$ and $z^2$, the difference at $x=-A_i-zE_i$ is thus
+$\Delta H\prod_j(x+zE_j)$ evaluated there. Divide by the constant
+row in $z$, whose order is $e$. The first two elementary functions
+of
+\[
+ R_\nu^*=\frac{E'_\nu-E_i}{A'_\nu-A_i}
+\]
+have no negative $t$-powers by comparison with the opposite product.
+Indeed division by the $z$-constant row
+on the product side gives $\prod_\nu(1+z R_\nu^*)$.
+On the other side both marked rows have order at least $e$ because
+they carry $\Delta H$, and $e\le s-1$ suffices to detect every
+negative power after division. Hence $\sum_\nu(R_\nu^*)^2=e_1^2-2e_2$
+has no negative powers either. If the smallest order were $-r_0<0$,
+its square at order $-2r_0$ would give a nonempty sum of squares
+of nonzero rational functions equal to zero. This is impossible
+over a formally real field. Thus each ratio is regular. For the last assertion of the lemma this
+regularity is given, and equality of $e_1(E)$ alone follows from
+$k=1,2$, $q=1$ through $d$ in the preceding expansion.
+
+All $E_i$ now agree below $d$. By \eqref{eq:deriv} their differences
+in degree $d$ equal those of the $A_i$. Thus $R_\nu^*(0)$ is the
+indicator of $\rho_\nu=d$. Since the $E_i(0)$ agree, the linear
+coefficient in $z$ at $t^e$ after root evaluation is zero, forcing all
+these indicators to vanish. Hence both $E_i$ and $[P_i]_d$ are common.
+\end{proof}
+
+\end{subequations}
+\begin{prop}[Global reduction]\label{prop:global}
+In a nonisomorphic comparison $s<c<a$. If the original coefficients
+$[P_i]_j$ are common for $j<k$, then
+\begin{equation}\label{eq:master}
+ \begin{array}{ll}
+ H=H':& mk\le e=\nu\Delta\sum_i P_i\le a-1,\\
+ H\ne H':& m=3,\qquad mk\le e=\nu\Delta H\le s-1<a-1 .
+ \end{array}
+\end{equation}
+If the marked coefficients $E_{i,j}$ for $j<k$ are common too,
+then a variation of either $[P_i]_k$ or $E_{i,k}$ with $H\ne H'$
+requires $a-k>s$.
+\end{prop}
+\begin{proof}
+If $H\ne H'$ and either $s\ge c$ or $m\ge4$, start at $c$ and use
+Lemma~\ref{lem:pass} until $md>e$, contradicting
+Lemma~\ref{lem:startH}. The equal case follows from the degree of $K$.
+For \eqref{eq:master}, each of the $m$ entries in any row of
+Lemma~\ref{lem:terminal} is at least $k$. For the last assertion
+one must check the size of the smaller branches. At $r=c,c-1,\ldots,a-k+1$
+the assumed common coefficients prepare the level and
+Lemma~\ref{lem:direct} rules out a direct branch of that size.
+At $a-k\le s$ Lemma~\ref{lem:pass} applies. If $a-k>c$ the last
+assertion already follows from $s<c$.
+\end{proof}
+\subsection{Interpolation at distinct labels}
+
+We record the algebra needed to pass from unordered comparisons to
+individual rows. Work over a purely transcendental extension of $\Q$
+(including $\Q$). Put
+\[
+ B(X)=\prod_{i=1}^m(X-b_i),\qquad \alpha_i=B'(b_i)^{-1},
+ \qquad \mathcal D_i(v)=\sum_{j\ne i}\frac{v_j-v_i}{b_j-b_i}
+\]
+for distinct $b_i$. By Lagrange interpolation,
+$\sum\alpha_i b_i^l$ is zero for $0\le l<m-1$ and one for $l=m-1$.
+Consequently the vectors annihilated by the rows $(b_i^l)_i$,
+$0\le l\le m-d-2$, are precisely
+$(\alpha_i f(b_i))_i$ for $\deg f\le d$, by dimension.
+
+\begin{lemma}[Quadratic weights]\label{lem:polygon}
+If $\alpha_i^2=q(b_i)$ with $\deg q\le2$ and $m\ge3$, then
+$\deg q=2$ and $m\in\{3,4,6\}$. At a generic rational specialization,
+the centred $b_i$ and the $\alpha_i$ are separately proportional to
+the real and imaginary coordinates of a regular $m$-gon.
+\end{lemma}
+\begin{proof}
+Specialize away from poles and coincidences. The two smallest real
+nodes have different products of absolute distances, ruling out a
+constant. A linear $q$ would give
+$\sum\alpha_i^{2j+1}=0$ through $j=m-2$, by interpolation.
+Newton's identities would then match the multisets of $\alpha_i$
+and $-\alpha_i$, impossible since their squares would be distinct.
+Write $q(X)=A(X-b)^2+C_0$ and set
+$z_i=b_i-b+\alpha_i/\sqrt A$, $w_i=b_i-b-\alpha_i/\sqrt A$.
+Their products are $L=-C_0/A$. For $1\le j<m$ the differences
+$z_i^j-w_i^j$ are $\alpha_i$ times a polynomial of degree at most
+$j-1$ in $b_i$. Thus the two monic polynomials of roots $z_i$ and
+$w_i$ have equal intermediate coefficients. If $L=0$, each pair has
+one zero and one distinct nonzero real number. Zeros on both sides
+would force equality, and zeros on just one side contradict equal
+sums of squares. For $L\ne0$, a root $z$ determines $b_i$ by
+$b+(z+L/z)/2$, so the two lists are simple and disjoint. Their products
+differ. Since $e_j(w)=L^j e_{m-j}(z)/e_m(z)$ and the reverse formula
+holds, all intermediate coefficients vanish. Hence the $z_i$ form
+a regular polygon, $A<0$ and $w_i=\overline{z_i}$. The centre $b$
+is the mean. In circular order, at a node different from $b$,
+\[
+ 2\cos(2\pi/m)=\frac{b_{i-1}+b_{i+1}-2b}{b_i-b}
+\]
+is a rational algebraic integer. The only possibilities are $-1,0,1$.
+\end{proof}
+
+\begin{lemma}[Divided differences]\label{lem:ratios}
+Constancy of $\mathcal D_i(v)$ in $i$ implies that $v_i$ is affine
+in $b_i$. If the multisets
+\[
+ \mset{(v'_j-v_i)/(b_j-b_i):j\ne i}
+\]
+are identical in every row and column of the off-diagonal array, then
+\begin{equation}\label{eq:affpair}
+ v_i=A+\beta b_i+\gamma\alpha_i,\qquad
+ v'_i=A+\beta b_i-\gamma\alpha_i .
+\end{equation}
+For $\gamma\ne0$ the hypotheses of Lemma~\ref{lem:polygon} hold.
+\end{lemma}
+\begin{proof}
+Interpolate $v_i$ by a polynomial of degree less than $m$.
+A term $X^l$, $l>0$, produces leading term $(m-l)b_i^{l-1}$ in
+$\mathcal D_i$, proving the first assertion. Adding and subtracting
+row and column sums gives constancy for the means and
+$\sum_{j\ne i}(d_j+d_i)/(b_j-b_i)=0$ for $d_i=(v_i-v'_i)/2$.
+Write $d_i=\alpha_i f(b_i)$, $\deg f<m$. The constant term at $b_i$
+of $f(X)/B(X)=\sum_j d_j/(X-b_j)$ identifies the last sum with
+$-\alpha_i f'(b_i)$, so $f$ is constant.
+
+For $\gamma\ne0$ the multisets of $(\alpha_i+\alpha_j)/(b_j-b_i)$
+are independent of the row. Evaluate the difference of the monic
+polynomials with roots $b_i\pm v\alpha_i$ at $b_i+v\alpha_i$, with
+$v$ indeterminate. The factor $2v\alpha_i$ cancels the denominator
+from $\prod_{j\ne i}(b_i-b_j)$, leaving the same value in all rows.
+The difference has degree at most $m-1$, hence is constant. Comparing
+the $v^3$ coefficients of powers $3$ through $m-1$ gives
+$\sum_i\alpha_i^3 b_i^l=0$ for $0\le l\le m-4$.
+The interpolation observation gives the quadratic assertion, including
+the empty system when $m=3$.
+\end{proof}
+
+\subsection{Single-edge counts in the largest branches}
+
+Write $n_{i,j}=[p_j]P_i$ for $1\le j<a$. We prove that all these
+vectors are common, without assuming any common multicut coefficients.
+Since $\sum_jn_{i,j}=a-1$, if they vary we have distinct smallest
+and largest varying indices $k<r$.
+
+\begin{lemma}[The larger varying index]\label{lem:highcol}
+It is impossible that $2r>a$ and $k\ge d=a-r$.
+\end{lemma}
+\begin{proof}
+Substitute $p_j=\xi v^j$ only for $j<d$. Give $\xi$ and the remaining
+$p_j$ other than $x=p_a$ ordinary degree one, and give $v$ degree zero.
+Original weights are preserved by $\wt v=1,\wt\xi=0$.
+No nonzero difference of rooted polynomials of equal order becomes
+zero, by further specialization and Lemma~\ref{lem:connected}.
+The same applies to $\Delta G$. By Lemma~\ref{lem:inject}, genuine-root
+evaluation of $\Delta G$ gives the same nonzero leading form in
+every row and column. The smaller products start with one.
+
+There are two classes according as $n_{i,r}=1$ or $0$.
+Between classes the leading form of a difference, oriented from
+absence to presence, is
+\[
+ L=\sum_{j=d}^r l_jp_j,\qquad l_r=1,\qquad \sum l_j=0 .
+\]
+We show that no nonzero within-class difference has leading form
+divisible by \emph{any} such $L$. A varying linear term is independent
+of $p_r$, so assume equal single-edge vectors and first ordinary
+degree $h+1\ge2$. Completion raises ordinary degree by one. Thus
+the leading form is that of the difference $\delta P$, and if
+divisible by $L$ it is $JL$, where $J$ uses only $\xi,v$ because a term
+in $P$ divisible by $p_r$ has remaining weight less than $d$.
+
+We give the path calculation needed here. At a position $j$ let
+$Y_j$ have order $a-j$, let $B_j=P_{V_j}$, and let $C_j$ be the
+product over children leaving the path to $Y_j$ at its strict
+ancestors, omitting the path child. Sums over positions use only
+existing descendants. When the relevant descendants form a chain,
+\begin{align}
+ \dd_{p_{a-j}}P&=\sum_{0<i\le j}B_i[P_{Y_i}]_{j-i},
+ &P_{Y_i}&\eqwt{a-i}P/C_i,\label{eq:highest}\\
+ B_j&=C_j+\sum_{0<i<j}B_i R_{j-i}(C_j/C_i) .\label{eq:pathrec}
+\end{align}
+The highest vertex of a marked component specifies the first sum,
+and cutting an edge on the path records at least $a-i$ vertices.
+For the second identity classify cuts of the upper tree by the last
+cut on the path, taking $C_j$ if there is none. The last segment
+retains all its path edges and contributes its completed root
+component. This argument counts a distinguished component even when
+the same size occurs repeatedly.
+
+Let $T_j$ be the degree-$h$ part of $\delta C_j$, zero at missing
+positions. For independent marks $p_{a-j}$, induction along the chain
+gives
+\begin{equation}\label{eq:ordpaths}
+ [\dd_{p_{a-j}}\delta P]^{(h)}=T_j-\sum_{0<i<j}[T_i]_{j-i},
+\end{equation}
+where parentheses denote ordinary degree. Indeed at earlier positions
+$\delta B_i,\delta C_i$ vanish below degree $h$ and agree in degree
+$h$. The quotient in \eqref{eq:highest} gives $-T_i$ in that degree
+in the needed weights, since $\delta P$ begins later. The positive
+weight $j-i$ factor has no constant term. The current $B_j$, when
+present, therefore has zero difference below $h$, and
+\eqref{eq:pathrec}, whose completion terms raise degree, gives the
+same statement and the same degree-$h$ difference for $C_j$.
+This proves the induction also at a missing position.
+
+Thus $T_j=0$ for $j<d$ and $T_d=J\ne0$. Both rows have the
+$r$-descendant. Since $J$ is the first ordinary layer of the difference
+of the two $B_d$, it vanishes at $v=1$ and occupies at least two
+weights. Denote its smallest weight by $b$, $1\le b<d$.
+Continue through $j=d+\min(b,r-d)$. The marked sizes are at least
+$d$, so no descendant disjoint from the $r$-subtree can occur, and
+$\min(b,r-d)<r/2$ precludes two disjoint targets inside it.
+For $d\le j<d+b$ in this interval,
+$T_j=l_{a-j}J$. At any existing such position the new off-path
+product $C_j/C_d$ has weight at most $j-d-1<b$ for $j>d$.
+Its differences below ordinary degree $h$ vanish by division, so
+$T_j$ agrees with $J$ at every weight at least $b$. If $b\le r-d$,
+then $T_{d+b}=l_{r-b}J+[J]_b\ne0$ by \eqref{eq:ordpaths}.
+The same bound forces $l_{r-b}=1$ at a higher weight and $0$ at
+weight $b$. If $b>r-d$, every $l_j$ is zero or one, contradicting
+the zero sum. This proves the nondivisibility.
+
+The counts of the two classes agree across the lists by
+$-(\dd_x\dd_{p_r}\log G)(0)$. Unique factorization of the common
+leading form now equates the multisets of oriented $L$'s in every
+row and column. Hence each class has size $c_0=m/2$ on each side.
+Summing the forms for two rows of the same class shows their
+single-edge vectors coincide. If their $A_i=Q_i-x$ differ, attach
+$t$ to ordinary degree and write $A_i-A_l=t^q M+O(t^{q+1})$.
+The quotient of the two evaluations of $\Delta G$ is $1+O(t^q)$.
+Indeed after removing the common first power of $t$ the polynomial
+has regular coefficients, its values are units, and its arguments
+differ by $O(t^q)$. On the opposite side the cross-class
+factors give
+\[
+ \frac{A'_j-A_i}{A'_j-A_l}
+   =1-t^{q-1}M/(\pm L)+O(t^q)
+\]
+with a fixed sign. After removing their powers of $t$, within-class
+ratios have coefficients regular at $L=0$ by nondivisibility.
+Their total order is zero and constant term one. The pole at relative
+order $q-1$ cannot cancel, since $L\nmid M$ and equal poles have the
+same sign. Thus each class on each side consists of identical rows.
+
+If corresponding classes have different linear forms on the two
+sides, some row meets only differences of order one. Then $\Delta G$
+starts at order $m$. Translating $x$ by $-1$ and taking
+$[t^j(x+1)^{m-j}]$ in the expansion in $x+1$, $j<m$, matches
+the elementary functions of the linear forms. The linear and square
+sums, using the coefficient of $p_r$ in the square sum after separating
+the common $p_r^2$ term, match the two class forms. Thus within a
+corresponding class $A'-A=t^q M+\cdots$ with $q>1$ and $M\ne0$.
+At $x=-A+t^q X$ the first layer is a nonzero multiple of
+$X^{c_0}-(X+M)^{c_0}$, whereas evaluation must give a constant
+independent of $X$. Since $c_0\ge2$, this is impossible.
+\end{proof}
+\subsection{The smaller varying index and a free complementary mark}
+
+We must now have $k<r<a-k$ and $2k<a$. Let $x=p_a$,
+$z=p_{a-k}$, $\epsilon=n_{i,a-k}$, $x_0=-1-\epsilon z$ and $y=1+z$.
+Keep $x,z$ free. Assign positive costs to all other variables, kept
+independent. Set $F_*=\Delta\prod Q_i$, $Q_i=x+A_i$.
+The following bookkeeping includes the possibility $H\ne H'$ with
+$s\ge a-k$. In that case the smaller product at cost zero is
+$1+\eta z$ with $\eta=0$ or $1$, since $s<a<2(a-k)$, and $\eta$
+is the same by the single-edge counts. In the cancelled case take
+$\eta=0$. Write $H_*$ for the actual smaller factor or $1$ after
+cancellation.
+
+Let $w$ be the first cost of $F$. It is positive since all $A_i$
+start at $1+\epsilon z$. By $[x^m]F$ and division, $\Delta H_*$
+and $F_*$ vanish below $w$. Put
+\[
+ T=[t^w]F_*,\qquad S=T(x_0,z),\qquad \dot T=T_x(x_0,z).
+\]
+Thus
+\begin{equation}\label{eq:smallbook}
+ [t^w]F=(1+\eta z)T+[t^w]\Delta H_*(1+x+\epsilon z)^m .
+\end{equation}
+By Lemma~\ref{lem:inject}, $S\ne0$ and is given by the genuine-root
+cross products for $F_*$. In particular $w$ is the first cost of
+$F_*$, so all row-ratio arguments may use $F_*$.
+
+Fix a monomial in the nonfree variables of original weight $W\ge k$.
+In \eqref{eq:smallbook} the coefficient from $\Delta H_*$ is a
+constant $D_0$ in $z$, since $W+a-k\ge a>s$. Subscripts on $T$
+in this calculation indicate total $(x,z)$-degree.
+\begin{itemize}
+\item If $W>s$, then $D_0=0$ and every term of $T$ is in the interval
+$(Na+s,ma+s_0]$ including weight $W$, because the extreme weights
+of a product add. If $\eta=1$ the upper endpoint decreases to
+$Na+s+k$. In particular if $s<W\le a+s$ and $T_m=0$, only degree
+$N$ can occur, and for $\eta=1$ at most one monomial of that degree
+can occur.
+\item If $W\le s$, the left side has no terms of degree through $N$.
+Writing $B=x+\epsilon z$, truncation in $x,z$ gives
+\begin{equation}\label{eq:truncH}
+ T_{\le N}=\left[-D_0\frac{(1+B)^m}{1+\eta z}\right]_{\le N},
+ \qquad T_{\le N}(x_0,z)=(-1)^m D_0(1+\eta z)^N .
+\end{equation}
+Indeed $\sum_{i=0}^{N-j}(-1)^i\binom mi=(-1)^{N-j}\binom{N}{j}$.
+For $\eta=0$ its $x$-derivative there is $-m$ times its value.
+\end{itemize}
+For a fixed monomial, if $S=0$ and $T_m=0$ then $T=0$, by these
+rules and injectivity. We will use this conclusion even in the
+presence of the smaller factor.
+
+\begin{lemma}[Matching single-edge counts]\label{lem:countpair}
+The $b_i=n_{i,k}$ match across the lists and are distinct within
+each list. For every $v$ the counts $n_{i,v},n'_{i,v}$ satisfy
+\eqref{eq:affpair} with these labels.
+\end{lemma}
+\begin{proof}
+First set $p_k=tP$ and give the other nonfree variables cost greater
+than $m$. Then
+\[
+ A_i=1+\epsilon z+tP(b_i y+\epsilon z)+O(t^2).
+\]
+The coefficient of $p_k z$ is $b_i+\epsilon$ by completion, and
+higher powers of $P$ cannot accompany $z$. All cross differences
+have order at least one. Translating away the common constant and
+$tP\epsilon z$ and comparing $x^{m-j}t^j$ for $j<m$ matches the
+first $m-1$ elementary functions of the $b_i$.
+If $mk>a-1$, disjointness of size-$k$ descendants gives
+$b_i\in\{0,\ldots,m-1\}$ and the power sums with the count determine
+the multiplicities. Otherwise suppose $\alpha=\Delta\prod b_i\ne0$.
+Then $w=m$ and at $P^m$ we have $S=\alpha y^m$, $T_m=\alpha z^m$.
+For $mk\le s$, \eqref{eq:truncH} would make $y^m-z^m$ proportional
+to $(1+\eta z)^N$, impossible at the constant and linear terms.
+For $mk>s$ the only other degree is $N$. In coordinates $B,z$
+its value at $B=-1$ is $\alpha(y^m-z^m)$. Homogeneity gives
+$\dot T|_{z=-1}=-\alpha(-1)^m\ne0$. Yet after the full translation
+each factor vanishes through order one at $z=-1$ and the derivative
+has order at least $2(m-1)>m$. Thus the $b_i$ match.
+
+Give cost one to nonfree indices at least $k$, and three to the
+others, writing $P,Y_v$ for the scaled variables. The leading
+between-class difference is
+\[
+ (b'_j-b_i)(Py+V_{ij}),\qquad
+ V_{ij}=\sum_{\substack{k<v<a\\v\ne a-k}}
+      \frac{n'_{j,v}-n_{i,v}}{b'_j-b_i}Y_v .
+\]
+The coefficients in $V_{ij}$ sum to $-1$. A within-class difference
+at any layer has form $M+zW_0$ with $W_0$ using only smaller indices,
+since $p_kz$ cancels. When $W_0\ne0$, setting $z=-1-V_{ij}/P$ leaves a pole at $P=0$.
+When $W_0=0$ the nonzero form is independent of $z$. Either way
+$Py+V_{ij}$ cannot divide it.
+Factoring the common evaluated form gives the same multiset of $V_{ij}$
+in all rows and columns, so each class has size $c_0=m/g$, where
+$g$ is the number of classes. In the smallest class the sum of these
+forms determines the complete linear vector of a row on one side
+since $\sum_{b'_j>b_i}1/(b'_j-b_i)>0$. Thus two such rows have the
+same vector. If they differ at cost $q\ge2$ by leading term $M_0$,
+the quotient of evaluations is $1+O(t^q)$, while its relative
+$t^{q-1}$ coefficient has at the pole $Py+V_{ij}=0$ the contribution
+\[
+ -\frac{M_0}{Py+V_{ij}}\sum_{l: V_{il}=V_{ij}}\frac1{b'_l-b_i}.
+\]
+The within-class ratios, after cancelling their total $t$-power,
+are regular there with product of constant terms one.
+This is a nonzero pole. Thus each side of the smallest class is
+constant as a list of rooted polynomials.
+
+Suppose $c_0\ge2$. If the linear vectors of the smallest class differ
+across sides, then $w=m$ and the first $m-1$ power sums of the
+linear forms $b_i Py+\sum n_{i,v}Y_v$ match by translation.
+For $1\le l\le m-g$ the coefficient of $(Py)^j$ in power $l+j$,
+$0\le j<g$, is the sum of the $l$th powers of the $Y$-forms weighted
+by $b_i^j\binom{l+j}{j}$. Vandermonde inversion on the $g$ distinct
+labels therefore recovers the first $m-g=g(c_0-1)\ge c_0$ power
+sums of those forms inside each class. They recover the whole
+multiset in the smallest class by Newton's identities, a contradiction. Hence in the smallest
+class $A'-A=t^q M+\cdots$, $q>1$, $M\ne0$.
+Substitution $x=-A+t^q X$ gives a nonzero multiple of
+$X^{c_0}-(X+M)^{c_0}$ at the first order, which must be independent
+of $X$. This proves $c_0=1$. Taking the $Y_v$ coefficients of the
+common ratio multisets now gives Lemma~\ref{lem:ratios} for each
+varying column.
+\end{proof}
+
+For $n_i=n_{i,r}$ write $n_i=A+\beta b_i+\gamma\alpha_i$ and
+$n'_i=A+\beta b_i-\gamma\alpha_i$. A varying column cannot have just
+two values. For $\gamma=0$ this follows by affinity, and otherwise
+two values would make all $\alpha_i^2$ equal. Hence $2r<a$.
+For later use denote by $L_i(v,w)$ the number of nested pairs with
+outer size $v$ and inner size $w$. Put $B_i(v,w)=[p_vp_w]Q_i$.
+For $v>w$ and $v+w<a$,
+\begin{align}
+ B_i(v,w)&=n_{i,v}n_{i,w}-L_i(v,w)+L_i(v+w,v)+L_i(v+w,w),\notag\\
+ B_i(r,r)&=\binom{n_i}{2}+L_i(2r,r).\label{eq:nest}
+\end{align}
+Disjoint cuts give the first count less the nested ones, and a
+nested pair has outer size the sum of the two components cut off.
+If $v+w\ge a$, then $L_i(v,w)=n_{i,v}n_{i,w}$ since both proper
+subtrees avoid the root.
+
+\begin{lemma}[The last column matches]\label{lem:lastcol}
+One has $\gamma=0$. Thus $\beta\ne0$, $Nr\le a-1$ and if
+$\epsilon=1$ then $Nr\le a-k-1$.
+\end{lemma}
+\begin{proof}
+Assume $\gamma\ne0$. Give cost one to $p_k=tP,p_r=tU$ and to the
+nonfree variables $p_v=tY_v$ for $v>r$. Give the others cost three.
+Remove the common terms of costs zero and one by translation in $x$.
+The linear forms are $f_i=b_iPy+n_iU$. Every cross difference starts
+at one, hence $w=m$ and the first $m-1$ elementary functions of the
+$f_i$ match. The quadratic terms $M_i$ of $A_i$ are independent of
+$z$. Expansion of the product and its derivative gives
+\[
+ S=\Delta\prod f_i,\quad
+ \dot T=\mathcal L(M),\qquad
+ \mathcal L(B)=\Delta\sum_i B_i e_{m-2}(f_j:j\ne i).
+\]
+Here $T_m$ contains no $Y_v$ because these indices cannot accompany
+$z$. Since $S$ contains none either, the rules following
+\eqref{eq:smallbook} remove them from $T$.
+Now $\mathcal L(1)=\mathcal L(n)=0$ by the matching elementary
+functions and differentiation in $U$. Comparing $Y_vY_w$ and $Y_v$
+gives $\mathcal L(B(v,w))=0$ for $v,w>r$ and
+$P\mathcal L(B(v,k))+U\mathcal L(B(v,r))=0$.
+Varying $P$ with $Py$ fixed separates the two terms. In
+\eqref{eq:nest} only pairs with sum less than $a$ are needed, so
+the free mark of index $a-k$ never has to be used in these extractions.
+Descending in $v>w\ge r$ now gives $\mathcal L(L(v,w))=0$,
+since the initial products involve a constant count times either a constant
+or $n$. Consequently
+\[
+ \mathcal L(B(r,r))=-\frac1{2N}\dd_U^2 S .
+\]
+Indeed expand $e_{m-2}(f_j:j\ne i)$ as
+$\sum_{l=0}^{m-2}(-f_i)^l e_{m-2-l}(f)$. All sums
+$\Delta\sum n_i^2 f_i^l$ for $l<m-2$ vanish by differentiating
+the matched powers twice. For $l=m-2$ use
+$S=(-1)^{m-1}\Delta\sum f_i^m/m$.
+
+Take $[U^hP^{m-h}]$ with $h=2$ for $\beta\ne0$, $h=3$ otherwise.
+At this monomial $S=c_1 y^{m-h}$ with $c_1\ne0$, as the
+respective moment differences are $4\beta\gamma$ and
+$2\gamma^3\sum b_i^{m-3}\alpha_i^3$, the last sum being the
+nonzero quadratic coefficient in Lemma~\ref{lem:polygon}.
+The top $z$-coefficient of $\dot T$ comes only from $U^2$ in $M_i$,
+so $\deg_z\dot T\le m-h$ and
+\[
+ \frac{[z^{m-h}]\dot T}{[z^{m-h}]S}=-\frac{h(h-1)}{2N}.
+\]
+The original weight $W=hr+(m-h)k$ is less than $2a$.
+For $h=2$ use $2r<a$ and $Nk\le a-1$ from distinct counts.
+For $m=h=3$ use $2r<a$. For $h=3$, $m=4,6$, the $\alpha_i$ are
+distinct, for two equal imaginary coordinates in the regular polygon
+would have opposite real coordinates, and the antipodal symmetry
+and distinct real coordinates would force zero imaginary coordinate.
+Thus the $n_i$ are distinct and $Nr\le a-1$.
+
+At this monomial $T_m=0$ since $U$ cannot accompany $z$. If $W\le s$,
+\eqref{eq:truncH} gives either degree $N>m-h$ or a constant with
+$\dot T/S=-m$ when $h=m$, both impossible. For $W>s$ the only
+possible degrees are $N,N-1$. Write $R$ for the latter evaluated
+at $x_0$. Euler's identity and the chain rule give
+\begin{equation}\label{eq:euler}
+ R=\dot T-z\,\dd_zS+NS,\qquad
+ \frac{[z^{m-h}]R}{[z^{m-h}]S}=h-1-\frac{h(h-1)}{2N}.
+\end{equation}
+If $\epsilon=0$, the ratio must be zero or one by the original
+interval. If $\epsilon=1$, divide by $y^{N-1}$ and put $\tau=z/y$.
+A term with $z$-exponent $l$ in degree $N-1$ requires
+$W-kl>a+s$, and in degree $N$ requires $W-kl\le a+s_0$.
+Thus $R/y^{N-1}$ is the low-degree truncation in $\tau$ of
+$c_1(1-\tau)^{h-2}$, because the degree-$N$ terms start at larger
+exponents. For $h=2$ this gives either zero or the whole expression.
+For $h=3$ retaining just the constant would give degree $N-1>m-h$
+in $z$, impossible by \eqref{eq:euler}. Again the ratio is zero or
+one. The only remaining value is $m=4,h=3$, ratio one. But
+$W-k=3r<a$ rules out the linear term in the lower degree (and
+rules out retaining both terms in $\tau$). This proves $\gamma=0$.
+Distinct nonnegative affine counts force $Nr\le a-1$. When
+$\epsilon=1$, since $k<r<a-k$, all the $r$-subtrees are proper
+subtrees inside the $(a-k)$-subtree, proving the stronger bound.
+\end{proof}
+\subsection{Two adjacent total degrees}
+
+\begin{lemma}[The forced quadratic term]\label{lem:forced}
+Write bars for means across corresponding pairs. Then
+$\overline B_i(r,r)=\tfrac12\beta^2 b_i^2+$ an affine function of $b_i$.
+With costs one at $p_k=tP,p_r=tU$ and three at all other nonfree
+indices, let $L=Py+\beta U$. There are polynomials $J\ne0,D_1,A_2$
+such that
+\begin{equation}\label{eq:forced}
+ S=JL^N,\qquad \dot T=D_1L^{N-1}-JA_2L^{N-2},\qquad
+ [U^2]A_2=(N-1)\beta^2/2 ,
+\end{equation}
+where $A_2$ is quadratic homogeneous in $P,U$ alone.
+Upon taking any fixed monomial in the other nonfree variables
+occurring in $J$, the corresponding $D_1$ is independent of $z$.
+\end{lemma}
+\begin{proof}
+First give cost three to nonfree indices greater than $r$, four to
+$k,r$, and eight to the rest. The cost-three part is common,
+off-diagonal differences start at four with $(b_j-b_i)L$, and
+cost five is absent. Write $M_{i,l}=[t^l]A_i$, $l=6,7$.
+These layers are independent of $z$. The diagonal differences
+$A'_i-A_i$ have a common order $q$ since the cross products do.
+Normalize them by $-\prod_{j\ne i}(b_j-b_i)$ and call their coefficients
+at $q+d$ $J_{i,d}$. The same sign results from column evaluation.
+In the product
+\[
+ F_*(-A_i,z)=-(A'_i-A_i)\prod_{j\ne i}(A'_j-A_i)
+\]
+the first and next coefficients give common $J_{i,0}=J_*$ and
+$J_{i,1}=J_1$. For relative orders two and three the right sides are
+\begin{align*}
+ J_{i,2}L^N+J_* L^{N-1}D_{i,6},\qquad
+ J_{i,3}L^N+J_1 L^{N-1}D_{i,6}+J_*L^{N-1}D_{i,7},\\
+ D_{i,l}=\sum_{j\ne i}(M'_{j,l}-M_{i,l})/(b_j-b_i).
+\end{align*}
+The left sides are independent of the row through these orders, since
+inputs differ only from four on. For a difference of rows the first
+relation reads $D(z)L+J_* C=0$ with $C$ independent of $z$.
+Every diagonal coefficient is at most linear in $z$ with its linear
+part supported on indices less than $k$. Comparing $z^2$ makes
+$D$ constant in $z$, and $L\nmid J_*$ since substitution
+$z=-1-\beta U/P$ would leave a pole if that linear part is present.
+Thus $C=0$. This proves constancy of $D_{i,6}$, and the second
+relation then gives constancy of $D_{i,7}$. Averaging with the column
+identities gives constant $\mathcal D_i(\overline M_l)$ and hence
+affine means by Lemma~\ref{lem:ratios}. Coefficients of $p_vp_w$
+for $v>w\ge r$, $v+w<a$, use exactly these two layers.
+Descending in $v$ in \eqref{eq:nest} proves affinity of
+$\overline L_i(2r,r)$, so the square term comes from $\binom{n_i}2$.
+
+Now use the costs of the statement. The first off-diagonal order is
+one, the common diagonal order is $q\ge2$ (redefined), and $w=q+N$.
+Use the same normalization to get the common diagonal first coefficient
+$J$. At relative order one the left side is
+$[t^{w+1}]F_*(x_0,z)-[t]A_i\,\dot T$, and the right is
+$J_{i,1}L^N+JL^{N-1}\sum_{j\ne i}(M'_j-M_i)/(b_j-b_i)$,
+where $M_i=[t^2]A_i$ uses only $P,U$.
+Average rows and columns, subtract indices $i,l$, and divide by
+$-(b_i-b_l)L$. This gives \eqref{eq:forced} with
+\[
+ A_2=\frac{\mathcal D_i(\overline M)-\mathcal D_l(\overline M)}{b_i-b_l},
+ \qquad D_1=-\frac{J_{i,1}-J_{l,1}}{b_i-b_l}.
+\]
+Use $\mathcal D_i(b^2)=\sum b_j+(m-2)b_i$ for the specified coefficient.
+Any term in $[z]D_1$ uses only indices below $k$ and already has
+cost $q+1$, too much for a monomial occurring in $J$.
+\end{proof}
+
+\begin{lemma}[Separation of the two degrees]\label{lem:twodeg}
+Under these hypotheses $J$ is independent of $z$. Fix a monomial
+in variables other than $P,U,x,z$ occurring in $J$. In its coefficient
+the only nonzero terms of $T$ have total $(x,z)$-degree $N$ or $N-1$.
+\end{lemma}
+\begin{proof}
+If $J$ involves $z$, choose a monomial from $[z]J$ of weight
+$d_0\le k$. It uses up cost $q$ and only indices below $k$.
+At this monomial times $U^N$, $S=(c_0+c_1z)\beta^N$ with $c_1\ne0$,
+and $[z]\dot T=-(N-1)[z]S/2$ by \eqref{eq:forced}.
+There is no $T_m$ since $U$ is present. The weight
+$W=d_0+Nr<2a$ must exceed $s$ by \eqref{eq:truncH}.
+Thus \eqref{eq:euler} gives $[z]R=(N-1)[z]S/2\ne0$.
+But $W-k\le Nr<a$ allows only $z^0$ before evaluation in degree
+$N-1$. If $\epsilon=0$ this contributes a constant, and if
+$\epsilon=1$ then $W<a$ by Lemma~\ref{lem:lastcol}, excluding that
+degree altogether.
+
+A term of weight $a$ without $x,z$ would have to complete a term
+of the omitted difference at strictly smaller cost, contrary to
+minimality of $q$. Hence every term of $J$ has weight at most $a-1$. Fix the monomial in the statement. Its
+coefficient in $J$ is homogeneous in $P,U$ by cost. No positive
+$U$-power can occur in $T_m$. For $U$-power zero the $P$-power is
+at least $N$, and is at least $N+2$ if the fixed monomial is empty.
+Each slope uses $P$ at most once and then without other nonfree
+variables. Thus a term in $T_m$ would have to be a multiple of $z^m$,
+which cannot occur in $S$ of $z$-degree at most $N$. By the rules
+after \eqref{eq:truncH}, $T$ has no further $U$-powers outside the
+range of $S$.
+
+Let $p,b$ be the first and last $U$-exponents of this coefficient
+in $J$. At exponents $p,b+N,p+1$ of $S$ one gets respectively
+a multiple of $y^N$, a nonzero constant, and $a_1 y^N+a_2y^{N-1}$
+with $a_2\ne0$ (suppressing the forced $P$-powers).
+The weight increases by $r-k$ at each step. For $\eta=0$ the first
+weight exceeds $s$ by \eqref{eq:truncH}. For $\eta=1$ we have
+$m=3$ and $s\ge a-k$. If also $\epsilon=1$, the last weight is at
+most $a-1+Nr< a+s$ by the stronger bound of Lemma~\ref{lem:lastcol}.
+Neither \eqref{eq:truncH} nor the single allowed monomial in degree
+$N$ when $W>s$ can yield a nonzero constant. For $\eta=1,\epsilon=0$,
+if the first weight is at most $s$ the next is less than $a+s$.
+The third displayed form in the preceding list is neither proportional
+to $y^N$ nor a monomial in $z$ since it vanishes at $-1$.
+This is again impossible. Hence all relevant weights exceed $s$,
+and they are bounded by $a-1+Nr<2a$. This leaves exactly the two
+possible degrees claimed.
+\end{proof}
+
+\begin{lemma}[Truncation obstruction]\label{lem:truncate}
+The identities in Lemmas~\ref{lem:forced} and \ref{lem:twodeg}
+cannot hold simultaneously.
+\end{lemma}
+\begin{proof}
+Use the fixed coefficient, put $P=1,v=\beta U$, and remove its
+common lowest power of $v$ from $J,S,T,R$ and from the corresponding
+$D_1$ by \eqref{eq:forced}. Keep the name $J$, write
+$J_j=[v^j]J$, $J_0J_b\ne0$, $\deg J=b$. By \eqref{eq:euler},
+\begin{align}
+ S&=J(v)(y+v)^N,\notag\\
+ R&=D_2(v)(y+v)^{N-1}-J(v)g(v)(y+v)^{N-2},
+ &g(v)&=\delta+\lambda v+\tfrac{N-1}{2}v^2 .\label{eq:twoforms}
+\end{align}
+Here $D_2=D_1+NJ(1+v)$ after coefficient extraction and normalization.
+At $z=0$ the degree bound on $R$ gives $\deg D_2\le b+1$.
+
+At exponent $j$ write $W_j$ for the original nonfree weight,
+including the suppressed monomial and power. Let $\ell_j$ count
+$0\le l<N$ with $W_j-kl>a+s_0$.
+It is nondecreasing since $W_{j+1}-W_j=r-k>0$.
+The lower degree uses only $l<\ell_j$ and the upper only
+$l\ge\ell_j$ (a gap allows neither). With $S_j=[v^j]S$, $R_j=[v^j]R$,
+for $\epsilon=0$ this makes $R_j$ the first $\ell_j$ terms of $S_j$
+in $z$. For $\epsilon=1$ it gives exactly
+\begin{equation}\label{eq:tau}
+ \frac{R_j}{y^{N-1}}=
+ \left[\frac{S_j}{y^{N-1}}\right]_{\tau^{<\ell_j}},\qquad
+ \tau=z/y,\quad y=(1-\tau)^{-1}.
+\end{equation}
+In both cases polynomials of degree less than $\ell_j$ agreeing to
+that order agree identically. For $i=0,1$, and also $i=2$ if $N=3$,
+\[
+ \mu_i=\frac{[z^i]R_{b+N-i}}{[z^i]S_{b+N-i}}
+ =\frac{D_{2,b+1}}{J_b}\frac{N-i}{N}
+    -\frac{(N-i)(N-i-1)}{2N},\qquad D_{2,j}=[v^j]D_2 .
+\]
+Indeed the terms of highest combined degree in \eqref{eq:twoforms}
+supply these coefficients. We have $\mu_0\in\{0,1\}$, and for
+$\epsilon=0$ every ratio is zero or one. For $\epsilon=1,N\ge3$
+also $\mu_1\in\{0,1\}$, since truncation at one gives a multiple of
+$y^{N-1}$ of degree at most one, hence zero. The equality
+$(N-1)\mu_0-N\mu_1=-(N-1)/2$ excludes $N\ge4$ and $N=2,\epsilon=0$.
+
+For $N=3$ only $\mu_0=\mu_1=1$, $\mu_2=2/3$ remains, so
+$\epsilon=1$ and $\ell_{b+1}=1$ or $2$. If $b=0$, truncating
+$S_1=3J_0 y^2$ gives the whole term, impossible. For $b\ge1$,
+$[y^0]R_j=0$ for $j\le b+1$ by \eqref{eq:tau}. The three coefficients
+of $R$ in ascending powers of $y$ are
+$v^2D_2-vJg,2vD_2-Jg,D_2$. Thus $\delta=0$,
+$D_{2,0}=\lambda J_0$. Truncating $S_0=J_0y^3$ gives $0,J_0y^2$
+or $J_0(2y^2-y)$, so $\lambda=0$ or $1$.
+If $\ell_{b+1}=2$, put $u=J_{b-1}$. We have
+$S_{b+1}-R_{b+1}=J_b(y-1)^2$ and $R_{b+2}=S_{b+2}=3J_b y+u$
+by the first two ratios and truncation. The latter constant term
+gives $D_{2,b}=2u+\lambda J_b$. Hence $[y]R_{b+1}=3u+\lambda J_b$,
+whereas $[y]S_{b+1}=3u$, forcing $\lambda=2$. If $\ell_{b+1}=1$,
+then $[y]R_j=0$ for $j\le b+1$. At $j=1,2$ this gives $\lambda=0$
+and $2D_{2,1}=J_0$. But $[y^0]R_3=D_{2,1}-J_0$ is either $0$ or
+$J_0$ according as $\ell_3<3$ or $\ell_3=3$, a contradiction.
+
+For $N=2,\epsilon=1$, $\mu_1=1/4$ or $3/4$, requiring
+$\ell_{b+1}=1$. Thus $\mu_0=1$, $\mu_1=3/4$ and $\ell_{b+2}=2$
+since $R_{b+2}=J_b$. Comparing $S_{b+1}=2J_b y+J_{b-1}$ with
+$R_{b+1}=(2J_b+J_{b-1})y$ gives $J_{b-1}=-J_b/2$, so $b\ge1$.
+The constant-in-$y$ terms give
+\[
+ vD_2-Jg=J_bv^{b+2},\qquad
+ \delta=0,\qquad D_2=J(v/2+\lambda)+J_bv^{b+1}.
+\]
+Truncation at zero gives $\lambda=0$ or $1$. In the latter case
+$\ell_0=\ell_1=1$, and $J_1+J_0/2=J_1+2J_0$, impossible.
+Thus $D_{2,1}=J_0/2\ne0$ and $\ell_1=\cdots=\ell_{b+1}=1$.
+Comparing coefficients of $y$ gives
+$J_j=-3J_{j-1}/2-J_{j-2}$ for $1\le j\le b$, taking $J_{-1}=0$.
+Then $K_j=(-2)^jJ_j/J_0$ satisfies $K_0=1,K_{-1}=0$ and
+$K_j=3K_{j-1}-4K_{j-2}$. All $K_j$ for $j\ge0$ are odd integers,
+but $K_b=4K_{b-1}$.
+\end{proof}
+
+\begin{theorem}[Common single-edge table]\label{thm:onecut}
+For any nonisomorphic candidates with $m\ge3$ and equal $U$, the
+proper descendant counts $n_{i,j}$ are common to all $2m$ largest
+branches, for every $1\le j<a$.
+\end{theorem}
+\begin{proof}
+A variation gives $k<r$. The range $2r>a$, $k\ge a-r$ is excluded
+by Lemma~\ref{lem:highcol}. In every other case $k<r<a-k$.
+Lemmas~\ref{lem:countpair} and \ref{lem:lastcol} then give the labels
+and last column used in Lemma~\ref{lem:forced}, and
+Lemmas~\ref{lem:twodeg} and \ref{lem:truncate} give a contradiction.
+\end{proof}
+
+\begin{cor}[Common positions]\label{cor:positions}
+For $0<2j<a$ the number $I_j=n_{i,a-j}$ is zero or one and common.
+The existing positions form a chain, and consecutive existing positions,
+including position zero for the root, are joined by a parent--child
+edge. The coefficient of $p_k$ in $[P_i]_k$ is common at every $k<a$.
+\end{cor}
+\begin{proof}
+Two disjoint subtrees of size $a-j$ cannot fit. An intermediate
+ancestor would yield another existing position. The last assertion
+is the single-edge count itself.
+\end{proof}
