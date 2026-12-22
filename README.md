@@ -6,6 +6,7 @@
 
 **Shuhao Yan** · Nankai University, Tianjin, China
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25514131-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25514131)
 [![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-98_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
 [![GitHub Release](https://img.shields.io/github/v/release/top-ace/stanley-tree-m3?style=flat-square&color=155C62)](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--6707--6889-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-6707-6889)
@@ -13,7 +14,7 @@
 [![Manuscript License](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
 [![Code License](https://img.shields.io/badge/Code-MIT-6E5494?style=flat-square)](code/LICENSE)
 
-[**Read PDF (`main.pdf`)**](main.pdf) · [**Release `v1.0.0`**](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0) · [**Proof Architecture**](#proof-architecture) · [**Reproduce Verification**](#reproduce-the-verification) · [**Citation**](#citation)
+[**Zenodo Preprint (DOI)**](https://doi.org/10.5281/zenodo.25514131) · [**Read PDF (`main.pdf`)**](main.pdf) · [**Release `v1.0.0`**](https://github.com/top-ace/stanley-tree-m3/releases/tag/v1.0.0) · [**Proof Architecture**](#proof-architecture) · [**Reproduce Verification**](#reproduce-the-verification) · [**Citation**](#citation)
 
 </div>
 
@@ -155,6 +156,9 @@ stanley-tree-m3/
 
 ## Citation
 
+- **Version 1.0.0 DOI:** [10.5281/zenodo.25514131](https://doi.org/10.5281/zenodo.25514131)
+- **All-versions Concept DOI:** [10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130)
+
 ```bibtex
 @misc{yan2026stanley_m3,
   author       = {Shuhao Yan},
@@ -162,8 +166,9 @@ stanley-tree-m3/
   year         = {2026},
   month        = dec,
   version      = {1.0.0},
-  institution  = {Nankai University},
-  url          = {https://github.com/top-ace/stanley-tree-m3}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25514131},
+  url          = {https://doi.org/10.5281/zenodo.25514131}
 }
 ```
 
