@@ -263,7 +263,7 @@ The author worked with language models on the proofs, verification and manuscrip
 ### Companion preprints
 
 - Shuhao Yan, *Four structural reductions for the chromatic symmetric function of a tree*, v1.0.0 (100% Lean 4.36 verified). [Zenodo DOI 10.5281/zenodo.25647288](https://doi.org/10.5281/zenodo.25647288) · [GitHub](https://github.com/top-ace/stanley-tree-reductions)
-- Shuhao Yan, *Trees of diameter seven are determined by their chromatic symmetric functions*, v1.0.0. [Zenodo DOI 10.5281/zenodo.25647819](https://doi.org/10.5281/zenodo.25647819) · [GitHub](https://github.com/top-ace/stanley-tree-diameter7)
+- Shuhao Yan, *Trees of diameter seven are determined by their chromatic symmetric functions*, v2.0.0 (100% Lean 4.36 verified). [Zenodo DOI 10.5281/zenodo.25654164](https://doi.org/10.5281/zenodo.25654164) · [GitHub](https://github.com/top-ace/stanley-tree-diameter7)
 
 ## License & Contact
 
