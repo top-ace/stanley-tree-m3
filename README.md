@@ -7,7 +7,7 @@
 **Shuhao Yan** · Nankai University, Tianjin, China  
 December 26, 2026 · v3.0.0
 
-[![All versions DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25514130-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25514130)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25651282-007EC6?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25651282)
 [![Preprint PDF](https://img.shields.io/badge/Preprint_PDF-100_pages-193F5C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](main.pdf)
 [![Version 3.0.0](https://img.shields.io/badge/Version-v3.0.0-155C62?style=flat-square&logo=github&logoColor=white)](https://github.com/top-ace/stanley-tree-m3/releases)
 [![Lean 4.36 · 100% Verified (0 sorry, 1,084/1,084 leanchecker)](https://img.shields.io/badge/Lean_4.36-100%25_Verified_%280_sorry%2C_1%2C084%2F1%2C084_leanchecker%29-2E7D32?style=flat-square)](lean/README.md)
@@ -16,13 +16,13 @@ December 26, 2026 · v3.0.0
 [![Manuscript License](https://img.shields.io/badge/Manuscript-CC_BY_4.0-4A6FA5?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE)
 [![Code License](https://img.shields.io/badge/Code-MIT-6E5494?style=flat-square)](code/LICENSE)
 
-[**Colouring counts**](lean/VerifyInterface.lean) · [**All versions**](https://doi.org/10.5281/zenodo.25514130) · [**Read PDF**](main.pdf) · [**Lean proofs**](lean/README.md) · [**Proof architecture**](#proof-architecture) · [**Reproduce**](#reproduce-the-verification) · [**Citation**](#citation)
+[**Zenodo v3.0.0**](https://doi.org/10.5281/zenodo.25651282) · [**All versions**](https://doi.org/10.5281/zenodo.25514130) · [**Colouring counts**](lean/VerifyInterface.lean) · [**Read PDF**](main.pdf) · [**Lean proofs**](lean/README.md) · [**Proof architecture**](#proof-architecture) · [**Reproduce**](#reproduce-the-verification) · [**Citation**](#citation)
 
 </div>
 
 ---
 
-**What changed in v3.0.0.** Lean 4.36.0 now verifies the entire Main Theorem for $m\ge3$, from counts of proper colourings through the Noble–Welsh correspondence and all three reconstruction cases to graph isomorphism. Theorem HFT and Corollary 3.17 remain fully verified. The [paper map](lean/PAPER_MAP.md) identifies alternative arguments in Sections 3, 6 and 7. The blue DOI badge identifies the version series.
+**What changed in v3.0.0.** Lean 4.36.0 now verifies the entire Main Theorem for $m\ge3$, from counts of proper colourings through the Noble–Welsh correspondence and all three reconstruction cases to graph isomorphism. Theorem HFT and Corollary 3.17 remain fully verified. The [paper map](lean/PAPER_MAP.md) identifies alternative arguments in Sections 3, 6 and 7. Archived on Zenodo at [10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282).
 
 ## Main Results
 
@@ -210,18 +210,23 @@ The author worked with language models on the proofs, verification and manuscrip
 
 ## Citation
 
-The [concept DOI](https://doi.org/10.5281/zenodo.25514130) covers all versions. A version-specific DOI for v3.0.0 is pending.
+**Version 3.0.0** includes the complete 0-sorry Lean 4.36.0 formalization of the $m \ge 3$ Main Theorem, Theorem HFT, and Corollary 3.17:
 
 ```bibtex
 @misc{yan2026stanley_m3_v3,
-  author  = {Shuhao Yan},
-  title   = {Reconstructing trees with at least three edges of maximum split size},
-  year    = {2026},
-  month   = dec,
-  version = {3.0.0},
-  url     = {https://github.com/top-ace/stanley-tree-m3}
+  author       = {Shuhao Yan},
+  title        = {Reconstructing trees with at least three edges of maximum split size},
+  year         = {2026},
+  month        = dec,
+  version      = {3.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25651282},
+  url          = {https://doi.org/10.5281/zenodo.25651282}
 }
 ```
+
+- **Version 3.0.0 DOI:** [10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282)
+- **All-versions Concept DOI:** [10.5281/zenodo.25514130](https://doi.org/10.5281/zenodo.25514130)
 
 <details>
 <summary>Archived editions and BibTeX for v2.0.0 and v1.0.0</summary>
