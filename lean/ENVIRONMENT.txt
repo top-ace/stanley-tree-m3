@@ -1,0 +1,55 @@
+Lean 4.36.0   StanleyM3   Declaration audit
+STANLEY_AUDIT_DETAILS=1 LEAN_NUM_THREADS=1 lake env lean AuditEnvironment.lean
+
+Summary emitted by Lean
+OK	1084	19597	19571	16216	5358	[Quot.sound, Classical.choice, propext]
+
+Project modules including root                  1084
+Constant entries across imports                 19597
+Distinct names                                  19571
+Theorem entries incl. generated proofs          16216
+Distinct theorem names                          16190
+Private entries                                 5358
+Names with repeated generated entries           14
+Extra occurrences beyond the first              26
+Project assumptions                             0
+Dependencies outside the permitted axiom set   0
+
+All distinct imported project names:  19571
+ 16294  propext,Classical.choice,Quot.sound
+  2626  propext,Quot.sound
+   351  propext
+   299  (none)
+     1  Quot.sound
+
+Indexed declarations in VerifyAxioms.lean:  8198
+  8117  propext,Classical.choice,Quot.sound
+    65  propext,Quot.sound
+    10  propext
+     6  (none)
+
+Closure in the project (declaration type and body, including the starting name)
+Names   Indexed   Starting declaration
+15348      6930   StanleyM3.main_theorem
+   75        42   StanleyM3.NW.ordinaryX_eq_iff_cutU_eq
+ 1223       667   StanleyM3.M3.Comparison.master
+ 3463      1728   StanleyM3.Obstruction.onecut
+ 8246      3796   StanleyM3.M3.Comparison.branches
+ 8207      3788   StanleyM3.Gamma.gamma
+ 7434      3373   StanleyM3.Cross.Mixed.impossible
+ 7239      3251   StanleyM3.Disjoint.Alpha.impossible
+ 2110       873   StanleyM3.HFT.theorem_HFT
+ 2192       919   StanleyM3.HFT.noncol
+ 4188      1906   StanleyM3.FiveDetails.gamder
+ 4694      2124   StanleyM3.FiveDetails.room
+ 4737      2138   StanleyM3.FiveDetails.extend
+ 1709       812   StanleyM3.Four.four
+  780       348   StanleyM3.Triangle.twohigh
+  291       154   StanleyM3.Centroid.feasible_iff
+
+SHA-256 of audit files
+3083229587041c2a26e3fb135ff71406296efc48cd8baf2e46c0892519a96b43 AuditEnvironment.lean
+f380ae2c16abaaf6aac1a2e036c0ffbbc9b907be9dbe2e66e43a88cfdc6cde75 VerifyAxioms.lean
+1c64011242eaa3b16043d7df1cddd4a4e8802bb58769cee4e22061548b7f8dd6 AXIOMS.txt
+3fdaab0bc5881676193fc1545161448016dc49bc3b0111a571a753237705e6a6 VerifyInterface.lean
+Detailed environment output can be reproduced with scripts/check.py.

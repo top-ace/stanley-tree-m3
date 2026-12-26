@@ -67,73 +67,129 @@ the terms by monomial and retaining their multiplicities.
 \clearpage
 \subsection{Lean proofs and kernel replay}\label{sec:lean}
 
-The formal development in \file{lean/} proves Theorem HFT and
-Corollary~\ref{cor:noncol} in Lean~4.36.0, including their interpretations
-as sums over edge subsets of finite simple trees. The proof of the
-Main Theorem in Sections~\ref{sec:induct}--\ref{sec:alpha} has not been
-formalized.
+\paragraph{A statement in terms of colourings.}
+Let $G$ be a finite simple graph. For a finitely supported function
+$d\colon\Z_{>0}\to\mathbb N$, write
+\[
+ N_G(d)=\left|\left\{\kappa\colon V(G)\to\Z_{>0}\ \middle|\
+ \begin{array}{l}
+   \kappa(x)\ne\kappa(y)\text{ for every }xy\in E(G),\\
+   |\kappa^{-1}(i)|=d(i)\text{ for every }i\ge1
+ \end{array}\right\}\right|.
+\]
+This set is finite since each colour used lies in the support of $d$.
+Thus $N_G(d)$ is exactly the coefficient of $\prod_i x_i^{d(i)}$ in
+$X_G$. No ordering of the vertices or bound on the colours is needed.
 
-\begin{center}
-\small
+The independent file \file{VerifyInterface.lean} expresses the Main
+Theorem using these counts. For finite trees $T,T'$ the inputs are
+three distinct unordered edges of $T$ maximizing the smaller split
+size and $N_T(d)=N_{T'}(d)$ for every $d$. Sizes are cardinalities of
+sets of vertices reachable from the endpoints after deletion. The
+conclusion is the existence of a graph isomorphism $T\cong T'$.
+The two vertex types may lie in different universes. There is no
+assumption on the order or the maximizing edges of $T'$.
+
+\paragraph{From the series to the centroid.}
+The Lean library represents the ordinary function by a multivariate
+formal power series over $\Q$ indexed by the positive integers.
+Equality on every finite palette is equivalent to equality of these
+series because every monomial has finite support. Inclusion--exclusion
+and independence of the power sums give the Noble--Welsh equivalence
+between equality of the series and equality of the unsigned cut
+polynomials for trees. The cut sum runs over actual subsets of the
+edge set. Rooting a component and passing to its multiset of children
+preserves its order and cut polynomial. The rooted version omits the
+factor for the component containing the root.
+
+In the table, prepend \file{StanleyM3.} to each name. The final two
+rows distinguish the counting formulation for enumerated vertex types
+from the formulation using only finiteness and three explicit edges.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Declaration & Conclusion\\
+Declaration & Mathematical content\\
 \midrule
-\file{StanleyM3.HFT.theorem_HFT} & Factor classification and primitive sign\\
-\file{StanleyM3.HFT.noncol} & Noncollinearity of both profiles\\
-\file{StanleyM3.Cuts.graph_HFT} & Factor theorem for graph cut sums\\
-\file{StanleyM3.Cuts.graph_noncol} & Both profiles for graph cut sums\\
+\file{main_theorem} & Ordinary series to isomorphism\\
+\file{NW.ordinaryX_eq_iff_cutU_eq} & Series and cut data for trees\\
+\file{M3.reduce_graphs} & Reduction to two branch multisets\\
+\file{HFT.theorem_HFT} & Factor classification and primitive sign\\
+\file{HFT.noncol} & Noncollinearity of both profiles\\
+\file{Cuts.graph_HFT} & Factor theorem for rooted simple trees\\
+\file{Cuts.graph_noncol} & Both profiles for rooted simple trees\\
+\file{InterfaceCheck.from_counts} & Colour counts and a count of edges\\
+\file{InterfaceCheck.among_finite_trees} & Explicit edges and colour classes\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{From trees to edge subsets.}
-The recursive model takes a multiset of children at each vertex.
-For a finite simple graph $G$ with root $v$, \file{cutP} sums over
-$S\subseteq E(G)$ and takes the product of $p_{|C|}$ over components
-$C$ of $G-S$ excluding the component of $v$. The function \file{cutU}
-retains that component. The theorems \file{cut_sum} and
-\file{graph_cut_sum} pass between the recursive model and rooted finite
-trees, preserving order and both cut sums. The equivalence
-\file{cutP_eq_iff_iso} identifies equality of rooted cut sums with
-root-preserving isomorphism for trees. Thus the graph statements
-require no auxiliary choice of a recursive representation.
+\paragraph{Closing the comparison.}
+A nonisomorphic pair yields a first failure with $0<k$ and $mk<a$.
+The formal proof eliminates the shared case by \file{Gamma.gamma}.
+If a common upper type occurs across the two sides, the contradiction
+is \file{Cross.Mixed.impossible}. Otherwise \file{Three.three} for
+$m=3$ and \file{Disjoint.four_or_more} for $m\ge4$ give
+\file{Disjoint.Alpha.impossible}. This completes the proof of
+\file{main_theorem} without an external reconstruction hypothesis.
 
-\paragraph{Algebraic content.}
-In the ambient polynomial ring with variables indexed by $\mathbb N$,
-the proof recovers the largest index $r$ from divisibility and excludes
-index zero. It constructs a tree of order $r$, proves proportionality
-over $\Q$ and determines every primitive integral representative up to
-sign. The two profiles use exactly the coordinates $1,\ldots,b-1$
-over $\Q(p_1,\ldots,p_{b-1})$. Lean checks the eight rows for $r\le4$
-using polynomial identities and B\'ezout witnesses independently of the
-Python calculation.
+\clearpage
+\paragraph{Correspondence with the paper.}
+The Main Theorem, Theorem HFT and Corollary~\ref{cor:noncol} have
+complete formal proofs in Lean~4.36.0. The file \file{PAPER_MAP.md}
+matches the statements to declarations, distinguishing those reached
+from the main proof term from independently verified variants. Three
+differences in the arguments are worth specifying.
 
-\paragraph{Comparison with the written proof.}
-The formal proof uses valuations to compare leading terms. In the case
-$2j<r$, \file{eliminate_near} cancels leading terms of two monic
-polynomials and uses the degree of the leading direction to force a
-sufficiently small residual to vanish. The lemma \file{force_equal}
-applies this conclusion to two nearby parameters and proves their
-equality. This algebraic argument avoids an analytic construction of
-Puiseux expansions and their automorphisms.
+\begin{itemize}
+\item In Section~\ref{sec:hft}, for $2j<r$, valuations compare
+leading terms. The lemma \file{eliminate_near} uses the degree of a
+leading direction to turn a valuation bound into exact vanishing.
+Then \file{force_equal} identifies the two parameters. This avoids
+constructing analytic Puiseux expansions. The eight small-index rows
+are proved by polynomial identities and B\'ezout witnesses modulo 101.
+\item In Section~\ref{sec:beta}, the proof of delayed mismatch in
+\file{Many.late} uses finite projected power sums after a rational
+specialization of the original variables. The order estimates required
+by that specialization are part of the formal argument.
+\item In Section~\ref{sec:alpha}, the main proof uses the longer
+weight interval for every $m\ge4$. The separate four-branch argument
+\file{Four.four} uses the shorter bound. The two-mark coefficient
+calculation is also verified separately in \file{Triangle.twohigh}.
+\end{itemize}
 
-\paragraph{Audit and reproduction.}
-The library comprises 160 modules with 1,043 named theorems.
-The sources contain no \file{sorry} or \file{native_decide}.
-The axiom audit covers the theorems and the \file{bagQPF} instance.
-Of the 1,044 declarations, 1,031 use \file{propext},
-\file{Classical.choice} and \file{Quot.sound}, twelve use only the
-first and third, and one uses no axioms. All 160 modules passed
-separate \file{leanchecker} replays using the Lean kernel. The umbrella
-file contains only imports.
+\paragraph{What the checks certify.}
+The library has 1,083 submodules and one import-only entry module.
+All 1,084 passed LeanChecker replay. Each record binds the source,
+compiled files and recursive project imports by SHA-256. A separate
+compilation from an empty output directory with the same external
+dependencies produced identical public, server and private files
+for every module, 3,252 files in total.
 
-With the pinned dependencies available, run the following commands
-in \file{lean/}. The last line shows the replay command for one module.
+The axiom audit covers 8,193 named theorems and five instances.
+Of the 8,198 queries, 8,117 report \file{propext}, \file{Classical.choice}
+and \file{Quot.sound}, 65 report only the first and third, ten only
+the first, and six none. No proof contains \file{sorry}.
+The interface has 28 additional checks and its own kernel replay.
+The statement of \file{among_finite_trees} uses 34 constants, all
+from Lean and Mathlib. Its proof invokes the library.
+
+Joint replay starts with external imports only. Of 19,571 distinct
+project names, ten are generated runtime implementations. The checker
+verified that no logical declaration refers to them and replayed all
+19,561 logical declarations, comparing their types and universe
+parameters with the originals. Both replay procedures use the Lean kernel.
+
+\paragraph{Reproduction.}
+In \file{lean/}, with the pinned dependencies available, run
 \begin{quote}\small\ttfamily
+export LEAN\_NUM\_THREADS=1\\
 lake build\\
-lake env lean VerifyAxioms.lean\\
-LEAN\_NUM\_THREADS=1 lake env leanchecker -v StanleyM3.HFT.Main
+lake env python3 scripts/check.py
 \end{quote}
-Compare the axiom output with \file{AXIOMS.txt}. For a full replay,
-repeat the last command for every module listed in \file{REPLAY.txt}.
+The last command verifies the recorded fingerprints, regenerates the
+axiom report and checks the interface. Add \file{--replay} to repeat
+all module replays. Run \file{lake env lean ReplayProject.lean} for
+joint replay and \file{lake env python3 scripts/recompile.py} for the
+isolated recompilation.

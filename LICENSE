@@ -1,12 +1,12 @@
-Dual License Notice
-===================
+Dual License Notice · v3.0.0
+============================
 
 Copyright (c) 2026 Shuhao Yan
 
 1. Manuscript (CC BY 4.0)
 -------------------------
 The manuscript files (`main.pdf`, `main.tex`, `references.tex`, `sections/*.tex`,
-and `README.md`) are licensed under the Creative Commons Attribution 4.0
+and the root `README.md`) are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0).
 
 You are free to share and adapt the material for any purpose, provided you give
@@ -15,7 +15,7 @@ made. Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 2. Verification Code (MIT License)
 ----------------------------------
-The verification software in `code/` and the Lean development in `lean/`
+The verification software in `code/` and the Lean development, scripts, documentation and verification records in `lean/`
 are licensed under the MIT License. Copies of the license are included in
 `code/LICENSE` and `lean/LICENSE`.
 

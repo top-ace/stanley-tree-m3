@@ -1,70 +1,66 @@
-# The Homogeneous Factor Theorem in Lean 4
+# StanleyM3 · A formal proof of reconstruction for m ≥ 3
 
-**Shuhao Yan · Nankai University, Tianjin, China · v2.0.0**  
-Companion to *Reconstructing trees with at least three edges of maximum split size*. [All versions on Zenodo](https://doi.org/10.5281/zenodo.25514130) · [ORCID](https://orcid.org/0009-0002-6707-6889) · [MIT license](LICENSE)
+**Shuhao Yan · Nankai University, Tianjin, China · December 26, 2026 · v3.0.0**  
+[ORCID 0009-0002-6707-6889](https://orcid.org/0009-0002-6707-6889) · [All versions](https://doi.org/10.5281/zenodo.25514130) · [MIT license](LICENSE)
 
-The library proves the Homogeneous Factor Theorem (HFT), Corollary 3.17 on ordinary and inverse weight profiles, and the correspondence with sums over subsets of deleted edges in finite simple graphs. The graph-level reconstruction statements here concern **rooted** trees. The proof in Sections 4–7 that the ordinary chromatic symmetric function distinguishes trees with at least three maximizing edges remains unformalized.
+For a finite tree, maximize the smaller of the two component orders obtained by deleting one edge. If three or more edges attain that maximum, equality of ordinary chromatic symmetric functions with any finite tree implies a graph isomorphism. The second tree may have a different vertex type. Equality of the orders and the split statistics is derived in the proof.
 
-## The four entry points
+## Check the result
 
-| Lean declaration | Source | Statement |
-| --- | --- | --- |
-| `StanleyM3.HFT.theorem_HFT` | [Main.lean](StanleyM3/HFT/Main.lean) | For distinct equal-order rooted trees, an irreducible factor of positive homogeneous weight in the difference of their root-omitted polynomials is proportional over $\mathbb Q$ to $U_Z$. The order of $Z$ is the largest variable index of the factor. Every primitive integral representative equals $\pm U_Z$. |
-| `StanleyM3.HFT.noncol` | [ProfileField.lean](StanleyM3/HFT/ProfileField.lean) | Three distinct rooted trees of equal order $b$ give noncollinear triples for both profiles, with coordinates $1,\ldots,b-1$ over $\mathbb Q(p_1,\ldots,p_{b-1})$. |
-| `StanleyM3.Cuts.graph_HFT` | [GraphHFT.lean](StanleyM3/Cuts/GraphHFT.lean) | The factor theorem for two finite simple trees with distinguished vertices and no root-preserving isomorphism. The witness tree has vertex set `Fin r`. |
-| `StanleyM3.Cuts.graph_noncol` | [GraphProfiles.lean](StanleyM3/Cuts/GraphProfiles.lean) | The two-profile assertion for three pairwise nonisomorphic rooted simple trees. Use `inv = false` for the ordinary profile and `inv = true` for the inverse profile. |
-
-[RootedTree.lean](StanleyM3/RootedTree.lean) models children by a multiset. In [CutSum.lean](StanleyM3/CutSum.lean), `cutP` and `cutU` enumerate subsets of **deleted** edges. The first omits the component containing the root. The results `cut_sum` and [`graph_cut_sum`](StanleyM3/Cuts/FromGraph.lean) give the two directions of the correspondence. [`cutP_eq_iff_iso`](StanleyM3/Cuts/RootIso.lean) gives the rooted isomorphism criterion.
-
-The polynomial ring in Lean admits an index zero. The proof recovers the highest index from divisibility, rules out index zero and obtains the signed primitive representative in the integer polynomial ring. For $r\le 4$, [SmallIndices.lean](StanleyM3/HFT/SmallIndices.lean) uses eight explicit rows and [Bézout identities](StanleyM3/HFT/Bezout.lean) modulo 101. Python is unnecessary for this proof.
-
-For $2j<r$, the Lean argument uses valuations and algebraic elimination. [`eliminate_near`](StanleyM3/HFT/Eliminant.lean) turns a valuation bound into exact vanishing. [`force_equal`](StanleyM3/HFT/ForceEquality.lean) derives equality of two parameters. This proves the needed conclusion without formalizing the analytic Puiseux expansions and coefficient automorphisms of the written argument line by line.
-
-## Reproduce the build
-
-Run these commands in the directory containing this file, either `lean/` in the full sources or the root of the extracted `lean-hft-v2.zip`. Install Git and Lean with Elan, or use the matching Lean distribution with Lake and `leanchecker`. The [toolchain](lean-toolchain) pins Lean **4.36.0**. [lake-manifest.json](lake-manifest.json) locks the dependency revisions, including Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Keep that manifest intact.
-
-A fresh installation needs access to the pinned toolchain and packages. The optional Mathlib binary cache accelerates the first build. With those dependencies already available locally, omit the cache download. Neither dependency caches nor compiled objects are distributed.
+Use Linux, Python 3.10 or later with the standard library, Git and Lean 4.36.0 with Lake and LeanChecker. Run from this directory, or directly from the root of `lean-m3-v3.zip` after extraction. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and nine dependencies, including Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. On a new system Lake needs access to the pinned dependencies. The optional `lake exe cache get` retrieves compatible Mathlib binaries. With the dependencies already installed the verification can run offline.
 
 ```sh
-lean --version
-lake exe cache get   # optional on first setup
-lake build
-lake env lean Smoke.lean
-lake env lean VerifyAxioms.lean
+export LEAN_NUM_THREADS=1
+lake build && lake env python3 scripts/check.py
 ```
 
-[Smoke.lean](Smoke.lean) checks the Mathlib installation. [VerifyAxioms.lean](VerifyAxioms.lean) imports the umbrella module and issues 1,044 `#print axioms` queries. The [full index](THEOREMS.md) gives source lines, declaration names and axiom dependencies. [AXIOMS.txt](AXIOMS.txt) records the expected output. The 1,043 named theorems and the `bagQPF` instance have the following audit results.
+The [checker](scripts/check.py) compares source, compiled and recursive import hashes, regenerates the axiom output, checks the declaration index, compiles and replays the independent interface, traverses the imported environment and tests proof dependencies. It writes local results under `.lake/check/`. Success ends with `All requested checks passed.` This comparison requires a matching toolchain, target and dependency build. The release records were generated on x86_64 Linux. Preserve LF line endings. A different object hash needs investigation even if a local proof compiles.
 
-| Axiom dependencies | Declarations |
-| --- | ---: |
-| `propext`, `Classical.choice`, `Quot.sound` | 1,031 |
-| `propext`, `Quot.sound` | 12 |
-| None | 1 |
+## Entry points
 
-## Replay all 160 modules
+| Result | Lean declaration | What the statement uses |
+| --- | --- | --- |
+| **Main Theorem** | [`StanleyM3.main_theorem`](StanleyM3/Main.lean) | Equality of ordinary chromatic symmetric functions, with the multiplicity condition on the first tree only |
+| **Colouring counts** | [`StanleyM3.InterfaceCheck.from_counts`](VerifyInterface.lean) | Equal counts for each prescribed colour multiplicity and at least three maximizing edges |
+| **External statement** | [`StanleyM3.InterfaceCheck.among_finite_trees`](VerifyInterface.lean) | Only Lean and Mathlib symbols in its type, including reachability after deleting each edge |
+| Noble–Welsh correspondence | [`StanleyM3.NW.ordinaryX_eq_iff_cutU_eq`](StanleyM3/NW/Ordinary.lean) | The series and the cut polynomial determine one another on trees |
+| Theorem HFT | [`StanleyM3.HFT.theorem_HFT`](StanleyM3/HFT/Main.lean) | Arbitrary largest index and primitive integral sign |
+| Corollary 3.17 | [`StanleyM3.HFT.noncol`](StanleyM3/HFT/ProfileField.lean) | Noncollinearity of the ordinary and inverse profiles |
+| Graph versions | [`StanleyM3.Cuts.graph_HFT`](StanleyM3/Cuts/GraphHFT.lean) and [`StanleyM3.Cuts.graph_noncol`](StanleyM3/Cuts/GraphProfiles.lean) | Actual edge subsets of rooted finite simple trees |
 
-The following Bash block compares the entire axiom audit, checks that [REPLAY.txt](REPLAY.txt) lists exactly the library source modules and replays each module in its own process. It stops on a failed command or mismatched module name. Run it after `lake build`.
+```lean
+import StanleyM3.Main
+open SimpleGraph StanleyM3
 
-```bash
-lake env bash -eu -o pipefail <<'SH'
-export LEAN_NUM_THREADS=1 LC_ALL=C
-lean VerifyAxioms.lean | diff -u AXIOMS.txt -
-modules=$(find StanleyM3 -type f -name '*.lean' | sed 's/\.lean$//;s|/|.|g' | sort)
-recorded=$(sed -n 's/^OK //p' REPLAY.txt | sort)
-test "$modules" = "$recorded"
-count=0
-while IFS= read -r name; do
-  output=$(leanchecker -v "$name")
-  test "$output" = "replaying $name"
-  printf 'OK %s\n' "$name"
-  count=$((count + 1))
-done <<< "$modules"
-test "$count" -eq 160
-printf 'Verified all %s library modules.\n' "$count"
-SH
+example {V W : Type} [Fintype V] [Fintype W]
+    {T : SimpleGraph V} {T' : SimpleGraph W}
+    (hT : T.IsTree) (hT' : T'.IsTree) (hm : 3 ≤ Centroid.m T)
+    (hX : NW.ordinaryX T = NW.ordinaryX T') : Nonempty (T ≃g T') :=
+  main_theorem hT hT' hm hX
 ```
 
-The import-only [StanleyM3.lean](StanleyM3.lean) adds no declarations. All 160 library modules passed replay. The Lean sources contain zero occurrences of `sorry` and `native_decide`. The checker replays each module's declarations against its imports with Lean's own kernel. This check uses the same kernel as the compiler.
+In the file-level shorthand `VerifyInterface.from_counts`, `VerifyInterface` denotes the file. The Lean namespace is `StanleyM3.InterfaceCheck`. To inspect the independent consumer, run `lake env lean VerifyInterface.lean` after building. The proof imports the library. The type of `among_finite_trees` uses 34 external constants and no project definitions. Its vertices need only be finite and may inhabit different universes. It compares colourings by positive integers for every finitely supported vector of class sizes. The file proves finiteness of each fibre, so the cardinality comparison cannot collapse infinite fibres to zero. See [INTERFACE.txt](INTERFACE.txt) for the 28 additional checks and the replay.
 
-**Contact** · `topaace@gmail.com` · `2612088@mail.nankai.edu.cn`
+## What was verified
+
+The [paper map](PAPER_MAP.md) connects the mathematical text to the code. The [dependency paths](DEPENDENCIES.md) distinguish the proof of the Main Theorem from independently proved variants. Of the 8,198 indexed declarations, 6,930 are reachable from `main_theorem`. The [factor proof](HFT_NOTES.md) uses valuations and algebraic elimination in Section 3. Section 6 uses projected power sums after rational specialization in the delayed mismatch argument. Section 7 admits a common long-interval proof for all multiplicities at least four. The short-interval four-branch proof is also checked.
+
+| Evidence | Scope |
+| --- | --- |
+| [Index](THEOREMS.md) and [axiom output](AXIOMS.txt) | 8,193 named theorems and five instances. Of 8,198 queries, 8,117 use all of `propext`, `Classical.choice` and `Quot.sound`, 65 use the first and third, ten use only the first and six use none. No `sorry`, `admit` or `native_decide`. |
+| [Module replay](REPLAY.txt) and [build record](BUILD.txt) | 1,083 submodules plus one import-only root. Each record binds the source, three compiled files and transitive project imports. The final set combines 1,081 unchanged modules and the three new or updated entries. Prefix modules use LeanChecker's `replayFromImports` directly. |
+| [Environment](ENVIRONMENT.txt) and [joint replay](JOINT_REPLAY.txt) | 19,597 entries give 19,571 distinct names. Ten generated runtime implementations are unused by all logical declarations. The kernel replayed 19,561 logical declarations over an external base and checked their types and universe parameters. |
+| [Isolated compilation](RECOMPILE.tsv) | A fresh output directory produced byte-identical `.olean`, `.olean.server` and `.olean.private` files for all 1,084 modules, totalling 3,252 files. |
+
+## Repeat the expensive checks
+
+After `lake build`, run each command as needed in the project root. Module and joint replay both use the Lean kernel. The quick check above verifies the stored module fingerprints and performs a separate live interface replay. The commands below rerun the underlying operations.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake env python3 scripts/check.py --replay
+lake env lean ReplayProject.lean
+lake env python3 scripts/recompile.py
+```
+
+To check just one module, use `lake env python3 scripts/check.py --replay StanleyM3.Main`. The [joint replay driver](ReplayProject.lean) reads the object files with only external modules in its starting environment. The [isolated compiler](scripts/recompile.py) excludes existing project objects from its import path. No replay driver or Python enumeration is imported by the mathematical library.

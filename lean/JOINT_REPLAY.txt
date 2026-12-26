@@ -1,0 +1,14 @@
+Collected 1084 modules, 19597 entries, 19561 distinct safe names.
+No local assumptions. 10 runtime implementations unused by all logical declarations:
+  StanleyM3.Polygon.Shape.ctorIdx._impl
+  StanleyM3.Disjoint.Conv.kernel._unsafe_rec
+  StanleyM3.Path.rebuild._unsafe_rec
+  StanleyM3.Path.upperPath._unsafe_rec
+  StanleyM3.Path.span._unsafe_rec
+  StanleyM3.Disjoint.Plot.shift._unsafe_rec
+  StanleyM3.Path.off._unsafe_rec
+  StanleyM3.Cross.between._unsafe_rec
+  StanleyM3.Path.plug._unsafe_rec
+  StanleyM3.Connected.approx._unsafe_rec
+External base: 94 immediate imports, 4804 modules, no project constants.
+OK 19561 names replayed and checked against the input types.

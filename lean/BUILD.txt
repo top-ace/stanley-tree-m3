@@ -1,0 +1,72 @@
+StanleyM3   v3.0.0 record for proofs of the v2.0.0 mathematical text   2026-12-26 15:50 CST (UTC+8)
+Lean 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+All Lake invocations used LEAN_NUM_THREADS=1. Precompiled external dependencies.
+
+$ lake build
+✔ [8348/8350] Built StanleyM3 (1.4s)
+Build completed successfully (8350 jobs).
+
+$ lake env lean Smoke.lean
+'Polynomial.monic_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean VerifyAxioms.lean
+8198 lines, byte-for-byte match with AXIOMS.txt
+SHA-256 1c64011242eaa3b16043d7df1cddd4a4e8802bb58769cee4e22061548b7f8dd6
+
+$ lake env lean VerifyInterface.lean
+28 lines, independently replayed. See INTERFACE.txt.
+
+$ lake env lean ReplayProject.lean
+Collected 1084 modules, 19597 entries, 19561 distinct safe names.
+No local assumptions. 10 runtime implementations unused by all logical declarations:
+  StanleyM3.Polygon.Shape.ctorIdx._impl
+  StanleyM3.Disjoint.Conv.kernel._unsafe_rec
+  StanleyM3.Path.rebuild._unsafe_rec
+  StanleyM3.Path.upperPath._unsafe_rec
+  StanleyM3.Path.span._unsafe_rec
+  StanleyM3.Disjoint.Plot.shift._unsafe_rec
+  StanleyM3.Path.off._unsafe_rec
+  StanleyM3.Cross.between._unsafe_rec
+  StanleyM3.Path.plug._unsafe_rec
+  StanleyM3.Connected.approx._unsafe_rec
+External base: 94 immediate imports, 4804 modules, no project constants.
+OK 19561 names replayed and checked against the input types.
+
+$ lake env python3 scripts/recompile.py
+OK 1084 modules from source. Identical exported/server/private sets: 1084. Modules with diagnostics: 0. Axiom output matches byte-for-byte.
+The final source snapshot was compiled in a separate directory using the Lake dependency paths.
+The results were matched against the installed build again in the following check.
+
+Per-module replay: the 1082-module run includes the old entry module.
+The 1081 unchanged submodules keep the same source, object and recursive-import fingerprints.
+The final pass replays the two additional modules and the updated import-only entry.
+The union after replacing the entry equals all 1084 records in REPLAY.txt.
+
+$ lake env python3 scripts/check.py --replay StanleyM3.Centroid.Examples StanleyM3.Triangle.TwoHigh StanleyM3
+1084 source/artifact and project-import hashes match REPLAY.txt
+1084 sets of isolated recompilation hashes verified
+8198 indexed declarations, source locations and exact #print axioms output verified
+External statement, 34 imported constants. No project symbols.
+VerifyInterface passed, 28 declarations and a separate replay
+OK	1084	19597	19571	16216	5358	[Quot.sound, Classical.choice, propext]
+16190 distinct proof names
+16294 ['Classical.choice', 'Quot.sound', 'propext']
+2626 ['Quot.sound', 'propext']
+351 ['propext']
+299 []
+1 ['Quot.sound']
+main_theorem reaches 15348 project names including 6930 indexed
+Four.four reaches 1709 project names including 812 indexed
+FiveDetails.gamder reaches 4188 project names including 1906 indexed
+FiveDetails.room reaches 4694 project names including 2124 indexed
+FiveDetails.extend reaches 4737 project names including 2138 indexed
+Triangle.twohigh reaches 780 project names including 348 indexed
+Centroid.feasible_iff reaches 291 project names including 154 indexed
+271 paper-map links checked against source locations and proof dependencies
+Replayed 1/3 StanleyM3.Centroid.Examples
+Replayed 3/3 StanleyM3
+All requested checks passed.
+
+No proof placeholders, native decision shortcut, local assumptions or forbidden reduction constant.
+The source check covers 1089 Lean files (1084 library modules and five separate checks).

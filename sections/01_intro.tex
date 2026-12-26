@@ -12,7 +12,7 @@ of rooted tree polynomials\par}
 {\small\href{mailto:topaace@gmail.com}{\texttt{topaace@gmail.com}},
  \href{mailto:2612088@mail.nankai.edu.cn}{\texttt{2612088@mail.nankai.edu.cn}}\par}
 {\small ORCID: \href{https://orcid.org/0009-0002-6707-6889}{\texttt{0009-0002-6707-6889}}
- \quad$\cdot$\quad December 22, 2026\quad$\cdot$\quad v2.0.0\par}
+ \quad$\cdot$\quad December 26, 2026\quad$\cdot$\quad v3.0.0\par}
 \end{center}
 \vspace{-.4em}
 \begin{abstract}
@@ -28,12 +28,10 @@ the full cut polynomial $U_Z$ of a tree $Z$ of order $r$, where $r$
 is the largest variable index in the divisor.
 Stanley's question remains open in general, including unrestricted
 $m=1,2$ and a bisecting edge with nonisomorphic rooted halves.
-The derivation involved human and language-model collaboration.
-We recomputed the finite certificates. Theorem HFT, Corollary~\ref*{cor:noncol}
-and the finite simple graph interface for sums over deleted edge sets
-have complete Lean~4 proofs with no \file{sorry}, replayed by
-\file{leanchecker}. The reconstruction argument for $m\ge3$ in
-Sections~\ref*{sec:induct}--\ref*{sec:alpha} remains unformalized.
+The author worked with language models and recomputed the finite certificates. Lean~4.36.0 verifies the Main Theorem from colouring counts through
+the Noble--Welsh correspondence to isomorphism, Theorem HFT and
+Corollary~\ref*{cor:noncol}. The proofs contain no \file{sorry}
+and passed kernel replay.
 
 \smallskip
 \noindent\textit{2020 Mathematics Subject Classification.}
@@ -109,8 +107,8 @@ Carptopus \cite{Carptopus} considers $m\ge2$ largest branches of equal
 order $v$. Write $c=n-mv$ for the number of remaining vertices.
 When $1\le c<v$, the criterion for tied branches requires $v-c\le m$,
 or equivalently $n\ge(m+1)v-m$. For $m\ge3$ our theorem imposes no
-such lower bound on $c$. Our argument uses centroid products and
-logarithmic derivatives. We derive all the identities we need.
+such lower bound on $c$. Companion papers treat structural reductions
+\cite{YanR} and trees of diameter seven \cite{YanD}.
 
 \paragraph{Proof architecture.}
 Compare two lists of $m$ rooted branches. A value is
@@ -164,11 +162,8 @@ Examples and verification details follow the proof.
 
 \paragraph{Scope and provenance.}
 Stanley's question remains open for unrestricted $m=1,2$, including
-a bisecting edge with nonisomorphic rooted halves. Humans and language
-models collaborated on the arguments. We recomputed the finite
-certificates. Lean~4 proofs of Theorem HFT, Corollary~\ref*{cor:noncol}
-and the edge-subset interface for finite simple graphs contain no
-\file{sorry} and passed kernel replay with \file{leanchecker}.
-The reconstruction proof for $m\ge3$ in
-Sections~\ref*{sec:induct}--\ref*{sec:alpha} is still outside the
-scope of the formalization.
+a bisecting edge with nonisomorphic rooted halves. Language models assisted with proofs, writing and checks.
+Lean~4.36.0 verifies the complete $m\ge3$ argument without \file{sorry}, including the
+Noble--Welsh correspondence, Theorem HFT and Corollary~\ref*{cor:noncol}.
+All 1,084 modules passed kernel replay. Coverage is 100\% for these
+results. Lean uses alternative arguments for parts of Sections 3, 6 and 7.
